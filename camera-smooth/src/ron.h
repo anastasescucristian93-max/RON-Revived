@@ -288,6 +288,11 @@ void attrition_install(void);
 void setup_memory_load_config(const char *ini_path);
 void setup_memory_install(void);
 void setup_memory_teams(char *sw); /* nonukes.c's setup_checks hook */
+
+/* setup_layout.c (the setup's rules in place, the map picture, + / X for computer players) */
+void setup_layout_load_config(const char *ini_path);
+void setup_layout_install(void);
+int survival_coop_test(void); /* survival.c: [survival] coop_test, Other Nations stays in its setup */
 /* popcap.c (population limits up to 500, Military research scaled with the limit) */
 extern int g_popcap_enabled;
 void popcap_load_config(const char *ini_path);

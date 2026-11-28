@@ -446,6 +446,8 @@ void survival_setup_game(void)
    stays Survival of the Fittest). Read when the setup opens. */
 static int g_coop_test;
 
+int survival_coop_test(void) { return g_coop_test; }
+
 static int hidden_combo(int id)
 {
     if (g_coop_test && (id == ID_OTHER_NATIONS || id < 0x28))
