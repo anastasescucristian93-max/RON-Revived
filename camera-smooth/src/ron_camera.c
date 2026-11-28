@@ -186,6 +186,7 @@ static void load_config(void)
     attrition_load_config(path);
     popcap_load_config(path);
     setup_memory_load_config(path);
+    setup_layout_load_config(path);
     defenseramp_load_config(path);
     notices_load_config(path);
     minimap_load_config(path);
@@ -1625,6 +1626,7 @@ static void install_hooks(void)
     armycam_install();
     siloqueue_install();
     survival_install();
+    setup_layout_install(); /* after unitbans.c's and survival.c's setup screen hooks */
     menuhelp_install();
     lobby_list_install(); /* after the hook table: its row function hook */
     menufade_install();

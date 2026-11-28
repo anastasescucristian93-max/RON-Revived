@@ -8,6 +8,15 @@ The game's own files are never modified. The mods load through `winmm.dll` in th
 - **One package for everything** (2026-10-28): the whole pack comes as one zip, `RON_Revived-<version>.zip`. Extract it and double-click `install.bat`: it finds the game through Steam, copies everything into place, keeps a copy of any game file it replaces, keeps your `ron_camera.ini` on an update, and removes files an older version had that the new one no longer has. `uninstall.bat` removes it all and puts back what it replaced. It refuses to run while the game is open or when another mod already uses `winmm.dll`. Romania's Enescu music is not in it (the recording is not free in the US).
 - **Updates from the launcher** (2026-10-31): when a new version is out, the game's launcher shows it over its picture, with how much there is to download and an **Update** button. Update downloads only the parts of the pack that changed, right in the launcher, with a progress bar in the button's place (click it to cancel), checks that they arrived whole, then closes the launcher for a few seconds, installs them the same way `install.bat` does and starts the game again. The extras (the nation music) are not part of it: the Extras tray shows when one of yours has a new version. Without internet, or with no new version, nothing shows. `check=0` under `[update]` in `ron_camera.ini` turns it off. Works from the first version that has it on; the one before has to be installed by hand one last time.
 
+## Game setup: a map picture, rules in two columns, + and X for computer players (`ui-theme`, `camera-smooth`), new 2026-11-28
+
+- The rule fields are half as wide and sit right behind their labels. Beside Map Style, Map Size and the rest, a square picture shows the chosen map style (desert, islands, rivers, mountains...; a question mark for the random ones).
+- The rules under them (Start With, Resources, Population...) are in two columns, so the panel is shorter.
+- Teams & Allies moved from the rules panel to the top of the players panel, right above the list of players whose teams it sets.
+- Single player: the Other Nations count is gone. A **+** button on the first free row adds a computer player, and an **X** on each computer's row removes that one (the players under it move up with their nation and team).
+- `setup_layout` under `[ui]` in `ron_camera.ini`.
+- Interface only: it plays with players on any version.
+
 ## Fog of war comes and goes gradually (`camera-smooth`), new 2026-11-28
 
 - When your units' sight leaves an area, the fog on the ground and the darkening of the trees there now come gradually instead of at once, and they lift the same way when you see the area again.
@@ -19,6 +28,12 @@ The game's own files are never modified. The mods load through `winmm.dll` in th
 - The tops of the trees sway gently to one side and back, the trunks bend a little and stay rooted, and waves of wind roll across the forests.
 - `tree_sway` under `[graphics]` in `ron_camera.ini` sets how much (0 = still, default 1.15, up to 4).
 - Drawing only: it plays with players on any version.
+
+## Fixed: multiplayer games went out of sync when a player had idle merchants (`camera-smooth`), new 2026-11-28
+
+- Multiplayer games stopped with an out-of-sync error a few minutes in when one player had a merchant with nothing to do. The automatic trading for your idle merchants looked them up in a way that changed a counter the game compares between players, on that player's computer only. It now leaves that counter as it was.
+- A second cause: idle units stepping aside for your moving units remembered, from an earlier match of the same session, which units had just stepped aside, so a player who had played before skipped a step the others made. Every match now starts fresh.
+- Every player of a multiplayer game needs this version.
 
 ## Cloud shadows drifting over the map (`camera-smooth`), new 2026-11-28
 

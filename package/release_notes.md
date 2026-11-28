@@ -21,7 +21,10 @@ The `-core`, `-art` and `-music` zips and `RON_Revived_update.txt` are for the u
 
 ## New in this version
 
-A livelier picture (it changes only what you see, so games with players on older versions stay in sync):
+- **Fixed: multiplayer games went out of sync** a few minutes in when a player had an idle merchant (the automatic trading changed a counter the game compares between players), or when a player had already played a match in the same session. **Every player of a multiplayer game needs this version.**
+- **A new game setup screen**: the rules sit right behind their labels with a picture of the chosen map style beside them, the rules under them are in two columns, and Teams & Allies sits at the top of the players list. In single player, a **+** on the first free row adds a computer player and an **X** on a computer's row removes it (instead of the Other Nations count).
+
+Since 2026.11.26, a livelier picture (it changes only what you see):
 
 - **Contact shadows**: a soft shade where things meet the ground, at the foot of buildings and walls, under and between units, along field edges and inside groups of trees.
 - **Cloud shadows**: soft shadows of a few clouds drift slowly over the map with the wind, over the ground, buildings and units alike.
@@ -30,7 +33,7 @@ A livelier picture (it changes only what you see, so games with players on older
 - **The fog of war comes and goes gradually**: the fog on the ground and the darkening of trees no longer switch at once when your units' sight leaves an area.
 - In a game, **Ctrl+F10** shows the game's own picture on the left half and the new one on the right; **Ctrl+F9** turns the new look off and on. Every effect has its own setting under `[graphics]` and `[fog]` in `ron_camera.ini`.
 
-Since 2026.11.26:
+Also since 2026.11.26:
 
 - **Queue as many missiles as you want in a Missile Silo**: the next one goes in, ready, as soon as you launch; with several silos selected, one click queues one in each. In multiplayer every player needs this version.
 - **Selecting the whole army no longer moves the camera** (the Cycle Military key pressed twice).

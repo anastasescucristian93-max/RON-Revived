@@ -99,6 +99,31 @@
     <IFACETEX name="goal_wonder_icon" texture="TEX_REVIVED_ALERTS" left="0" top="149" width="63" height="45"/>
     <IFACETEX name="goal_tech_icon" texture="TEX_REVIVED_ALERTS" left="64" top="260" width="63" height="64"/>
     <IFACETEX name="goal_time_icon" texture="TEX_REVIVED_ALERTS" left="0" top="1" width="63" height="63"/>
+    <IFACETEXLOAD id="TEX_REVIVED_MAPS" file=".\art\revived\map_styles.tga" pixformat="PF_32"/>
+    <IFACETEX name="rr_map_0" texture="TEX_REVIVED_MAPS" left="4" top="4" width="200" height="200"/>
+    <IFACETEX name="rr_map_1" texture="TEX_REVIVED_MAPS" left="208" top="4" width="200" height="200"/>
+    <IFACETEX name="rr_map_2" texture="TEX_REVIVED_MAPS" left="412" top="4" width="200" height="200"/>
+    <IFACETEX name="rr_map_3" texture="TEX_REVIVED_MAPS" left="616" top="4" width="200" height="200"/>
+    <IFACETEX name="rr_map_4" texture="TEX_REVIVED_MAPS" left="820" top="4" width="200" height="200"/>
+    <IFACETEX name="rr_map_5" texture="TEX_REVIVED_MAPS" left="4" top="208" width="200" height="200"/>
+    <IFACETEX name="rr_map_6" texture="TEX_REVIVED_MAPS" left="208" top="208" width="200" height="200"/>
+    <IFACETEX name="rr_map_7" texture="TEX_REVIVED_MAPS" left="412" top="208" width="200" height="200"/>
+    <IFACETEX name="rr_map_8" texture="TEX_REVIVED_MAPS" left="616" top="208" width="200" height="200"/>
+    <IFACETEX name="rr_map_9" texture="TEX_REVIVED_MAPS" left="820" top="208" width="200" height="200"/>
+    <IFACETEX name="rr_map_10" texture="TEX_REVIVED_MAPS" left="4" top="412" width="200" height="200"/>
+    <IFACETEX name="rr_map_11" texture="TEX_REVIVED_MAPS" left="208" top="412" width="200" height="200"/>
+    <IFACETEX name="rr_map_12" texture="TEX_REVIVED_MAPS" left="412" top="412" width="200" height="200"/>
+    <IFACETEX name="rr_map_13" texture="TEX_REVIVED_MAPS" left="616" top="412" width="200" height="200"/>
+    <IFACETEX name="rr_map_14" texture="TEX_REVIVED_MAPS" left="820" top="412" width="200" height="200"/>
+    <IFACETEX name="rr_map_15" texture="TEX_REVIVED_MAPS" left="4" top="616" width="200" height="200"/>
+    <IFACETEX name="rr_map_16" texture="TEX_REVIVED_MAPS" left="208" top="616" width="200" height="200"/>
+    <IFACETEX name="rr_map_17" texture="TEX_REVIVED_MAPS" left="412" top="616" width="200" height="200"/>
+    <IFACETEX name="rr_map_18" texture="TEX_REVIVED_MAPS" left="616" top="616" width="200" height="200"/>
+    <IFACETEX name="rr_map_19" texture="TEX_REVIVED_MAPS" left="820" top="616" width="200" height="200"/>
+    <IFACETEX name="rr_map_20" texture="TEX_REVIVED_MAPS" left="4" top="820" width="200" height="200"/>
+    <IFACETEX name="rr_map_21" texture="TEX_REVIVED_MAPS" left="208" top="820" width="200" height="200"/>
+    <IFACETEX name="rr_map_22" texture="TEX_REVIVED_MAPS" left="412" top="820" width="200" height="200"/>
+    <IFACETEX name="rr_map_23" texture="TEX_REVIVED_MAPS" left="616" top="820" width="200" height="200"/>
     <IFACETEX name="team_color" texture="TEX_SETUP_BUTTONS" left="0" top="284" width="21" height="20"/>
     <IFACETEX name="combo_left" texture="TEX_WRAPPER_1" left="193" top="1" width="4" height="21"/>
     <IFACETEX name="combo_mid" texture="TEX_WRAPPER_1" left="198" top="1" width="130" height="21"/>
@@ -159,7 +184,7 @@
       <IFACECOLOR name="multi_back" red="0" green="0" blue="0" alpha="120"/>
       <IFACERECT name="solo_back" left="10" top="10" right_inverse="10" height="280"/>
       <IFACECOLOR name="solo_back" red="0" green="0" blue="0" alpha="120"/>
-      <POSITIONING x_percent="30" y="15" variable_inc="1" inc_x_percent="5">
+      <POSITIONING x_percent="30" y="45" variable_inc="1" inc_x_percent="5">
         <IFACERECT name="title_name" percent_width="367" height="23"/>
         <IFACERECT name="title_nation" percent_width="235" height="23"/>
         <IFACERECT name="title_who" percent_width="65" height="23"/>
@@ -193,7 +218,7 @@
         <IFACERECT name="handicap" percent_width="195" height="21"/>
         <IFACERECT name="team" percent_width="64" height="21"/>
       </POSITIONING>
-      <POSITIONING y="40" inc_y="25">
+      <POSITIONING y="70" inc_y="25">
         <!--Actual controls-->
         <POSITIONING y="0">
           <CHECK name="ready0" ref_rect="ready"/>
@@ -204,7 +229,7 @@
           <COMBOBOX name="team0" ref_rect="team"/>
           <COMBOBOX name="diff0" ref_rect="handicap"/>
         </POSITIONING>
-        <POSITIONING y="30">
+        <POSITIONING y="0">
           <CHECK name="ready1" ref_rect="ready"/>
           <COMBOBOX name="player1" ref_rect="player"/>
           <COMBOBOX name="nation1" ref_rect="nation"/>
@@ -213,7 +238,7 @@
           <COMBOBOX name="team1" ref_rect="team"/>
           <COMBOBOX name="diff1" ref_rect="handicap"/>
         </POSITIONING>
-        <POSITIONING y="30">
+        <POSITIONING y="0">
           <CHECK name="ready2" ref_rect="ready"/>
           <COMBOBOX name="player2" ref_rect="player"/>
           <COMBOBOX name="nation2" ref_rect="nation"/>
@@ -222,7 +247,7 @@
           <COMBOBOX name="team2" ref_rect="team"/>
           <COMBOBOX name="diff2" ref_rect="handicap"/>
         </POSITIONING>
-        <POSITIONING y="30">
+        <POSITIONING y="0">
           <CHECK name="ready3" ref_rect="ready"/>
           <COMBOBOX name="player3" ref_rect="player"/>
           <COMBOBOX name="nation3" ref_rect="nation"/>
@@ -231,7 +256,7 @@
           <COMBOBOX name="team3" ref_rect="team"/>
           <COMBOBOX name="diff3" ref_rect="handicap"/>
         </POSITIONING>
-        <POSITIONING y="30">
+        <POSITIONING y="0">
           <CHECK name="ready4" ref_rect="ready"/>
           <COMBOBOX name="player4" ref_rect="player"/>
           <COMBOBOX name="nation4" ref_rect="nation"/>
@@ -240,7 +265,7 @@
           <COMBOBOX name="team4" ref_rect="team"/>
           <COMBOBOX name="diff4" ref_rect="handicap"/>
         </POSITIONING>
-        <POSITIONING y="30">
+        <POSITIONING y="0">
           <CHECK name="ready5" ref_rect="ready"/>
           <COMBOBOX name="player5" ref_rect="player"/>
           <COMBOBOX name="nation5" ref_rect="nation"/>
@@ -249,7 +274,7 @@
           <COMBOBOX name="team5" ref_rect="team"/>
           <COMBOBOX name="diff5" ref_rect="handicap"/>
         </POSITIONING>
-        <POSITIONING y="30">
+        <POSITIONING y="0">
           <CHECK name="ready6" ref_rect="ready"/>
           <COMBOBOX name="player6" ref_rect="player"/>
           <COMBOBOX name="nation6" ref_rect="nation"/>
@@ -258,7 +283,7 @@
           <COMBOBOX name="team6" ref_rect="team"/>
           <COMBOBOX name="diff6" ref_rect="handicap"/>
         </POSITIONING>
-        <POSITIONING y="30">
+        <POSITIONING y="0">
           <CHECK name="ready7" ref_rect="ready"/>
           <COMBOBOX name="player7" ref_rect="player"/>
           <COMBOBOX name="nation7" ref_rect="nation"/>
@@ -268,14 +293,23 @@
           <COMBOBOX name="diff7" ref_rect="handicap"/>
         </POSITIONING>
       </POSITIONING>
-      <COMBOBOX name="rules3" title="" right_percent="400" top="70" width="-40" height="21"/>
+      <COMBOBOX name="rules3" title="" right_percent="400" top="100" width="-40" height="21"/>
       <IFACETEXLOAD id="TEX_WRAPPER_0" file=".\art\wrapper_pieces_01.tga"/>
+      <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>
+      <BUTTON name="rr_add" title="+" show="0" left="0" top="0" width="63" height="21"/>
+      <BUTTON name="rr_del1" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del2" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del3" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del4" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del5" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del6" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del7" title="X" show="0" left="0" top="0" width="40" height="21"/>
     </PLAYERSWINSOLO>
     <PLAYERSWINMP name="playerswin" left_percent="40" top_percent="65" percent_width="520" bottom_inverse_percent="26">
       <!--Divider-->
       <IFACETEX name="divider" texture="TEX_GAMESPY" left="228" top="0" width="265" height="18"/>
       <IFACETEX name="misc_tile1" ref="divider"/>
-      <IFACERECT name="misc_tile1" left="10" top="245" right_inverse="10" height="18"/>
+      <IFACERECT name="misc_tile1" left="10" top="275" right_inverse="10" height="18"/>
       <IFACETEX name="misc_tile2" ref="divider"/>
       <IFACERECT name="misc_tile2" left="10" bottom_inverse="152" right_inverse="10" height="-18"/>
       <!--Back tinting-->
@@ -298,7 +332,7 @@
         <IFACETEX ref="button_border_mid"/>
         <IFACETEX ref="button_border_right"/>
       </STRETCHSPRITE>
-      <POSITIONING x_percent="30" y="15" variable_inc="1" inc_x_percent="5">
+      <POSITIONING x_percent="30" y="45" variable_inc="1" inc_x_percent="5">
         <IFACERECT name="title_trash" width="21" height="23"/>
         <IFACERECT name="title_name" percent_width="337" height="23"/>
         <IFACERECT name="title_nation" percent_width="230" height="23"/>
@@ -343,7 +377,7 @@
       <BUTTON name="send" title="Send" right_inverse="8" bottom_inverse="120" width="-72" height="-37">
         <IFACETEX name="tex" texture="TEX_WRAPPER_1" left="372" top="67" width="69" height="35"/>
       </BUTTON>
-      <STRINGBOX name="chat_receive" left="21" top="256" right_inverse="10" bottom_inverse="170"/>
+      <STRINGBOX name="chat_receive" left="21" top="286" right_inverse="10" bottom_inverse="170"/>
       <EDITBOX name="chat_send" left="20" bottom_inverse="128" right_inverse="120" height="-30"/>
       <!--Player rects-->
       <POSITIONING x_percent="30" variable_inc="1" inc_x_percent="5">
@@ -354,7 +388,7 @@
         <IFACERECT name="handicap" percent_width="195" height="21"/>
         <IFACERECT name="team" percent_width="64" height="21"/>
       </POSITIONING>
-      <POSITIONING y="40" inc_y="25">
+      <POSITIONING y="70" inc_y="25">
         <!--Actual controls-->
         <POSITIONING>
           <CHECK name="ready0" ref_rect="ready"/>
@@ -429,8 +463,9 @@
           <COMBOBOX name="diff7" ref_rect="handicap"/>
         </POSITIONING>
       </POSITIONING>
-      <COMBOBOX name="rules3" title="" left="161" top="81" width="40" height="21"/>
+      <COMBOBOX name="rules3" title="" left="161" top="111" width="40" height="21"/>
       <IFACETEXLOAD id="TEX_WRAPPER_0" file=".\art\wrapper_pieces_01.tga"/>
+      <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>
     </PLAYERSWINMP>
     <PLAYERSWINGAMESPY name="playerswin" left_percent="40" top="85" percent_width="520" bottom_inverse_percent="26">
       <IFACETEX name="gamespy_logo" texture="TEX_GAMESPY" left="0" top="50" width="118" height="27"/>
@@ -459,7 +494,7 @@
       <IFACETEX name="divider" texture="TEX_GAMESPY" left="228" top="0" width="265" height="18"/>
       <IFACETEX name="misc_tile1" ref="divider"/>
       <!--QLOC: Increase height of players table-->
-      <IFACERECT name="misc_tile1" left="10" top="275" right_inverse="10" height="18"/>
+      <IFACERECT name="misc_tile1" left="10" top="305" right_inverse="10" height="18"/>
       <!--END_QLOC-->
       <IFACETEX name="misc_tile2" ref="divider"/>
       <IFACERECT name="misc_tile2" left="10" bottom_inverse="152" right_inverse="10" height="-18"/>
@@ -473,7 +508,7 @@
         <FONT size="18" style="B"/>
       </BUTTON>
       <!--QLOC: Apply button-->
-      <BUTTON name="apply" title="Apply Changes" left="54" right_inverse="59" top="244" height="25"/>
+      <BUTTON name="apply" title="Apply Changes" left="54" right_inverse="59" top="274" height="25"/>
       <!--END_QLOC-->
       <IFACETEX name="small_bar" texture="TEX_WRAPPER_0" left="45" top="44" width="205" height="11"/>
       <IFACETEX name="large_bar" texture="TEX_WRAPPER_0" left="295" top="264" width="190" height="13"/>
@@ -486,7 +521,7 @@
         <IFACETEX ref="button_border_mid"/>
         <IFACETEX ref="button_border_right"/>
       </STRETCHSPRITE>
-      <POSITIONING x_percent="30" y="15" variable_inc="1" inc_x_percent="5">
+      <POSITIONING x_percent="30" y="45" variable_inc="1" inc_x_percent="5">
         <IFACERECT name="title_trash" width="21" height="23"/>
         <IFACERECT name="title_name" percent_width="337" height="23"/>
         <IFACERECT name="title_nation" percent_width="230" height="23"/>
@@ -532,7 +567,7 @@
         <IFACETEX name="tex" texture="TEX_WRAPPER_1" left="372" top="67" width="69" height="35"/>
       </BUTTON>
       <!--QLOC: Increase height of players table - shrink chat_box-->
-      <STRINGBOX name="chat_receive" left="21" top="290" right_inverse="10" bottom_inverse="170"/>
+      <STRINGBOX name="chat_receive" left="21" top="320" right_inverse="10" bottom_inverse="170"/>
       <!--END_QLOC-->
       <EDITBOX name="chat_send" left="20" bottom_inverse="128" right_inverse="120" height="-30"/>
       <!--Player rects-->
@@ -544,7 +579,7 @@
         <IFACERECT name="handicap" percent_width="195" height="21"/>
         <IFACERECT name="team" percent_width="64" height="21"/>
       </POSITIONING>
-      <POSITIONING y="40" inc_y="25">
+      <POSITIONING y="70" inc_y="25">
         <!--Actual controls-->
         <POSITIONING>
           <CHECK name="ready0" ref_rect="ready"/>
@@ -619,8 +654,9 @@
           <COMBOBOX name="diff7" ref_rect="handicap"/>
         </POSITIONING>
       </POSITIONING>
-      <COMBOBOX name="rules3" title="" left="161" top="81" width="40" height="21"/>
+      <COMBOBOX name="rules3" title="" left="161" top="111" width="40" height="21"/>
       <IFACETEXLOAD id="TEX_WRAPPER_0" file=".\art\wrapper_pieces_01.tga"/>
+      <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>
     </PLAYERSWINGAMESPY>
     <PLAYERSWINRANKED name="playerswin" left_percent="40" top="85" percent_width="520" bottom_inverse_percent="26">
       <IFACETEX name="gamespy_logo" texture="TEX_GAMESPY" left="0" top="50" width="118" height="27"/>
@@ -649,7 +685,7 @@
       <IFACETEX name="divider" texture="TEX_GAMESPY" left="228" top="0" width="265" height="18"/>
       <IFACETEX name="misc_tile1" ref="divider"/>
       <!--QLOC: Increase height of players table-->
-      <IFACERECT name="misc_tile1" left="10" top="275" right_inverse="10" height="18"/>
+      <IFACERECT name="misc_tile1" left="10" top="305" right_inverse="10" height="18"/>
       <!--END_QLOC-->
       <IFACETEX name="misc_tile2" ref="divider"/>
       <IFACERECT name="misc_tile2" left="10" bottom_inverse="152" right_inverse="10" height="-18"/>
@@ -663,7 +699,7 @@
         <FONT size="18" style="B"/>
       </BUTTON>
       <!--QLOC: Apply button-->
-      <BUTTON name="apply" title="Apply Changes" left="54" right_inverse="59" top="244" height="25"/>
+      <BUTTON name="apply" title="Apply Changes" left="54" right_inverse="59" top="274" height="25"/>
       <!--END_QLOC-->
       <IFACETEX name="small_bar" texture="TEX_WRAPPER_0" left="45" top="44" width="205" height="11"/>
       <IFACETEX name="large_bar" texture="TEX_WRAPPER_0" left="295" top="264" width="190" height="13"/>
@@ -676,7 +712,7 @@
         <IFACETEX ref="button_border_mid"/>
         <IFACETEX ref="button_border_right"/>
       </STRETCHSPRITE>
-      <POSITIONING x_percent="30" y="15" variable_inc="1" inc_x_percent="5">
+      <POSITIONING x_percent="30" y="45" variable_inc="1" inc_x_percent="5">
         <IFACERECT name="title_trash" width="21" height="23"/>
         <IFACERECT name="title_name" percent_width="337" height="23"/>
         <IFACERECT name="title_nation" percent_width="230" height="23"/>
@@ -722,7 +758,7 @@
         <IFACETEX name="tex" texture="TEX_WRAPPER_1" left="372" top="67" width="69" height="35"/>
       </BUTTON>
       <!--QLOC: Increase height of players table - shrink chat_box-->
-      <STRINGBOX name="chat_receive" left="21" top="290" right_inverse="10" bottom_inverse="170"/>
+      <STRINGBOX name="chat_receive" left="21" top="320" right_inverse="10" bottom_inverse="170"/>
       <!--END_QLOC-->
       <EDITBOX name="chat_send" left="20" bottom_inverse="128" right_inverse="120" height="-30"/>
       <!--Player rects-->
@@ -734,7 +770,7 @@
         <IFACERECT name="team" percent_width="64" height="21"/>
 		<IFACERECT name="handicap" percent_width="195" height="21"/>
       </POSITIONING>
-      <POSITIONING y="40" inc_y="25">
+      <POSITIONING y="70" inc_y="25">
         <!--Actual controls-->
         <POSITIONING>
           <CHECK name="ready0" ref_rect="ready"/>
@@ -817,20 +853,21 @@
 		  <STRINGBOX name="elo7" ref_rect="handicap"/>
         </POSITIONING>
       </POSITIONING>
-      <COMBOBOX name="rules3" title="" left="161" top="81" width="40" height="21"/>
+      <COMBOBOX name="rules3" title="" left="161" top="111" width="40" height="21"/>
       <IFACETEXLOAD id="TEX_WRAPPER_0" file=".\art\wrapper_pieces_01.tga"/>
+      <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>
     </PLAYERSWINRANKED>	
-    <RULESWIN name="ruleswin" right_inverse_percent="40" top_percent="65" percent_width="-395" height="751">
+    <RULESWIN name="ruleswin" right_inverse_percent="40" top_percent="65" percent_width="-395" height="631">
       <STYLE CHILD="1" PASS_CONTROLS="1" MOUSE_THRU="1"/>
-      <IFACERECT name="first_major_rule" right_inverse="12" top="47" percent_width="-600" height="21"/>
-      <IFACERECT name="second_major_rule" right_inverse="12" top="73" percent_width="-600" height="21"/>
+      <IFACERECT name="first_major_rule" right_inverse="12" top="47" percent_width="-300" height="21"/>
+      <IFACERECT name="second_major_rule" right_inverse="12" top="73" percent_width="-300" height="21"/>
       <IFACERECT name="ip_address" left="60" bottom_inverse="18" percent_width="100" height="-11"/>
       <!--Dividers-->
       <IFACETEX name="divider" texture="TEX_GAMESPY" left="228" top="0" width="265" height="18"/>
       <IFACETEX name="misc_tile1" ref="divider"/>
       <IFACERECT name="misc_tile1" left="10" top="229" right_inverse="10" height="18"/>
       <IFACETEX name="misc_tile2" ref="divider"/>
-      <IFACERECT name="misc_tile2" left="10" top="569" right_inverse="10" height="18"/>
+      <IFACERECT name="misc_tile2" left="10" top="449" right_inverse="10" height="18"/>
       <!--Back tinting-->
       <IFACERECT name="back" left="10" top="10" right_inverse="10" bottom_inverse="10"/>
       <IFACECOLOR name="back" red="0" green="0" blue="0" alpha="120"/>
@@ -855,7 +892,6 @@
     <BUTTON name="reset_solo" title="Reset" right_inverse_percent="40" percent_width="-300" top="18" height="24"/>
       <POSITIONING x="192" y="55">
         <POSITIONING inc_y="24">
-          <COMBOBOX name="rules0" width="230" height="21"/>
           <COMBOBOX name="rules1" width="198" height="21"/>
           <COMBOBOX name="rules2" width="198" height="21"/>
           <COMBOBOX name="rules5" width="198" height="21"/>
@@ -868,32 +904,33 @@
           <COMBOBOX name="rules7" visible="0" title="" left="0" top="0" width="198" height="21"/>
         </POSITIONING>
       </POSITIONING>
-      <POSITIONING y="584" inc_y="26">
+      <POSITIONING y="464" inc_y="26">
         <CHECK name="check0" show="0" right_inverse="14" percent_width="-400" height="21"/>
         <CHECK name="check1" show="0" right_inverse="14" percent_width="-400" height="21"/>
         <CHECK name="check2" show="0" right_inverse="14" percent_width="-400" height="21"/>
         <CHECK name="check3" show="0" right_inverse="14" percent_width="-400" height="21"/>
         <CHECK name="check4" show="0" right_inverse="14" percent_width="-400" height="21"/>
       </POSITIONING>
-      <POSITIONING x="20" y="584">
+      <POSITIONING x="20" y="464">
         <CHECK name="nonukes" show="0" percent_width="310" height="21"/>
       </POSITIONING>
-      <CHECK name="unitbans" show="0" left_percent="360" top="584" percent_width="160" height="21"/>
-      <POSITIONING x="20" y="610" inc_y="26">
+      <CHECK name="unitbans" show="0" left_percent="360" top="464" percent_width="160" height="21"/>
+      <POSITIONING x="20" y="490" inc_y="26">
         <CHECK name="check5" show="0" percent_width="400" height="21"/>
         <CHECK name="check6" show="0" percent_width="400" height="21"/>
         <CHECK name="check7" show="0" percent_width="400" height="21"/>
         <CHECK name="check8" show="0" percent_width="400" height="21"/>
         <CHECK name="check9" show="0" percent_width="400" height="21"/>
       </POSITIONING>
-      <POSITIONING y="714">
+      <POSITIONING y="594">
         <CHECK name="check10" show="0" right_inverse="14" percent_width="-400" height="21"/>
       </POSITIONING>
+      <BUTTON name="rr_mappic" title="" show="0" left="0" top="0" width="10" height="10"/>
     </RULESWIN>
-    <CUSTOMWIN name="customwin" left="0" top="205" right_inverse="0" height="403">
+    <CUSTOMWIN name="customwin" left="0" top="205" right_inverse="0" height="283">
       <STYLE CHILD="1" PASS_CONTROLS="1" MOUSE_THRU="1" TOP="1"/>
-      <IFACERECT name="first_minor_rule" right_inverse="13" top="40" percent_width="-600" height="21"/>
-      <IFACERECT name="second_minor_rule" right_inverse="13" top="65" percent_width="-600" height="21"/>
+      <IFACERECT name="first_minor_rule" right_inverse="13" top="40" percent_width="-300" height="21"/>
+      <IFACERECT name="second_minor_rule" right_inverse="13" top="65" percent_width="-300" height="21"/>
       <!--Back tinting-->
       <IFACERECT name="back" left="10" top="10" right_inverse="10" bottom_inverse="10"/>
       <IFACECOLOR name="back" red="0" green="0" blue="0" alpha="120"/>
@@ -929,7 +966,7 @@
         <COMBOBOX name="rules27" width="155" height="21"/>
         <COMBOBOX name="rules28" width="155" height="21"/>
       </POSITIONING>
-      <STRINGBOX name="description" left="20" top="80" right_inverse="20" height="240"/>
+      <STRINGBOX name="description" left="20" top="80" right_inverse="20" height="120"/>
     </CUSTOMWIN>
     <IFACETEXLOAD id="TEX_TOPMENU_0" file=".\art\iface_wrapper1.tga" pixformat="PF_32" sort="0"/>
     <IFACETEXLOAD id="TEX_WRAPPER_1" file=".\art\wrapper_pieces_02.tga" pixformat="PF_32" sort=""/>

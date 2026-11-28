@@ -53,6 +53,7 @@ import build_ally_panel
 import build_assist_panel
 import build_unit_bans
 import build_flags
+import build_map_styles
 import build_hud_digits
 import build_qol_buttons
 import build_survival_bar
@@ -973,6 +974,7 @@ def build_popup_xml(game, name, rects, flags):
         src = setup_flags(src, flags)
         src = setup_no_nukes(src)
         src = setup_hero_buttons(src)
+        src = setup_rules_layout(src)
     return src
 
 
@@ -1564,6 +1566,123 @@ def setup_hero_buttons(src):
     return src.replace(anchor, "\n    ".join(lines) + "\n    " + anchor)
 
 
+# The rules panel's fields half as wide (the user, 2026-11-28): the game lays the major rules
+# (Map Style...) out from first_major_rule / second_major_rule and the minor ones (Start With...)
+# from first_minor_rule / second_minor_rule (SetupWin::update_interface 0x005B689E), each as
+# wide as that rect, right-aligned at the panel's edge; the label is written right-aligned
+# against the field. 60% of the panel -> 30%.
+RULE_FIELDS = [
+    ('<IFACERECT name="first_major_rule" right_inverse="12" top="47" percent_width="-600"',
+     '<IFACERECT name="first_major_rule" right_inverse="12" top="47" percent_width="-300"'),
+    ('<IFACERECT name="second_major_rule" right_inverse="12" top="73" percent_width="-600"',
+     '<IFACERECT name="second_major_rule" right_inverse="12" top="73" percent_width="-300"'),
+    ('<IFACERECT name="first_minor_rule" right_inverse="13" top="40" percent_width="-600"',
+     '<IFACERECT name="first_minor_rule" right_inverse="13" top="40" percent_width="-300"'),
+    ('<IFACERECT name="second_minor_rule" right_inverse="13" top="65" percent_width="-600"',
+     '<IFACERECT name="second_minor_rule" right_inverse="13" top="65" percent_width="-300"'),
+]
+# Teams & Allies (combo "rules0", id 0x30) moves from the rules panel to a row of its own at the
+# top of the players panel, above the column titles (the user, 2026-11-28). setup_combos
+# 0x005BF490 looks every rule combo up by name in the rules panel, then CUSTOMWIN, then the players
+# panel (Other Nations, "rules3", has always lived there); update_interface lays out only the
+# combos whose parent is the rules panel or CUSTOMWIN, so this one stays where the XML puts it.
+# Its label still comes from IFaceComboBox::category(..., 1) 0x007FF0B0, which sets the title
+# wherever the combo is. The rules panel is shared by every setup, so the combo goes into all
+# four players panels, and everything below it there moves down by TEAMS_ROW. As wide as the
+# rules panel's fields (30% of 39.5% of the screen = 228 per mille of the 52% players panel),
+# starting where the nation column starts, so its label sits under the name column.
+# In single player the Other Nations count (rules3) is gone (the plugin hides it, setup_layout.c):
+# a "+" button on the first free row adds a computer player and an "X" in the empty Colour column of
+# each computer row removes it, so rows 1..7 no longer leave Other Nations its line under row 0
+# (their inner POSITIONING y 30 -> 0), and the panel keeps its height with the Teams & Allies row.
+TEAMS_ROW = 30
+TEAMS_COMBO = '      <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>\n'
+SLOT_BUTTONS = ('      <BUTTON name="rr_add" title="+" show="0" left="0" top="0" width="63" height="21"/>\n' +
+                "".join('      <BUTTON name="rr_del%d" title="X" show="0" left="0" top="0" width="40" height="21"/>\n' % i
+                        for i in range(1, 8)))
+TEAMS_SHIFT = {  # per players panel: (old, new) pairs moved down by TEAMS_ROW, each found once
+    "PLAYERSWINSOLO": [
+        ('<POSITIONING x_percent="30" y="15" variable_inc="1"', 'y="15"', 'y'),
+        ('<POSITIONING y="40" inc_y="25">', 'y="40"', 'y'),
+        ('<COMBOBOX name="rules3" title="" right_percent="400" top="70"', 'top="70"', 'top'),
+    ],
+    "PLAYERSWINMP": [
+        ('<POSITIONING x_percent="30" y="15" variable_inc="1"', 'y="15"', 'y'),
+        ('<POSITIONING y="40" inc_y="25">', 'y="40"', 'y'),
+        ('<COMBOBOX name="rules3" title="" left="161" top="81"', 'top="81"', 'top'),
+        ('<IFACERECT name="misc_tile1" left="10" top="245"', 'top="245"', 'top'),
+        ('<STRINGBOX name="chat_receive" left="21" top="256"', 'top="256"', 'top'),
+    ],
+}
+for _w in ("PLAYERSWINGAMESPY", "PLAYERSWINRANKED"):
+    TEAMS_SHIFT[_w] = [
+        ('<POSITIONING x_percent="30" y="15" variable_inc="1"', 'y="15"', 'y'),
+        ('<POSITIONING y="40" inc_y="25">', 'y="40"', 'y'),
+        ('<COMBOBOX name="rules3" title="" left="161" top="81"', 'top="81"', 'top'),
+        ('<IFACERECT name="misc_tile1" left="10" top="275"', 'top="275"', 'top'),
+        ('<BUTTON name="apply" title="Apply Changes" left="54" right_inverse="59" top="244"', 'top="244"', 'top'),
+        ('<STRINGBOX name="chat_receive" left="21" top="290"', 'top="290"', 'top'),
+    ]
+TEAMS_IN_RULES = '          <COMBOBOX name="rules0" width="230" height="21"/>\n'
+# The minor rules (Start With...) in two columns (the user, 2026-11-28; setup_layout.c places them
+# after the game's one-column layout): 13 rows become 7, so the rules panel is MINOR_SAVED shorter
+# and the boxes under the minor rules move up by as much. Room is left for 8 rows (16 rules).
+MINOR_SAVED = 5 * 24
+RULES_UP = [  # in the RULESWIN block: (text, attribute) moved up by MINOR_SAVED
+    ('<IFACERECT name="misc_tile2" left="10" top="569"', 'top'),
+    ('<POSITIONING y="584" inc_y="26">', 'y'),
+    ('<POSITIONING x="20" y="584">', 'y'),
+    ('<CHECK name="unitbans" show="0" left_percent="360" top="584"', 'top'),
+    ('<POSITIONING x="20" y="610" inc_y="26">', 'y'),
+    ('<POSITIONING y="714">', 'y'),
+]
+RULES_SHORTER = [('percent_width="-395" height="751">', 'percent_width="-395" height="%d">' % (751 - MINOR_SAVED)),
+                 ('<CUSTOMWIN name="customwin" left="0" top="205" right_inverse="0" height="403">',
+                  '<CUSTOMWIN name="customwin" left="0" top="205" right_inverse="0" height="%d">' % (403 - MINOR_SAVED)),
+                 ('<STRINGBOX name="description" left="20" top="80" right_inverse="20" height="240"/>',
+                  '<STRINGBOX name="description" left="20" top="80" right_inverse="20" height="%d"/>' % (240 - MINOR_SAVED))]
+# The square with the chosen Map Style's picture, right of the major rules (build_map_styles.py's
+# art; setup_layout.c places it and draws it as this button)
+MAP_BUTTON = '      <BUTTON name="rr_mappic" title="" show="0" left="0" top="0" width="10" height="10"/>\n'
+
+
+def block_of(src, win):
+    """start and end of a window's block; the end at the start of its closing tag's line"""
+    start = src.index("<%s " % win)
+    return start, src.rindex("\n", start, src.index("</%s>" % win, start)) + 1
+
+
+def setup_rules_layout(src):
+    for old, new in RULE_FIELDS + RULES_SHORTER:
+        assert src.count(old) == 1, old
+        src = src.replace(old, new)
+    assert src.count(TEAMS_IN_RULES) == 1
+    src = src.replace(TEAMS_IN_RULES, "")
+    start, end = block_of(src, "RULESWIN")
+    block = src[start:end]
+    for old, key in RULES_UP:
+        assert block.count(old) == 1, old
+        value = int(re.search(r'\b%s="(\d+)"' % key, old).group(1))
+        block = block.replace(old, re.sub(r'\b%s="\d+"' % key, '%s="%d"' % (key, value - MINOR_SAVED), old))
+    src = src[:start] + block + MAP_BUTTON + src[end:]
+    for win, moves in TEAMS_SHIFT.items():
+        start, end = block_of(src, win)
+        block = src[start:end]
+        for old, attr, key in moves:
+            assert block.count(old) == 1, (win, old)
+            value = int(attr.split('"')[1]) + TEAMS_ROW
+            block = block.replace(old, old.replace(attr, '%s="%d"' % (key, value)))
+        extra = TEAMS_COMBO
+        if win == "PLAYERSWINSOLO":
+            assert block.count('<POSITIONING y="30">') == 7
+            block = block.replace('<POSITIONING y="30">', '<POSITIONING y="0">')
+            extra += SLOT_BUTTONS
+        src = src[:start] + block + extra + src[end:]
+    anchor = '<IFACETEX name="team_color"'
+    assert src.count(anchor) == 1
+    return src.replace(anchor, "\n    ".join(build_map_styles.tex_lines()) + "\n    " + anchor)
+
+
 def setup_flags(src, flags):
     """The flag atlas and one IFACETEX "flag_<tribe index>" per flag, in the SETUPWIN block
     next to team_color, where the window's find_tex looks them up."""
@@ -1624,6 +1743,7 @@ def main(game, out):
     build_hud_digits.main(out)
     build_survival_bar.main(out)
     build_survival_cards.main(out, write_tga)
+    build_map_styles.main(out, write_tga)
     path = os.path.join(out, "Data", "conquest.xml")
     open(path, "w", encoding="utf-8").write(build_conquest_xml(game))
     print(path)
