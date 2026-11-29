@@ -1499,7 +1499,8 @@ def qol_buttons(src):
 # DLL over check boxes) and the setup screen's check boxes, the same in single player and
 # multiplayer: the right column holds boxes 0-4 (Save to Profile ... Cooperative AI; the DLL shows
 # Cooperative AI greyed in multiplayer, which has none), the left column's first row the slider
-# with the Units button beside it, and the multiplayer-only boxes 5-10 (Allow Observer Chat ...
+# with the Units button beside it, the Experimental button under that (2026-11-29; boxes 5-9 narrowed
+# to 33 % to make room), and the multiplayer-only boxes 5-10 (Allow Observer Chat ...
 # Require Random Nations) the rest: 5-9 under the slider, 10 under Cooperative AI. In single
 # player those stay hidden. The slider's art is the game's own: the horizontal track
 # (interface.xml's slider_horz) and the caret of the options screen's sliders, both in
@@ -1512,8 +1513,9 @@ NO_NUKES = ('      <POSITIONING x="20" y="584">\n'
             '        <CHECK name="nonukes" show="0" percent_width="310" height="21"/>\n'
             '      </POSITIONING>\n'
             '      <CHECK name="unitbans" show="0" left_percent="360" top="584" percent_width="160" height="21"/>\n'
+            '      <CHECK name="unitbans_exp" show="0" left_percent="360" top="610" percent_width="160" height="21"/>\n'
             '      <POSITIONING x="20" y="610" inc_y="26">\n' +
-            "".join('        <CHECK name="check%d" show="0" percent_width="400" height="21"/>\n' % i for i in range(5, 10)) +
+            "".join('        <CHECK name="check%d" show="0" percent_width="330" height="21"/>\n' % i for i in range(5, 10)) +
             '      </POSITIONING>\n'
             '      <POSITIONING y="714">\n'
             '        <CHECK name="check10" show="0" right_inverse="14" percent_width="-400" height="21"/>\n'
@@ -1595,6 +1597,8 @@ RULE_FIELDS = [
 # a "+" button on the first free row adds a computer player and an "X" in the empty Colour column of
 # each computer row removes it, so rows 1..7 no longer leave Other Nations its line under row 0
 # (their inner POSITIONING y 30 -> 0), and the panel keeps its height with the Teams & Allies row.
+# The multiplayer panels get the same buttons: on the host's screen + makes the first Closed row a
+# computer player and X closes a computer row again.
 TEAMS_ROW = 30
 TEAMS_COMBO = '      <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>\n'
 SLOT_BUTTONS = ('      <BUTTON name="rr_add" title="+" show="0" left="0" top="0" width="63" height="21"/>\n' +
@@ -1633,6 +1637,7 @@ RULES_UP = [  # in the RULESWIN block: (text, attribute) moved up by MINOR_SAVED
     ('<POSITIONING y="584" inc_y="26">', 'y'),
     ('<POSITIONING x="20" y="584">', 'y'),
     ('<CHECK name="unitbans" show="0" left_percent="360" top="584"', 'top'),
+    ('<CHECK name="unitbans_exp" show="0" left_percent="360" top="610"', 'top'),
     ('<POSITIONING x="20" y="610" inc_y="26">', 'y'),
     ('<POSITIONING y="714">', 'y'),
 ]
@@ -1676,7 +1681,7 @@ def setup_rules_layout(src):
         if win == "PLAYERSWINSOLO":
             assert block.count('<POSITIONING y="30">') == 7
             block = block.replace('<POSITIONING y="30">', '<POSITIONING y="0">')
-            extra += SLOT_BUTTONS
+        extra += SLOT_BUTTONS  # multiplayer: the host's + / X (setup_layout.c), 2026-11-29
         src = src[:start] + block + extra + src[end:]
     anchor = '<IFACETEX name="team_color"'
     assert src.count(anchor) == 1

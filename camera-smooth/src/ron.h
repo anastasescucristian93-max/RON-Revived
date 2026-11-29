@@ -40,6 +40,11 @@ extern int g_grid_enabled;
 extern void *g_orig_draw_template;
 void grid_load_config(const char *ini_path);
 void hk_draw_template(void);
+/* ghost buildings while one is placed (build_grid.c), around nation_art.c's draw_build hook */
+extern int g_ghost_enabled;
+typedef struct { char *chad, *rdata; void *rmap; unsigned char alpha; int on; } ghost_t;
+void ghost_begin(ghost_t *g, void *pieces, char *chad, char *rdata);
+void ghost_end(const ghost_t *g);
 
 /* subpixel.c */
 extern int g_subpixel_enabled;
@@ -256,6 +261,11 @@ extern void *g_orig_lobby_row;
 int __attribute__((thiscall)) hk_lobby_row(void *self, char *lb, const short *rect, void *entry);
 void lobby_list_load_config(const char *ini_path);
 void lobby_list_install(void);
+void chatlog_load_config(const char *ini_path); /* chatlog.c: the chat box shows the match's chat */
+void chatlog_install(void);
+void chatlog_new_game(void); /* datacenter.c's Leaders::init hook: the history starts empty */
+void lobbychat_load_config(const char *ini_path); /* lobbychat.c: the game setup's chat, larger and in colour */
+void lobbychat_install(void);
 void lobby_list_publish(void); /* unitbans.c's send_game hook, the host: the lobby key "rr_ver" */
 /* window_title.c: the game window's title reads "Rise of Nations: Revived" ([ui] window_title) */
 void wintitle_load_config(const char *ini_path);
@@ -496,6 +506,12 @@ void follow_install(void);
 extern int g_rally_enabled;
 void rally_load_config(const char *ini_path);
 void rally_install(void);
+
+/* radar.c */
+extern int g_radar_enabled;
+void radar_load_config(const char *ini_path);
+void radar_install(void);
+void radar_draw_screen(void); /* rankfx.c's Console::on_redraw: the radar's filled marks */
 
 /* costs.c */
 extern int g_costs_enabled;

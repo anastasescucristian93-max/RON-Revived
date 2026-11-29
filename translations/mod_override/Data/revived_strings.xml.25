@@ -74,6 +74,12 @@
 	<STRING en="%d of %d units turned off">Отключено отрядов: %d из %d</STRING>
 	<STRING en="Click a unit to turn only that one off: the line skips it. The X turns off a whole column.">Нажмите на отряд, чтобы отключить только его: линия его пропустит. X отключает весь столбец.</STRING>
 	<STRING en="Only the host can change them.">Изменить их может только хост.</STRING>
+	<STRING en="Experimental">Экспериментальные</STRING>
+	<STRING en="off">выкл.</STRING>
+	<STRING en="%d on">вкл.: %d</STRING>
+	<STRING en="EXPERIMENTAL UNITS">ЭКСПЕРИМЕНТАЛЬНЫЕ ЮНИТЫ</STRING>
+	<STRING en="%d of %d units turned on">Включено: %d из %d</STRING>
+	<STRING en="New units, still being balanced. They are off unless you turn them on here.">Новые юниты, ещё не сбалансированы. Они выключены, пока вы не включите их здесь.</STRING>
 	<STRING en="City Repair: On">Ремонт города: вкл.</STRING>
 	<STRING en="City Repair: Off">Ремонт города: выкл.</STRING>
 	<STRING en="The city repairs its damaged buildings by itself, one at a time, the most damaged first, and pays for it as a Citizen does.">Город сам ремонтирует свои повреждённые здания по одному, начиная с самого повреждённого, и платит за это, как горожанин.</STRING>

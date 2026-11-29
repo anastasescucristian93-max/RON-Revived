@@ -314,7 +314,11 @@ def craft_help(text):
 
 def button_icons(game, out):
     for name, step, size in ((UNITS_ATLAS, CELL_STEP, CELL_SIZE), (UNITS_ATLAS.replace(".tga", "_half.tga"), (31, 20), (30, 19))):
-        atlas = Image.open(os.path.join(game, "art", name)).convert("RGBA")
+        # on the Airdrop mod's version of the page (the Radar Truck's and the Drone Swarm's icons)
+        src = os.path.join(ROOT, "paradrop", "mod_override", "art", name)
+        if not os.path.exists(src):
+            src = os.path.join(game, "art", name)
+        atlas = Image.open(src).convert("RGBA")
         for *_, file, (page, (col, row)), _ in CRAFTS:
             if not file:
                 continue

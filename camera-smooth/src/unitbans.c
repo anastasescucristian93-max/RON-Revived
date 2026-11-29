@@ -12,6 +12,10 @@
  *    the one after it can be researched, and that upgrade turns them straight into the later
  *    unit (LeaderData::check_predecessor below). The X above a column turns the whole column
  *    off, or on again when it is all off. "Allow all" turns everything on.
+ *  - Experimental units (k_ub_exp: the Radar Truck, the Drone Swarm) have their own window, from
+ *    an "Experimental" button under the Units button. They are off unless turned on there: for
+ *    them a set bit in the list means "on" (blocked() below), so an empty list, an older list
+ *    and a lobby without the key all leave them off.
  *  - The rule: LeaderData::type_eligible (datacenter.c's hook) asks unitbans_type_blocked; 0 =
  *    not offered, as the Nukes slider's None. The game asks it about the type a nation really
  *    gets (LeaderData::get_graft first), so a nation's unique unit is its own entry.
@@ -102,6 +106,7 @@
 #define BIT_ON      22     /* Game+0x20: units turned off in this game */
 #define HASH_SHIFT  23     /* Game+0x20 bits 23..30: the list's hash */
 #define BOX_ID      15
+#define XBOX_ID     17     /* the Experimental button (16 is nonukes.c's greyed check4) */
 #define CLICK_SOUND 0x111
 #define FIRST_TYPE  0x32
 #define END_TYPE    0x19E
@@ -183,6 +188,18 @@ static int any(const unsigned char *l)
     return 0;
 }
 
+/* an experimental unit: off unless its bit is set */
+static int is_exp(int e)
+{
+    for (int i = 0; k_ub_exp[i] >= 0; i++)
+        if (k_ub_exp[i] == e)
+            return 1;
+    return 0;
+}
+
+/* the entry is not offered with this list */
+static int blocked(const unsigned char *l, int e) { return bit(l, e) ^ is_exp(e); }
+
 static unsigned hash8(const unsigned char *l)
 {
     unsigned h = 2166136261u;
@@ -192,8 +209,8 @@ static unsigned hash8(const unsigned char *l)
 }
 
 /* One unit alone: the rest of its line stays as it is (check_predecessor skips it). */
-static void turn_off(unsigned char *l, int e) { set_bit(l, e, 1); }
-static void turn_on(unsigned char *l, int e) { set_bit(l, e, 0); }
+static void turn_off(unsigned char *l, int e) { set_bit(l, e, !is_exp(e)); }
+static void turn_on(unsigned char *l, int e) { set_bit(l, e, is_exp(e)); }
 
 static void to_text(const unsigned char *l, char *out, int size)
 {
@@ -296,10 +313,7 @@ static int multiplayer_game(void)
 
 int unitbans_type_blocked(int type)
 {
-    if (!g_unitbans_enabled || type < FIRST_TYPE || type >= END_TYPE)
-        return 0;
-    unsigned *f = game_flags();
-    if (!f || !(*f >> BIT_ON & 1))
+    if (type < FIRST_TYPE || type >= END_TYPE)
         return 0;
     if (!g_mapped) {
         map_types();
@@ -307,7 +321,12 @@ int unitbans_type_blocked(int type)
             return 0;
     }
     int e = g_entry_of[type];
-    return e >= 0 && bit(g_game, e);
+    if (e < 0)
+        return 0;
+    unsigned *f = game_flags();
+    if (!g_unitbans_enabled || !f || !(*f >> BIT_ON & 1))
+        return is_exp(e); /* no list in this game: the experimental units stay off */
+    return blocked(g_game, e);
 }
 
 /* Every simulation frame (nonukes_frame): a loaded game whose list is not this session's. */
@@ -334,9 +353,9 @@ void unitbans_frame(void)
 
 /* ---- the setup screen ----------------------------------------------------------------------- */
 
-static char *g_sw, *g_box;
-static void *g_box_vt[VT_COPY / 4 + 1];
-static int g_box_down;
+static char *g_sw, *g_box, *g_xbox; /* the Units button, the Experimental button */
+static void *g_box_vt[VT_COPY / 4 + 1], *g_xbox_vt[VT_COPY / 4 + 1];
+static char *g_box_down;
 static _Alignas(16) unsigned char g_panel[0x400];
 static void *g_panel_vt[VT_COPY / 4 + 1];
 static int g_panel_made, g_panel_ready, g_panel_down;
@@ -355,13 +374,28 @@ static int may_change(void) { return g_sw && (solo() || is_host()); }
    lobby's. */
 static unsigned char *shown_list(void) { return may_change() ? g_local : g_lobby; }
 
+/* the Units window's units turned off (the experimental ones not counted) */
 static int count_off(const unsigned char *l, int *total)
 {
     int n = 0, all = 0;
     for (int e = 0; e < UB_ENTRIES; e++)
-        if (g_present[e]) {
+        if (g_present[e] && !is_exp(e)) {
             all++;
             n += bit(l, e);
+        }
+    if (total)
+        *total = all;
+    return n;
+}
+
+/* the experimental units turned on */
+static int count_exp_on(const unsigned char *l, int *total)
+{
+    int n = 0, all = 0;
+    for (int i = 0; k_ub_exp[i] >= 0; i++)
+        if (g_present[k_ub_exp[i]]) {
+            all++;
+            n += bit(l, k_ub_exp[i]);
         }
     if (total)
         *total = all;
@@ -646,7 +680,7 @@ typedef struct {
 #define MAX_COLS  32
 #define MAX_CELLS 400
 static struct {
-    int tab;                  /* 0 standard, 1 unique */
+    int tab;                  /* 0 standard, 1 unique, 2 the experimental window (no tabs) */
     int w, h;                 /* the window (the whole setup screen) */
     short box[4];             /* the panel inside it, from the top of the screen */
     int title_b, foot_t;
@@ -659,12 +693,15 @@ static struct {
     int ncells;
 } L;
 
+#define EXP_TAB 2
+static const short *page_table(int tab) { return tab == EXP_TAB ? k_ub_exp : tab ? k_ub_nation : k_ub_std; }
+
 /* The columns of a page: starts in their table and, for nations, the tribe. */
 static int page_columns(int tab, short *start, short *tribe)
 {
     int n = 0;
-    const short *tbl = tab ? k_ub_nation : k_ub_std;
-    int count = tab ? UB_NATIONS : UB_STD_COLS;
+    const short *tbl = page_table(tab);
+    int count = tab == EXP_TAB ? 1 : tab ? UB_NATIONS : UB_STD_COLS;
     int at = 0;
     for (int c = 0; c < count; c++) {
         int first = at, shown = 0;
@@ -673,7 +710,7 @@ static int page_columns(int tab, short *start, short *tribe)
             at++;
         }
         at++;
-        if (!shown || n >= MAX_COLS || (tab && c >= g_num_tribes))
+        if (!shown || n >= MAX_COLS || (tab == 1 && c >= g_num_tribes))
             continue;
         start[n] = (short)first;
         tribe[n] = (short)c;
@@ -684,7 +721,7 @@ static int page_columns(int tab, short *start, short *tribe)
 
 static int column_rows(int tab, int start)
 {
-    const short *tbl = tab ? k_ub_nation : k_ub_std;
+    const short *tbl = page_table(tab);
     int n = 0;
     for (int i = start; tbl[i] >= 0; i++)
         n += g_present[tbl[i]];
@@ -782,7 +819,7 @@ static void layout(void)
     int xb = XB, xt = pt + (S(TITLE) - xb) / 2;
     add_cell(pl + pw - S(PAD) - xb, xt, pl + pw - S(PAD), xt + xb, K_CLOSE, 0);
     int tt = L.title_b + (S(TABS) - 26) / 2, tl = pl + S(PAD);
-    for (int t = 0; t < 2; t++) {
+    for (int t = 0; t < 2 && L.tab != EXP_TAB; t++) {
         int w = text_width(win, t ? "Unique units" : "Standard units", 12, 1) + 40;
         add_cell(tl, tt, tl + w, tt + 26, K_TAB, t);
         tl += w + 8;
@@ -791,7 +828,7 @@ static void layout(void)
     add_cell(pl + pw - S(PAD) - aw, tt, pl + pw - S(PAD), tt + 26, K_ALLOW, 0);
 
     /* the columns, band by band: a header (the X, a nation's flag) over the unit slots */
-    const short *tbl = L.tab ? k_ub_nation : k_ub_std;
+    const short *tbl = page_table(L.tab);
     int y = L.title_b + S(TABS);
     int band_w = per * cw + (per - 1) * gap, x0 = pl + (pw - band_w) / 2;
     int sw_ = S(ICON_W + 2 * SLOT), sh = S(ICON_H + 2 * SLOT), step = S(ICON_H + 2 * SLOT + ROW_GAP);
@@ -809,7 +846,7 @@ static void layout(void)
             L.col_list[c] = start[c];
             L.col_tribe[c] = tribe[c];
             cell_t *h = add_cell(x, y, x + cw, y + S(HEAD), K_COLUMN, c);
-            int bl = L.tab ? x + cw - S(COL_IN) - xb : x + (cw - xb) / 2, bt = y + (S(HEAD) - xb) / 2;
+            int bl = L.tab == 1 ? x + cw - S(COL_IN) - xb : x + (cw - xb) / 2, bt = y + (S(HEAD) - xb) / 2;
             h->x[0] = (short)bl, h->x[1] = (short)(bl + xb), h->x[2] = (short)bt, h->x[3] = (short)(bt + xb);
             int ry = y + S(HEAD), rx = x + (cw - sw_) / 2;
             for (int i = start[c]; tbl[i] >= 0; i++)
@@ -826,9 +863,9 @@ static void layout(void)
 
 static int column_all_off(const unsigned char *l, int c)
 {
-    const short *tbl = L.tab ? k_ub_nation : k_ub_std;
+    const short *tbl = page_table(L.tab);
     for (int i = L.col_list[c]; tbl[i] >= 0; i++)
-        if (g_present[tbl[i]] && !bit(l, tbl[i]))
+        if (g_present[tbl[i]] && !blocked(l, tbl[i]))
             return 0;
     return 1;
 }
@@ -903,7 +940,7 @@ static void draw_panel(void)
     for (int i = 0; i < L.ncells; i++) {
         cell_t *c = &L.cells[i];
         if (c->kind == K_UNIT && !icon(c->arg, c->r[0] + in, c->r[2] + in, c->r[1] - in, c->r[3] - in,
-                                       bit(l, c->arg) ? 0xFF707070u : 0xFFFFFFFFu))
+                                       blocked(l, c->arg) ? 0xFF707070u : 0xFFFFFFFFu))
             put_string(win, c->r[0] + 4, c->r[2] + 4, c->r[1] - 2, c->r[3], entry_name(c->arg), 11, 0, T_WHITE, 0);
     }
 
@@ -911,12 +948,12 @@ static void draw_panel(void)
     *depth() = base + 2;
     for (int i = 0; i < L.ncells; i++) {
         cell_t *c = &L.cells[i];
-        if (c->kind == K_UNIT && bit(l, c->arg))
+        if (c->kind == K_UNIT && blocked(l, c->arg))
             piece(P_BAN, c->r[0] + in, c->r[2] + in, c->r[1] - in, c->r[3] - in, 0x802020C0u);
         if (c->kind == K_UNIT && edit && inside(mx, my, c->r))
             piece(P_GLOW, c->r[0], c->r[2], c->r[1], c->r[3], 0x403CBEE6u);
     }
-    if (L.tab)
+    if (L.tab == 1)
         for (int i = 0; i < L.ncells; i++) {
             cell_t *c = &L.cells[i];
             void *flag = c->kind == K_COLUMN ? flags_tex(L.col_tribe[c->arg]) : NULL;
@@ -930,7 +967,8 @@ static void draw_panel(void)
 
     /* the words: the title, the tabs, the name of what the mouse is on, the count and the hint */
     *depth() = base + 4;
-    put_text(win, B[0], B[2], B[1], L.title_b, "UNITS IN THIS GAME", 14, 1, T_GOLD, 1);
+    int exp = L.tab == EXP_TAB;
+    put_text(win, B[0], B[2], B[1], L.title_b, exp ? "EXPERIMENTAL UNITS" : "UNITS IN THIS GAME", 14, 1, T_GOLD, 1);
     for (int i = 0; i < L.ncells; i++) {
         cell_t *c = &L.cells[i];
         if (c->kind == K_TAB)
@@ -941,20 +979,21 @@ static void draw_panel(void)
     }
     int ft = L.foot_t + 6, fl = B[0] + S(PAD), fr = B[1] - S(PAD);
     if (hover_kind == K_UNIT)
-        put_string(win, fl, ft, fr, ft + 18, entry_name(hover_arg), 14, 1, bit(l, hover_arg) ? T_RED : T_GOLD, 0);
-    else if (hover_kind == K_COLUMN && L.tab)
+        put_string(win, fl, ft, fr, ft + 18, entry_name(hover_arg), 14, 1, blocked(l, hover_arg) ? T_RED : T_GOLD, 0);
+    else if (hover_kind == K_COLUMN && L.tab == 1)
         put_string(win, fl, ft, fr, ft + 18, tribe_name(L.col_tribe[hover_arg]), 14, 1, T_GOLD, 0);
-    int total = 0, n = count_off(l, &total);
+    int total = 0, n = exp ? count_exp_on(l, &total) : count_off(l, &total);
     char s[160];
-    snprintf(s, sizeof s, lang_text("%d of %d units turned off"), n, total);
+    snprintf(s, sizeof s, lang_text(exp ? "%d of %d units turned on" : "%d of %d units turned off"), n, total);
     unsigned char str[64] = { 0 };
     lang_string(str, s);
     int sw2 = string_width(win, str, 12, 1);
-    put_string(win, fr - sw2, ft, fr, ft + 18, str, 12, 1, n ? T_RED : T_GREY, 0);
+    put_string(win, fr - sw2, ft, fr, ft + 18, str, 12, 1, exp ? (n ? T_GOLD : T_GREY) : n ? T_RED : T_GREY, 0);
     ((fn_v)VA(VA_STRING_CLOSE))(str);
     put_text(win, fl, ft + 20, fr, B[3] - 2,
-             edit ? "Click a unit to turn only that one off: the line skips it. The X turns off a whole column."
-                  : "Only the host can change them.",
+             !edit ? "Only the host can change them."
+             : exp ? "New units, still being balanced. They are off unless you turn them on here."
+                   : "Click a unit to turn only that one off: the line skips it. The X turns off a whole column.",
              11, 0, T_GREY, 0);
     *depth() = base;
 }
@@ -969,10 +1008,14 @@ static void panel_close(void)
         ((fn_v)VA(VA_WINDOW_HIDE))(g_panel);
 }
 
-static void panel_open(void)
+static void panel_open(int exp)
 {
     if (!g_panel_ready || !g_sw)
         return;
+    if (exp)
+        L.tab = EXP_TAB;
+    else if (L.tab == EXP_TAB)
+        L.tab = 0;
     map_types();
     find_art(g_sw);
     short *sr = (short *)(g_sw + WIN_RECT);
@@ -1014,19 +1057,22 @@ static void panel_click(int x, int y)
         if (!may_change())
             return;
         if (c->kind == K_ALLOW) {
-            memset(g_local, 0, UB_BYTES);
+            /* this window's units only: the Units window leaves the experimental ones as they are */
+            for (int e = 0; e < UB_ENTRIES; e++)
+                if (is_exp(e) == (L.tab == EXP_TAB))
+                    turn_on(g_local, e);
         } else if (c->kind == K_COLUMN) {
-            const short *tbl = L.tab ? k_ub_nation : k_ub_std;
+            const short *tbl = page_table(L.tab);
             int off = column_all_off(g_local, c->arg);
             for (int k = L.col_list[c->arg]; tbl[k] >= 0; k++)
                 if (g_present[tbl[k]]) {
                     if (off)
                         turn_on(g_local, tbl[k]);
                     else
-                        set_bit(g_local, tbl[k], 1);
+                        turn_off(g_local, tbl[k]);
                 }
         } else if (c->kind == K_UNIT) {
-            if (bit(g_local, c->arg))
+            if (blocked(g_local, c->arg))
                 turn_on(g_local, c->arg);
             else
                 turn_off(g_local, c->arg);
@@ -1115,40 +1161,66 @@ static void make_panel(char *sw)
 __attribute__((used, thiscall)) static void c_box_ldown(char *box, int x, int y)
 {
     (void)x, (void)y;
-    if (box == g_box)
-        g_box_down = 1;
+    if (box && (box == g_box || box == g_xbox))
+        g_box_down = box;
 }
 
 __attribute__((used, thiscall)) static void c_box_lup(char *box, int x, int y)
 {
     (void)x, (void)y;
-    if (box != g_box || !g_box_down)
+    if (!box || box != g_box_down)
         return;
-    g_box_down = 0;
+    g_box_down = NULL;
     click_sound();
+    if (box == g_xbox) {
+        panel_open(1);
+        return;
+    }
     if (survival_setup_active()) { /* the Survival setup: the button chooses the hero */
         survival_hero_toggle();
         return;
     }
-    panel_open();
+    panel_open(0);
 }
 
-static char *find_box(char *sw)
+static char *find_named(char *sw, const char *name)
 {
     char *rules = sw + SW_RULES;
     unsigned char str[64];
-    game_string("unitbans", str);
+    game_string(name, str);
     char *box = ((find_t)(*(void ***)rules)[VT_FIND / 4])(rules, str, 0);
     ((fn_v)VA(VA_STRING_CLOSE))(str);
     return box;
+}
+
+static char *find_box(char *sw) { return find_named(sw, "unitbans"); }
+
+/* a setupwin.xml check box made into one of our buttons: its id, the setup's font, our mouse slots */
+static void make_button(char *sw, char *box, int id, void **vt)
+{
+    ((fn_v_i)VA(VA_SET_ID))(box, id);
+    void **font = *(void ***)(sw + SW_FONT);
+    if (font) {
+        if (*font)
+            *(void **)(box + CB_FONT) = font;
+        *(int *)(box + CB_FONT + 4) = 0;
+        *(int *)(box + CB_FONT + 8) = 0;
+    }
+    char *buf = box + WIN_BUFFER;
+    memcpy(buf + 0x90, (void *)VA(VA_WHITE), 12);
+    memcpy(buf + 0xCC, (void *)VA(VA_COLOR_NONE), 12);
+    buf[0x108] = 1;
+    buf[0x10D] = 1;
+    own_vtable(box, vt, (void (*)(void))c_box_ldown, (void (*)(void))c_box_lup, (void (*)(void))c_panel_nothing);
+    ((fn_v_i)(*(void ***)box)[VT_SHOW / 4])(box, 0);
 }
 
 /* nonukes.c's c_nn_setup_checks, after the game's setup_checks */
 void unitbans_setup(char *sw)
 {
     g_sw = sw;
-    g_box = NULL;
-    g_box_down = 0;
+    g_box = g_xbox = NULL;
+    g_box_down = NULL;
     if (!g_unitbans_enabled)
         return;
     map_types();
@@ -1159,34 +1231,55 @@ void unitbans_setup(char *sw)
             logf_("units: no unitbans box in setupwin.xml (ui-theme not installed?)");
         return;
     }
-    ((fn_v_i)VA(VA_SET_ID))(g_box, BOX_ID);
-    void **font = *(void ***)(sw + SW_FONT);
-    if (font) {
-        if (*font)
-            *(void **)(g_box + CB_FONT) = font;
-        *(int *)(g_box + CB_FONT + 4) = 0;
-        *(int *)(g_box + CB_FONT + 8) = 0;
+    make_button(sw, g_box, BOX_ID, g_box_vt);
+    g_xbox = find_named(sw, "unitbans_exp");
+    if (g_xbox) {
+        make_button(sw, g_xbox, XBOX_ID, g_xbox_vt);
+        if (survival_setup_active())
+            survival_hide_box(g_xbox); /* Survival: no experimental units */
     }
-    char *buf = g_box + WIN_BUFFER;
-    memcpy(buf + 0x90, (void *)VA(VA_WHITE), 12);
-    memcpy(buf + 0xCC, (void *)VA(VA_COLOR_NONE), 12);
-    buf[0x108] = 1;
-    buf[0x10D] = 1;
-    own_vtable(g_box, g_box_vt, (void (*)(void))c_box_ldown, (void (*)(void))c_box_lup,
-               (void (*)(void))c_panel_nothing);
-    ((fn_v_i)(*(void ***)g_box)[VT_SHOW / 4])(g_box, 0);
     make_panel(sw);
     if (!solo() && is_host())
         send_lobby();
     static int said;
     if (!said++)
-        logf_("units: button in the game setup (%d units in the table)", UB_ENTRIES);
+        logf_("units: button in the game setup (%d units in the table, experimental button %s)", UB_ENTRIES,
+              g_xbox ? "found" : "missing");
 }
 
 /* nonukes.c's c_nn_check_redraw: 1 when it drew the box */
 int unitbans_check_redraw(char *sw, char *box, int id)
 {
     (void)sw;
+    if (box && box == g_xbox && id == XBOX_ID) {
+        if (survival_setup_active())
+            return 1;
+        /* "Experimental: off" / "Experimental: 2 on", or "Experimental" when that does not fit */
+        int ex = -1, ey = -1;
+        ((mouse_t)VA(VA_GET_MOUSE_POS))(box, &ex, &ey);
+        short *er = (short *)(box + WIN_RECT);
+        int ew = er[1] - er[0], eh = er[3] - er[2];
+        short eall[4] = { 0, (short)ew, 0, (short)eh };
+        int ehover = inside(ex, ey, eall) && !is_open();
+        int on = count_exp_on(shown_list(), NULL);
+        fill(0, 1, ew, eh - 1, ehover ? 0xF0384450u : 0xE0262E36u);
+        frame(0, 1, ew, eh - 1, ehover || on ? C_BORDER : 0xFF5A6470u);
+        char etext[96], efinal[128];
+        if (on)
+            snprintf(etext, sizeof etext, "%s: %s", lang_text("Experimental"), lang_text("%d on"));
+        else
+            snprintf(etext, sizeof etext, "%s: %s", lang_text("Experimental"), lang_text("off"));
+        snprintf(efinal, sizeof efinal, etext, on);
+        if (text_width(box, efinal, 12, 1) > ew - 8)
+            snprintf(efinal, sizeof efinal, "%s", lang_text("Experimental"));
+        (*depth())++;
+        unsigned char es[64] = { 0 };
+        lang_string(es, efinal);
+        put_string(box, 0, 0, ew, eh, es, 12, 1, on ? T_GOLD : T_WHITE, 1);
+        ((fn_v)VA(VA_STRING_CLOSE))(es);
+        (*depth())--;
+        return 1;
+    }
     if (!box || box != g_box || id != BOX_ID)
         return 0;
     if (survival_setup_active()) { /* "Hero: Infantry" / "Hero: Cavalry" (survival.c) */
@@ -1264,8 +1357,9 @@ void unitbans_setup_game(char *sw)
     unsigned *f = game_flags();
     if (f) {
         *f &= ~(1u << BIT_ON | 0xFFu << HASH_SHIFT);
-        if (any(g_game))
-            *f |= 1u << BIT_ON | hash8(g_game) << HASH_SHIFT;
+        /* always: without bit 22 the experimental units count as off (unitbans_type_blocked), so a
+           game with every unit on, the experimental ones too, needs it as well */
+        *f |= 1u << BIT_ON | hash8(g_game) << HASH_SHIFT;
     }
     g_checked = -1;
     panel_close();
@@ -1277,6 +1371,8 @@ void unitbans_setup_game(char *sw)
     } else {
         logf_("units: the game starts with every unit");
     }
+    int etotal = 0, eon = count_exp_on(g_game, &etotal);
+    logf_("units: %d of %d experimental units on", eon, etotal);
 }
 
 /* ---- the lobby ------------------------------------------------------------------------------ */

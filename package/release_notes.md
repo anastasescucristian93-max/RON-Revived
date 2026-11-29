@@ -21,24 +21,18 @@ The `-core`, `-art` and `-music` zips and `RON_Revived_update.txt` are for the u
 
 ## New in this version
 
-- **Fixed: multiplayer games went out of sync** a few minutes in when a player had an idle merchant (the automatic trading changed a counter the game compares between players), or when a player had already played a match in the same session. **Every player of a multiplayer game needs this version.**
-- **A new game setup screen**: the rules sit right behind their labels with a picture of the chosen map style beside them, the rules under them are in two columns, and Teams & Allies sits at the top of the players list. In single player, a **+** on the first free row adds a computer player and an **X** on a computer's row removes it (instead of the Other Nations count).
+**Every player of a multiplayer game needs this version** (new units, cheaper districts).
 
-Since 2026.11.26, a livelier picture (it changes only what you see):
-
-- **Contact shadows**: a soft shade where things meet the ground, at the foot of buildings and walls, under and between units, along field edges and inside groups of trees.
-- **Cloud shadows**: soft shadows of a few clouds drift slowly over the map with the wind, over the ground, buildings and units alike.
-- **Trees sway in the wind**: the tops of the trees sway gently while the trunks stay rooted.
-- **Softer light**: bright parts (snow, sand, white walls, fire) keep their colour instead of turning into flat patches, with a soft glow, even with the game's Bloom setting off.
-- **The fog of war comes and goes gradually**: the fog on the ground and the darkening of trees no longer switch at once when your units' sight leaves an area.
-- In a game, **Ctrl+F10** shows the game's own picture on the left half and the new one on the right; **Ctrl+F9** turns the new look off and on. Every effect has its own setting under `[graphics]` and `[fog]` in `ron_camera.ini`.
-
-Also since 2026.11.26:
-
-- **Queue as many missiles as you want in a Missile Silo**: the next one goes in, ready, as soon as you launch; with several silos selected, one click queues one in each. In multiplayer every player needs this version.
-- **Selecting the whole army no longer moves the camera** (the Cycle Military key pressed twice).
-- **Unit cards**: with several units selected, a button on the selection panel shows one card per unit with its own health bar.
-- **Fixed: Aircraft Carrier planes looked like the Airdrop's Chinook.**
+- **Experimental units**: new units still being balanced are off unless the host turns them on, with the new **Experimental** button under Units in the game setup. The first two:
+  - **Radar Truck** (Factory, Modern Age): an unarmed truck that marks every enemy unit and building hidden in the fog inside its range, for you and your allies. Everyone sees its range circle.
+  - **Drone Swarm** (Factory, Information Age): four FPV drones that fly at their target and blow up on it, deadly against infantry, weak against tanks and buildings.
+- **City districts are cheaper**: Housing 3500 Food + 2300 Knowledge, Commerce 2550 Knowledge + 2550 Wealth, Industrial 2550 Knowledge + 1700 Wealth.
+- **Chat history**: Enter opens the chat box with the whole match's conversation above the line you type in, in a larger font, senders in their team colour. Scroll back with the mouse wheel or PageUp / PageDown.
+- **Readable chat in the game setup**: a larger font, the sender's name in bold gold, the game's own notices (host, joins, countdown) in grey.
+- **+ and X for computer players in multiplayer setups**: the host adds a computer player on the first Closed row with +, and closes a computer row with X.
+- **See-through buildings while you place one**: nearby buildings turn see-through and their footprints show in the build grid, so you see where the next one fits.
+- **Rally points**: a right-click that slipped a few pixels no longer becomes a drag; it sets the rally point.
+- **Fixed**: a crash during a match (the setup screen's map picture), and dark stripes the contact shade put on some building walls.
 
 ## What's in it
 

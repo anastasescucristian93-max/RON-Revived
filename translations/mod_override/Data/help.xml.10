@@ -8435,18 +8435,7 @@ tropas de a pie enemigas.
 		</ENTRY>
 		<ENTRY name="BARBARIANPHALANX">
 			<STRING>
-				<BULLET/>
-
-
-
-
-				Exclusiva {Infantería pesada} de Barbarian - poderosas unidades, lento, cuerpo a cuerpo.
-
-
-
-
-
-			</STRING>
+				<BULLET/>{Enjambre de drones}, Siglo de la Información - cuatro pequeños drones FPV con cabeza explosiva. Cada uno vuela hacia su objetivo y estalla sobre él, alcanzando todo lo que haya cerca: letales contra la infantería, débiles contra tanques y edificios. Los antiaéreos y los cazas son los que mejor los derriban, pero la infantería también puede alcanzarlos.</STRING>
 		</ENTRY>
 		<ENTRY name="ROYALGUARD">
 			<STRING>
@@ -8455,8 +8444,7 @@ tropas de a pie enemigas.
 		</ENTRY>
 		<ENTRY name="GREEKMERCS">
 			<STRING>
-				<BULLET/>         {Infantería pesada}, Edad Clásica #ICON28 - unidades cuerpo a cuerpo baratas y lentas.
-      </STRING>
+				<BULLET/>{Camión radar}, Edad Moderna - un camión sin armas con un radar. Las unidades y edificios enemigos ocultos en la niebla de guerra dentro de su alcance aparecen como marcas rojas para ti y tus aliados. Todos los jugadores ven su alcance, con niebla o sin ella.</STRING>
 		</ENTRY>
 		<ENTRY name="IRONCLAD">
 			<STRING>

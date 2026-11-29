@@ -7794,18 +7794,7 @@ Use a habilidade {Franco-atirador} para destruir unidades inimigas.
 		</ENTRY>
 		<ENTRY name="BARBARIANPHALANX">
 			<STRING>
-				<BULLET/>
-            
-
-
-
-         {Infantaria pesada} exclusiva dos bárbaros - unidades corpo a corpo poderosas e lentas.
-
-
-
-
-
-</STRING>
+				<BULLET/>{Enxame de drones}, Era da Informação - quatro pequenos drones FPV com ogivas. Cada um voa até o alvo e explode nele, atingindo tudo o que estiver perto: mortais contra a infantaria, fracos contra tanques e edifícios. Antiaéreos e caças os derrubam melhor, mas a infantaria também pode atingi-los.</STRING>
 		</ENTRY>
 		<ENTRY name="ROYALGUARD">
 			<STRING>
@@ -7813,7 +7802,7 @@ Use a habilidade {Franco-atirador} para destruir unidades inimigas.
 		</ENTRY>
 		<ENTRY name="GREEKMERCS">
 			<STRING>
-				<BULLET/>         {Infantaria pesada}, Idade Clássica #ICON28 - unidades corpo a corpo baratas e lentas.</STRING>
+				<BULLET/>{Caminhão radar}, Era Moderna - um caminhão desarmado com radar. Unidades e edifícios inimigos escondidos na névoa de guerra dentro do seu alcance aparecem como marcas vermelhas para você e seus aliados. Todos os jogadores veem o seu alcance, com névoa ou não.</STRING>
 		</ENTRY>
 		<ENTRY name="IRONCLAD">
 			<STRING>

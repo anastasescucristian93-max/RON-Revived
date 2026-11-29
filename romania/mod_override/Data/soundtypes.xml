@@ -16303,40 +16303,82 @@
       <FILE file="ProduceUnit"/>
     </CREATED>
     <SELECT>
-      <FILE file="ArmorInfantrySelect"/>
+      <FILE file="HelicopterSelect"/>
     </SELECT>
     <MOVE_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="HelicopterSelect"/>
     </MOVE_ACK>
     <PATROL_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="HelicopterSelect"/>
     </PATROL_ACK>
     <ATTACK_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="HelicopterSelect"/>
     </ATTACK_ACK>
     <CAST_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="HelicopterSelect"/>
     </CAST_ACK>
     <FORM_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="HelicopterSelect"/>
     </FORM_ACK>
-    <TRANSFER_ACK>
-      <FILE file="MilitaryBipedMove"/>
-    </TRANSFER_ACK>
-    <GARRISON_ACK>
-      <FILE file="GarrisonAck"/>
-    </GARRISON_ACK>
     <DEATH>
-      <FILE file="Mandeath1"/>
-      <FILE file="Mandeath2"/>
-      <FILE file="Mandeath3"/>
-      <FILE file="Mandeath4"/>
-      <FILE file="Mandeath5"/>
+      <FILE file="HelicopterDeath"/>
     </DEATH>
     <ATTACK>
-      <FILE file="Attack_Sword0"/>
-      <FILE file="Attack_Sword3"/>
+      <FILE file="Attack_Helicopter1"/>
     </ATTACK>
+    <DO_DAMAGE_UNIT>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_DAMAGE_UNIT>
+    <DO_DAMAGE_SIEGE>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_DAMAGE_SIEGE>
+    <DO_DAMAGE_BUILDING>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_DAMAGE_BUILDING>
+    <DO_DAMAGE_CITY>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_DAMAGE_CITY>
+    <DO_MISS_LAND>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_MISS_LAND>
+    <DO_MISS_OCEAN>
+      <FILE file="SplishySplash"/>
+    </DO_MISS_OCEAN>
   </BARBARIANPHALANX>
   <SCHWARZENBERG>
     <CREATED>
@@ -18205,40 +18247,64 @@
       <FILE file="ProduceUnit"/>
     </CREATED>
     <SELECT>
-      <FILE file="ArmorInfantrySelect"/>
+      <FILE file="CaravanMove0"/>
     </SELECT>
     <MOVE_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="WheelCavSelect"/>
     </MOVE_ACK>
     <PATROL_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="WheelCavSelect"/>
     </PATROL_ACK>
     <ATTACK_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="WheelCavSelect"/>
     </ATTACK_ACK>
     <CAST_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="WheelCavSelect"/>
     </CAST_ACK>
     <FORM_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="WheelCavSelect"/>
     </FORM_ACK>
     <TRANSFER_ACK>
-      <FILE file="MilitaryBipedMove"/>
+      <FILE file="WheelCavSelect"/>
     </TRANSFER_ACK>
     <GARRISON_ACK>
       <FILE file="GarrisonAck"/>
     </GARRISON_ACK>
     <DEATH>
-      <FILE file="Mandeath1"/>
-      <FILE file="Mandeath2"/>
-      <FILE file="Mandeath3"/>
-      <FILE file="Mandeath4"/>
-      <FILE file="Mandeath5"/>
+      <FILE file="SiegeDeath1"/>
+      <FILE file="SiegeDeath2"/>
     </DEATH>
-    <ATTACK>
-      <FILE file="Attack_Sword0"/>
-      <FILE file="Attack_Sword3"/>
-    </ATTACK>
+    <GREEKMERCS-DEFAULT-AGE0>
+      <SELECT>
+        <FILE file="Select_Truck"/>
+      </SELECT>
+      <MOVE_ACK>
+        <FILE file="TruckMove1"/>
+      </MOVE_ACK>
+      <PATROL_ACK>
+        <FILE file="TruckMove1"/>
+      </PATROL_ACK>
+      <ATTACK_ACK>
+        <FILE file="TruckMove1"/>
+      </ATTACK_ACK>
+      <CAST_ACK>
+        <FILE file="TruckMove1"/>
+      </CAST_ACK>
+      <FORM_ACK>
+        <FILE file="TruckMove1"/>
+      </FORM_ACK>
+      <TRANSFER_ACK>
+        <FILE file="TruckMove1"/>
+      </TRANSFER_ACK>
+      <GARRISON_ACK>
+        <FILE file="GarrisonAck"/>
+      </GARRISON_ACK>
+      <DEATH>
+        <FILE file="CarTruckExplo1"/>
+        <FILE file="CarTruckExplo2"/>
+        <FILE file="CarTruckExplo3"/>
+      </DEATH>
+    </GREEKMERCS-DEFAULT-AGE0>
   </GREEKMERCS>
   <ROYALGUARD>
     <CREATED>

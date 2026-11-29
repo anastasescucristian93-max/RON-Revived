@@ -88,6 +88,13 @@ Allow all
 %d of %d units turned off
 Click a unit to turn only that one off: the line skips it. The X turns off a whole column.
 Only the host can change them.
+# unitbans.c, the Experimental button ("Experimental: off", "Experimental: 2 on") and window
+Experimental
+off
+%d on
+EXPERIMENTAL UNITS
+%d of %d units turned on
+New units, still being balanced. They are off unless you turn them on here.
 # cityrepair.c, the city's repair switch (tooltip)
 City Repair: On
 City Repair: Off

@@ -50,10 +50,82 @@ typedef void *(__attribute__((thiscall)) *color_t)(void *team, void *out);
 typedef int(__attribute__((thiscall)) *flush_t)(void *pieces, int type, int unused);
 
 int g_rally_enabled;
+static int g_rally_click; /* [qol] rally_drag_click */
 
 void rally_load_config(const char *ini_path)
 {
     g_rally_enabled = GetPrivateProfileIntA("qol", "rally_line", 1, ini_path);
+    g_rally_click = GetPrivateProfileIntA("qol", "rally_drag_click", 1, ini_path);
+}
+
+/* ---- a right-click on buildings stays a click ------------------------------------------
+   Console::on_mouse_move turns a right press into a drag (Console +0x2F0 = 0) once the cursor
+   is a few pixels from the press point. With only buildings selected the drag is a move with a
+   facing: no rally point, the grey cross cursor and the formation ghosts. Here +0x2F0 stays 1
+   for a selection of your buildings only, so the release is Console::right_click (the rally
+   point under the cursor). Airbases with the area strike keep their drag (airstrike.c).
+   Only the local input is changed; the order goes out as the game's own command. */
+#define VA_DRAG_CLEAR   0x007CF18Cu /* on_mouse_move: mov eax,[ebp-0x14] / mov dword [eax+0x2F0],0 */
+#define VA_DRAG_NEXT    0x007CF1A1u /* where both branches of that test go on */
+#define FIRST_BUILDING  2000        /* object ids from 2000 up are buildings */
+
+int airstrike_area_drag(void); /* airstrike.c: 1 = Airbases selected, the drag is an area strike */
+
+__attribute__((used)) int c_rally_keep_click(char *console)
+{
+    if (!console || console != *(char **)VA(VA_CONSOLE) || !(*(int *)(console + 0x2DC) & 2))
+        return 0;
+    char *sels = *(char **)VA(VA_SELECTIONS);
+    if (!sels)
+        return 0;
+    char *sel = sels + *(int *)(console + 0x2A0) * 0x9F0;
+    int n = *(int *)(sel + 0xC);
+    if (n <= 0 || n > 0x80 || (unsigned char)sel[0x4A] != *(int *)(console + 0x298))
+        return 0;
+    for (int i = 0; i < n; i++)
+        if (*(short *)(sel + 0x8CC + 2 * i) < FIRST_BUILDING)
+            return 0;
+    return !airstrike_area_drag();
+}
+
+UINT_PTR g_rally_drag_next;
+__asm__(".intel_syntax noprefix\n"
+        "_hk_rally_drag:\n"
+        "    push ecx\n" /* the button flags, tested after the jump */
+        "    push edx\n"
+        "    push dword ptr [ebp-0x14]\n" /* the Console */
+        "    call _c_rally_keep_click\n"
+        "    add esp, 4\n"
+        "    pop edx\n"
+        "    pop ecx\n"
+        "    test eax, eax\n"
+        "    jnz 1f\n"
+        "    mov eax, [ebp-0x14]\n"
+        "    mov dword ptr [eax+0x2f0], 0\n"
+        "1:  jmp dword ptr [_g_rally_drag_next]\n"
+        ".att_syntax prefix\n");
+void hk_rally_drag(void);
+
+static void rally_click_install(void)
+{
+    static const unsigned char sig[13] = { 0x8B, 0x45, 0xEC, 0xC7, 0x80, 0xF0, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+    unsigned char *at = (unsigned char *)VA(VA_DRAG_CLEAR);
+    if (!g_rally_click)
+        return;
+    if (memcmp(at, sig, sizeof sig) != 0) {
+        logf_("rally: signature mismatch at Console::on_mouse_move, right-drag on buildings left to the game");
+        return;
+    }
+    g_rally_drag_next = VA(VA_DRAG_NEXT);
+    unsigned char code[13];
+    memset(code, 0x90, sizeof code);
+    code[0] = 0xE9;
+    *(INT32 *)(code + 1) = (INT32)((UINT_PTR)hk_rally_drag - (UINT_PTR)(at + 5));
+    DWORD old;
+    VirtualProtect(at, sizeof code, PAGE_EXECUTE_READWRITE, &old);
+    memcpy(at, code, sizeof code);
+    VirtualProtect(at, sizeof code, old, &old);
+    logf_("rally: a right-click on your buildings stays a click when the mouse slips");
 }
 
 /* Draws the circle batch early when it fills up: many selected buildings with long rally
@@ -189,6 +261,7 @@ __attribute__((used, thiscall)) int c_rally_underlays(char *b)
 /* Called from install_hooks once the exe is known to be the supported version. */
 void rally_install(void)
 {
+    rally_click_install();
     if (!g_rally_enabled && !nukefx_reach_ring(0x208)) /* the hook also draws the silos' interception ring */
         return;
     unsigned char *at = (unsigned char *)VA(VA_CALL_SITE);

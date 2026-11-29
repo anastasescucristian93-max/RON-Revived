@@ -382,6 +382,7 @@ __attribute__((thiscall)) static void rankfx_redraw(void *console)
             if (g_fx[i].obj)
                 draw_one(i, now, local, h, glow, spark);
     }
+    radar_draw_screen(); /* the Radar Truck's filled marks, under everything else here */
     minimap_draw_frame(); /* the minimap is a child of the console, so it is drawn over this */
     prodbar_draw_icons();
     heal_draw_overhead();

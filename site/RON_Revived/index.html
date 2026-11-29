@@ -735,7 +735,7 @@ footer { border-top: 1px solid var(--rivet); margin-top: 56px; padding-block: 26
       <div class="body">
         <h4>Housing District</h4>
         <p class="effect">+10 population limit each</p>
-        <p class="repeat">5200 Food + 2700 Knowledge. The limit can go past the game's maximum of 200.</p>
+        <p class="repeat">3500 Food + 2300 Knowledge. The limit can go past the game's maximum of 200.</p>
       </div>
     </article>
     <article class="branch">
@@ -743,7 +743,7 @@ footer { border-top: 1px solid var(--rivet); margin-top: 56px; padding-block: 26
       <div class="body">
         <h4>Commerce District</h4>
         <p class="effect">+30 resource-rate limit for every resource</p>
-        <p class="repeat">3000 Knowledge + 3000 Wealth. The rate limit can go past the game's hard limit of 999; only resources already at their limit earn more right away.</p>
+        <p class="repeat">2550 Knowledge + 2550 Wealth. The rate limit can go past the game's hard limit of 999; only resources already at their limit earn more right away.</p>
       </div>
     </article>
     <article class="branch">
@@ -751,7 +751,7 @@ footer { border-top: 1px solid var(--rivet); margin-top: 56px; padding-block: 26
       <div class="body">
         <h4>Industrial District</h4>
         <p class="effect">+3% to all resource income</p>
-        <p class="repeat">3000 Knowledge + 2000 Wealth. Works even for resources already at their limit.</p>
+        <p class="repeat">2550 Knowledge + 1700 Wealth. Works even for resources already at their limit.</p>
       </div>
     </article>
   </div>
@@ -2695,8 +2695,25 @@ footer { border-top: 1px solid var(--rivet); margin-top: 56px; padding-block: 26
   <p class="sub">Everything added or changed, newest first. Click a day to open or close it.</p>
 
   <details class="day" open>
+    <summary><time datetime="2026-11-29">29 Nov 2026<small>Day 39</small></time><span class="digest"></span></summary>
+    <ul>
+      <li><span class="tag new">New</span><span><b>+ and X in multiplayer setups:</b> the host gets a + to add a computer player on the first Closed row and an X to close a computer row again, as in single player.</span></li>
+      <li><span class="tag new">New</span><span><b>Readable setup chat:</b> the chat of the game setup screen (online Staging and LAN) is in a larger, plainer font, with the sender's name in bold gold, what they wrote in white and the game's own notices (host, joins, countdown) in grey. Only your screen changes.</span></li>
+      <li><span class="tag new">New</span><span><b>Chat history:</b> Enter opens the chat box with the match's conversation above the line you type in, in a larger font: the sender in their team colour, what they wrote in white. The mouse wheel and PageUp / PageDown scroll back through the whole match, so a message no longer disappears before you have read it. Only your screen changes, so it plays with players on any version.</span></li>
+      <li><span class="tag fix">Fixed</span><span><b>No more dark stripes on buildings:</b> the contact shade darkened some building walls in stripes that matched nothing in the picture. It now falls only on what faces up: the ground at the foot of buildings and under units, and roofs. Drawing only.</span></li>
+      <li><span class="tag new">New</span><span><b>See-through buildings while you place one:</b> with a building in your hand, the buildings within the build grid's reach turn see-through and their footprints show filled in the grid (yours in your colour, the others' in red), so you can see where the next one fits against them (<code>ghost_buildings</code>, <code>ghost_alpha</code> under <code>[grid]</code>). Only your own screen changes.</span></li>
+      <li><span class="tag fix">Fixed</span><span><b>Rally point after a slip of the mouse:</b> with a city or another building selected, a right-click that moved the mouse a little while the button was down became a drag: no rally point, only a grey cross. Now it sets the rally point where you let go (<code>rally_drag_click</code> under <code>[qol]</code>). Airbases keep their right-drag area strike. Only your own input changes.</span></li>
+      <li><span class="tag fix">Fixed</span><span><b>Crash in a match:</b> the game could crash during a match when it redrew a game setup window (the setup's map picture). Fixed.</span></li>
+    </ul>
+  </details>
+
+  <details class="day">
     <summary><time datetime="2026-11-28">28 Nov 2026<small>Day 38</small></time><span class="digest"></span></summary>
     <ul>
+      <li><span class="tag new">New</span><span><b>Experimental units:</b> new units still being balanced (for now the Radar Truck and the Drone Swarm) are off unless the host turns them on, in the game setup's new <b>Experimental</b> window under the Units button. In multiplayer every player needs this version.</span></li>
+      <li><span class="tag new">New</span><span><b>Drone Swarm:</b> four small FPV drones with warheads at the Factory in the Information Age. Each one flies at its target and blows up on it, deadly against infantry, weak against tanks and buildings. Anti-aircraft and fighters shoot them down best, but infantry can hit them too. In multiplayer every player needs this version.</span></li>
+      <li><span class="tag new">New</span><span><b>Radar Truck:</b> a new unarmed unit at the Factory from the Modern Age. Inside its range (90 tiles), enemy units and buildings hidden in the fog of war show as red marks to you and your allies; every player sees its range as a circle, fog or not. In multiplayer every player needs this version.</span></li>
+      <li><span class="tag chg">Changed</span><span><b><a href="#districts">City districts cheaper:</a></b> Housing District 3500 Food + 2300 Knowledge, Commerce District 2550 Knowledge + 2550 Wealth, Industrial District 2550 Knowledge + 1700 Wealth, still 5% dearer for each one of a kind you own. In multiplayer every player needs this version.</span></li>
       <li><span class="tag chg">Changed</span><span><b>Game setup:</b> the rule fields sit right behind their labels, with a picture of the chosen map style beside them; the rules under them are in two columns; Teams &amp; Allies sits at the top of the players panel. In single player a <b>+</b> on the first free row adds a computer player and an <b>X</b> on a computer's row removes it, instead of the Other Nations count (<code>setup_layout</code> under <code>[ui]</code>). Interface only.</span></li>
       <li><span class="tag new">New</span><span><b>Fog of war comes and goes gradually:</b> when your units' sight leaves an area, the fog on the ground and the darkening of the trees come gradually instead of at once, and lift the same way (<code>fog_fade</code>, <code>fog_fade_time</code> under <code>[fog]</code>). Only your own screen changes.</span></li>
       <li><span class="tag new">New</span><span><b><a href="#graphics">Trees sway in the wind:</a></b> the tops of the trees sway gently to one side and back while the trunks stay rooted, with waves of wind rolling across the forests (<code>tree_sway</code> under <code>[graphics]</code>, 0 = still). Only your own screen changes.</span></li>

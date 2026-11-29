@@ -8,6 +8,72 @@ The game's own files are never modified. The mods load through `winmm.dll` in th
 - **One package for everything** (2026-10-28): the whole pack comes as one zip, `RON_Revived-<version>.zip`. Extract it and double-click `install.bat`: it finds the game through Steam, copies everything into place, keeps a copy of any game file it replaces, keeps your `ron_camera.ini` on an update, and removes files an older version had that the new one no longer has. `uninstall.bat` removes it all and puts back what it replaced. It refuses to run while the game is open or when another mod already uses `winmm.dll`. Romania's Enescu music is not in it (the recording is not free in the US).
 - **Updates from the launcher** (2026-10-31): when a new version is out, the game's launcher shows it over its picture, with how much there is to download and an **Update** button. Update downloads only the parts of the pack that changed, right in the launcher, with a progress bar in the button's place (click it to cancel), checks that they arrived whole, then closes the launcher for a few seconds, installs them the same way `install.bat` does and starts the game again. The extras (the nation music) are not part of it: the Extras tray shows when one of yours has a new version. Without internet, or with no new version, nothing shows. `check=0` under `[update]` in `ron_camera.ini` turns it off. Works from the first version that has it on; the one before has to be installed by hand one last time.
 
+## + and X for computer players in multiplayer setups (`ui-theme`, `camera-smooth`), new 2026-11-29
+
+- In an online or LAN game setup, the host now gets the same buttons as single player: a **+** right of the first Closed row makes it a computer player (the first Open row when none is Closed), and an **X** left of each computer row closes that row again.
+- It is the same change as picking Computer or Closed in the row's own list, so every player in the setup sees it. Only the host sees the buttons.
+- Interface only: it plays with players on any version.
+
+## Readable chat in the game setup (`camera-smooth`), new 2026-11-29
+
+- The chat of the game setup screen (the Staging tab of an online game, and the LAN setup) is in a larger, plainer font (Arial, the `chat_font` size, 16 by default) instead of the small serif one.
+- The sender's name is in bold gold, what they wrote in white, and the game's own notices (who hosts, who joined or left, the countdown) in grey, so the players' lines stand out from them. The line you type is in the same larger font.
+- `lobby_chat=0` under `[ui]` in `ron_camera.ini` brings back the game's chat.
+- Only your own screen changes (client-only), so it works with players on older versions.
+
+## Chat history in the chat box (`camera-smooth`), new 2026-11-29
+
+- Enter opens the chat box as before, and above the line you type in it now shows the match's conversation: the last messages, newest at the bottom, in a larger font. The sender's name is in their team colour, in bold, and what they wrote is in white. Long messages wrap onto the next line. The game's message log in the corner shows a line for a few seconds only and then drops it; here nothing is lost.
+- The mouse wheel and PageUp / PageDown scroll back through the whole match (the last 200 messages). A thin bar on the right shows where you are.
+- What you type is in the same larger font. System messages (ages, attrition, defeats) stay out of the history, so only what players write is there.
+- The history starts empty in every match, and the box keeps its old size until the first message. `chat_history` (0 = the game's chat box), `chat_history_rows` and `chat_font` under `[ui]` in `ron_camera.ini`.
+- Only your own screen changes (client-only), so it works in multiplayer with players on older versions.
+
+## Fixed: dark stripes on some buildings (`camera-smooth`), new 2026-11-29
+
+- The contact shade (the soft shade where things meet the ground) darkened some building walls in stripes and patches that matched nothing in the picture. It now falls only on what faces up: the ground at the foot of buildings and walls, under units, and roofs. Walls no longer take it.
+- Drawing only: it plays with players on any version.
+
+## See-through buildings while you place one (`camera-smooth`), new 2026-11-29
+
+- While a building is in your hand, every building within the build grid's reach (yours, your allies' and your enemies') turns see-through and loses its hold on what is behind it, so the tiles behind tall buildings show. Their footprints show filled in the grid: yours in your colour, the others' in red. You can see exactly where the next building fits against them.
+- It fades in and out in a moment, and buildings further away stay as they are. `ghost_buildings` (0 = off) and `ghost_alpha` (20 almost gone to 230 barely) under `[grid]` in `ron_camera.ini`.
+- Only your own screen changes (client-only), so it works in multiplayer with players on older versions.
+
+## Rally point after a slip of the mouse (`camera-smooth`), new 2026-11-29
+
+- With only your buildings selected (a city, a Barracks, a Dock ...), a right-click that moved the mouse a few pixels while the button was down became a drag: it set no rally point and showed a grey cross. Now it stays a click and sets the rally point where you let the button go. `rally_drag_click=0` under `[qol]` in `ron_camera.ini` gives back the game's drag.
+- Airbases keep their right-drag area strike, and units keep the drag that faces them.
+- Only your own input changes (client-only); the rally point is the game's usual order, so it works in multiplayer with players on older versions.
+
+## Crash in a match fixed (`camera-smooth`), new 2026-11-29
+
+- The game could crash during a match when it redrew a game setup window: the setup screen's map picture still pointed at the setup window of before. Fixed.
+
+## Experimental units (`camera-smooth`, `ui-theme`), new 2026-11-29
+
+- New units that are still being balanced are **experimental**: they are off in every game unless the host turns them on. The game setup has an **Experimental** button under the Units button; it opens a window of its own with the experimental units (for now the Radar Truck and the Drone Swarm), where you turn them on with a click. The button shows how many are on.
+- The Units window no longer shows them, and its "Allow all" leaves them as they are.
+- In multiplayer the host's choice goes to every player, as with the Units window. Every player needs this version.
+- Units you had turned off in the Units window are all on again once (the window's list changed).
+
+## Drone Swarm (`paradrop`), new 2026-11-29
+
+- A new unit at the Factory in the Information Age: the **Drone Swarm**, four small FPV drones with warheads (60 Metal + 50 Oil a squad). Each one flies at its target and blows up on it, hitting everything close by: deadly against infantry, weak against tanks and buildings. They are air units: anti-aircraft and fighters shoot them down best, but infantry can hit them too. Their propellers spin. An experimental unit: turn it on in the game setup's Experimental window.
+- The Radar Truck and the Drone Swarm have icons of their own.
+- In multiplayer every player needs this version.
+
+## Radar Truck (`paradrop`, `camera-smooth`), new 2026-11-29
+
+- A new unit at the Factory from the Modern Age: the **Radar Truck**, an unarmed truck with a radar dish (80 Metal + 60 Oil). It sees what hides in the fog of war: inside its range (90 tiles), every enemy unit you cannot see gets a filled red circle on the ground and every enemy building a filled red plot. Your allies see the marks too. An experimental unit: turn it on in the game setup's Experimental window.
+- Its range is a circle in its owner's colour that **every player sees, fog or not**, so the enemy knows where it is looking.
+- In multiplayer every player needs this version.
+
+## City districts cheaper (`data-center`), new 2026-11-28
+
+- All three districts cost less: Housing District 3500 Food + 2300 Knowledge (was 5200 + 2700), Commerce District 2550 Knowledge + 2550 Wealth (was 3000 + 3000), Industrial District 2550 Knowledge + 1700 Wealth (was 3000 + 2000). Each one you own still makes the next of its kind 5% dearer.
+- In multiplayer every player needs this version.
+
 ## Game setup: a map picture, rules in two columns, + and X for computer players (`ui-theme`, `camera-smooth`), new 2026-11-28
 
 - The rule fields are half as wide and sit right behind their labels. Beside Map Style, Map Size and the rest, a square picture shows the chosen map style (desert, islands, rivers, mountains...; a question mark for the random ones).

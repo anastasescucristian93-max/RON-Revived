@@ -74,6 +74,12 @@
 	<STRING en="%d of %d units turned off">%d / %d birlik kapalı</STRING>
 	<STRING en="Click a unit to turn only that one off: the line skips it. The X turns off a whole column.">Yalnızca o birliği kapatmak için üzerine tıklayın: hat onu atlar. X tüm sütunu kapatır.</STRING>
 	<STRING en="Only the host can change them.">Bunları yalnızca kurucu değiştirebilir.</STRING>
+	<STRING en="Experimental">Deneysel</STRING>
+	<STRING en="off">kapalı</STRING>
+	<STRING en="%d on">%d açık</STRING>
+	<STRING en="EXPERIMENTAL UNITS">DENEYSEL BİRİMLER</STRING>
+	<STRING en="%d of %d units turned on">%d / %d birim açık</STRING>
+	<STRING en="New units, still being balanced. They are off unless you turn them on here.">Yeni birimler, dengelenmeleri sürüyor. Burada açmadıkça kapalı kalırlar.</STRING>
 	<STRING en="City Repair: On">Şehir onarımı: açık</STRING>
 	<STRING en="City Repair: Off">Şehir onarımı: kapalı</STRING>
 	<STRING en="The city repairs its damaged buildings by itself, one at a time, the most damaged first, and pays for it as a Citizen does.">Şehir hasarlı binalarını kendisi onarır, birer birer, önce en hasarlısını, ve bunun bedelini bir vatandaş gibi öder.</STRING>

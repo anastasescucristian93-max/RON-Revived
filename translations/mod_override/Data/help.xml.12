@@ -8434,18 +8434,7 @@ fantassins ennemis.
 		</ENTRY>
 		<ENTRY name="BARBARIANPHALANX">
 			<STRING>
-				<BULLET/>
-
-
-
-
-				Unité Unique Barbare {Infanterie Lourde} - puissants lents, des unités, mêlée.
-
-
-
-
-
-			</STRING>
+				<BULLET/>{Essaim de drones}, Âge de l'information - quatre petits drones FPV avec charge explosive. Chacun vole vers sa cible et explose dessus, touchant tout ce qui est proche : mortels contre l'infanterie, faibles contre les chars et les bâtiments. La DCA et les chasseurs les abattent le mieux, mais l'infanterie peut aussi les toucher.</STRING>
 		</ENTRY>
 		<ENTRY name="ROYALGUARD">
 			<STRING>
@@ -8454,8 +8443,7 @@ fantassins ennemis.
 		</ENTRY>
 		<ENTRY name="GREEKMERCS">
 			<STRING>
-				<BULLET/>         {Infanterie Lourde}, Ère Classique #ICON28 - Unités de corps-à-corps lentes et peu onéreuses.
-      </STRING>
+				<BULLET/>{Camion radar}, Âge moderne - un camion non armé équipé d'un radar. Les unités et bâtiments ennemis cachés dans le brouillard de guerre dans sa portée apparaissent comme des marques rouges pour vous et vos alliés. Tous les joueurs voient sa portée, brouillard ou non.</STRING>
 		</ENTRY>
 		<ENTRY name="IRONCLAD">
 			<STRING>

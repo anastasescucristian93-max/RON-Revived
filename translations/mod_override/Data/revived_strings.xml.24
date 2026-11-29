@@ -74,6 +74,12 @@
 	<STRING en="%d of %d units turned off">%d din %d unități oprite</STRING>
 	<STRING en="Click a unit to turn only that one off: the line skips it. The X turns off a whole column.">Clic pe o unitate ca s-o oprești doar pe ea: linia sare peste ea. X-ul oprește o coloană întreagă.</STRING>
 	<STRING en="Only the host can change them.">Doar gazda le poate schimba.</STRING>
+	<STRING en="Experimental">Experimentale</STRING>
+	<STRING en="off">oprite</STRING>
+	<STRING en="%d on">%d pornite</STRING>
+	<STRING en="EXPERIMENTAL UNITS">UNITĂȚI EXPERIMENTALE</STRING>
+	<STRING en="%d of %d units turned on">%d din %d unități pornite</STRING>
+	<STRING en="New units, still being balanced. They are off unless you turn them on here.">Unități noi, încă în echilibrare. Sunt oprite dacă nu le pornești aici.</STRING>
 	<STRING en="City Repair: On">Reparare oraș: pornită</STRING>
 	<STRING en="City Repair: Off">Reparare oraș: oprită</STRING>
 	<STRING en="The city repairs its damaged buildings by itself, one at a time, the most damaged first, and pays for it as a Citizen does.">Orașul își repară singur clădirile avariate, pe rând, întâi pe cea mai avariată, și plătește ca un cetățean.</STRING>
