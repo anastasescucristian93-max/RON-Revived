@@ -74,6 +74,12 @@
 	<STRING en="%d of %d units turned off">%d de %d unidades desativadas</STRING>
 	<STRING en="Click a unit to turn only that one off: the line skips it. The X turns off a whole column.">Clique em uma unidade para desativar só ela: a linha a pula. O X desativa uma coluna inteira.</STRING>
 	<STRING en="Only the host can change them.">Só o anfitrião pode alterá-las.</STRING>
+	<STRING en="Experimental">Experimental</STRING>
+	<STRING en="off">não</STRING>
+	<STRING en="%d on">%d sim</STRING>
+	<STRING en="EXPERIMENTAL UNITS">UNIDADES EXPERIMENTAIS</STRING>
+	<STRING en="%d of %d units turned on">%d de %d unidades ativadas</STRING>
+	<STRING en="New units, still being balanced. They are off unless you turn them on here.">Unidades novas, ainda em balanceamento. Ficam desativadas a menos que você as ative aqui.</STRING>
 	<STRING en="City Repair: On">Reparo urbano: ligado</STRING>
 	<STRING en="City Repair: Off">Reparo urbano: desligado</STRING>
 	<STRING en="The city repairs its damaged buildings by itself, one at a time, the most damaged first, and pays for it as a Citizen does.">A cidade conserta sozinha seus edifícios danificados, um de cada vez, primeiro o mais danificado, e paga como um cidadão faria.</STRING>

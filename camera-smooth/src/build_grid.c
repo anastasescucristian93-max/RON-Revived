@@ -12,6 +12,8 @@
  * Per tile, free/blocked is the game's own rule for that building type:
  * BuildTypeData::blocked_tcoord, the check blocked_site runs on every footprint tile.
  * Territory comes from the world cells (one per 4x4 tiles), as in non_friendly_territory.
+ *
+ * Ghost buildings ([grid] ghost_buildings): see the section further down.
  */
 #include "ron.h"
 #include <math.h>
@@ -70,6 +72,7 @@ void *g_orig_draw_template;
 
 static int g_radius, g_alpha;
 static float g_line;
+static void ghost_load_config(const char *ini_path);
 
 void grid_load_config(const char *ini_path)
 {
@@ -91,6 +94,7 @@ void grid_load_config(const char *ini_path)
         g_line = 0.0f;
     if (g_line > 0.3f)
         g_line = 0.3f;
+    ghost_load_config(ini_path);
 }
 
 /* Same layout as the game's Array: vftable, count, capacity, grow, data. The graphic card
@@ -151,6 +155,152 @@ static float fade(float d)
     return t * t * (3.0f - 2.0f * t);
 }
 
+/* ---- ghost buildings ------------------------------------------------------------------------
+   While a building is being placed, the buildings within the grid's reach are drawn see-through
+   and the grid fills their footprints, so the tiles behind tall buildings show and a new one can
+   be set right against them.
+   - See-through: GraphicChad +0x71 is the alpha GraphicPieces::draw_build already honours (the
+     placement ghost; below 0xFF it also drops the alpha test to 0). The chad is the caller's, so
+     it is put back after the draw.
+   - No depth mesh: RData +4 is the RMap, GraphicPieces +0xA6C for buildings with a zbuffer mesh
+     and +0xA68 for those without (GraphicPieces::init_build_data 0x008F3443). For the draw the
+     second one is put in, so the mesh writes no depth and hides neither the grid nor the units.
+   - The footprints (object x, y at +0x10 / +0x14 xor 0x63637, size in tiles at type +0x234 /
+     +0x238) are noted on the way; the grid fills them, yours in your colour, the others' red.
+   Drawing only: the simulation never sees it. */
+#define VA_OBJECTS     0x00C0618Cu /* Objects *: +0x14 + 0x1C * p = Object **; object +8 bit 0 alive */
+#define VA_GET_UNIT    0x008C2DB0u /* TeamColor::get_unit(Color *out) const, ret 4 */
+#define VA_TEAM_COLORS 0x00E39CE0u /* TeamColor[], 0x64 each */
+#define LEADER_COLOR   0x6928      /* LeaderData: colour index */
+#define CHAD_PLAYER    0x08
+#define CHAD_ID        0x0A
+#define CHAD_ALPHA     0x71
+#define RDATA_RMAP     0x04
+#define GP_RMAP_ZBUF   0xA6C
+#define GP_RMAP_PLAIN  0xA68
+#define OBJ_KEY        0x63637
+#define FIRST_BUILDING 2000        /* object ids from 2000 up are buildings */
+#define GHOST_FADE_MS  150.0f
+#define GRID_LIVE_MS   100u        /* the grid counts as shown this long after its last draw */
+#define MAX_FOOT       256
+
+typedef void *(__attribute__((thiscall)) *fn_color)(void *team, void *out);
+
+int g_ghost_enabled;
+static int g_ghost_alpha;
+static DWORD g_grid_seen, g_level_tick;
+static int g_grid_cx, g_grid_cy, g_ghost_logged;
+static float g_level; /* 0 = buildings as usual, 1 = all the way see-through */
+typedef struct { short x0, y0, x1, y1; signed char p; DWORD tick; } foot_t;
+static foot_t g_foot[MAX_FOOT];
+static int g_nfoot;
+
+static void ghost_load_config(const char *ini_path)
+{
+    g_ghost_enabled = g_grid_enabled && GetPrivateProfileIntA("grid", "ghost_buildings", 1, ini_path);
+    g_ghost_alpha = GetPrivateProfileIntA("grid", "ghost_alpha", 70, ini_path);
+    if (g_ghost_alpha < 20)
+        g_ghost_alpha = 20;
+    if (g_ghost_alpha > 230)
+        g_ghost_alpha = 230;
+}
+
+static int grid_live(DWORD now) { return g_grid_seen && now - g_grid_seen < GRID_LIVE_MS; }
+
+/* Moves the see-through level toward 1 while the grid is shown, back to 0 after. */
+static float ghost_level(void)
+{
+    DWORD now = GetTickCount();
+    float dt = (float)(now - g_level_tick);
+    g_level_tick = now;
+    if (dt > 200.0f)
+        dt = 200.0f;
+    g_level += (grid_live(now) ? dt : -dt) / GHOST_FADE_MS;
+    if (g_level < 0.0f)
+        g_level = 0.0f;
+    if (g_level > 1.0f)
+        g_level = 1.0f;
+    return g_level;
+}
+
+static char *ghost_object(int p, int id)
+{
+    char *objects = *(char **)VA(VA_OBJECTS);
+    if (!objects || p < 0 || p > 7 || id < FIRST_BUILDING)
+        return NULL;
+    char **arr = *(char ***)(objects + 0x14 + 0x1C * p);
+    char *o = arr ? arr[id] : NULL;
+    return o && (o[8] & 1) ? o : NULL;
+}
+
+/* Around GraphicPieces::draw_build (nation_art.c's hook). */
+void ghost_begin(ghost_t *g, void *pieces, char *chad, char *rdata)
+{
+    g->on = 0;
+    if (!g_ghost_enabled || !pieces || !chad || !rdata || ghost_level() <= 0.0f)
+        return;
+    int p = *(signed char *)(chad + CHAD_PLAYER), id = *(short *)(chad + CHAD_ID);
+    char *o = ghost_object(p, id);
+    char *type = o ? *(char **)(o + 0x18) : NULL;
+    if (!type)
+        return;
+    int x0 = (*(int *)(o + 0x10) ^ OBJ_KEY) / (int)TILE, y0 = (*(int *)(o + 0x14) ^ OBJ_KEY) / (int)TILE;
+    int w = *(int *)(type + 0x234), h = *(int *)(type + 0x238);
+    if (w < 1 || h < 1 || w > 16 || h > 16 || x0 < 0 || y0 < 0)
+        return;
+    int x1 = x0 + w - 1, y1 = y0 + h - 1;
+    int dx = g_grid_cx < x0 ? x0 - g_grid_cx : g_grid_cx > x1 ? g_grid_cx - x1 : 0;
+    int dy = g_grid_cy < y0 ? y0 - g_grid_cy : g_grid_cy > y1 ? g_grid_cy - y1 : 0;
+    float reach = ((float)g_radius - sqrtf((float)(dx * dx + dy * dy))) / 3.0f; /* soft edge, as the grid */
+    if (reach <= 0.0f)
+        return;
+    if (reach > 1.0f)
+        reach = 1.0f;
+    float k = g_level * reach;
+
+    DWORD now = GetTickCount();
+    if (g_nfoot && now - g_foot[0].tick >= GRID_LIVE_MS)
+        g_nfoot = 0; /* left from an earlier placement */
+    if (g_nfoot < MAX_FOOT)
+        g_foot[g_nfoot++] = (foot_t){ (short)x0, (short)y0, (short)x1, (short)y1, (signed char)p, now };
+
+    g->chad = chad;
+    g->rdata = rdata;
+    g->alpha = (unsigned char)chad[CHAD_ALPHA];
+    g->rmap = *(void **)(rdata + RDATA_RMAP);
+    g->on = 1;
+    int a = 255 - (int)(k * (float)(255 - g_ghost_alpha) + 0.5f);
+    if (a < g->alpha)
+        chad[CHAD_ALPHA] = (char)a;
+    void *zbuf = *(void **)((char *)pieces + GP_RMAP_ZBUF), *plain = *(void **)((char *)pieces + GP_RMAP_PLAIN);
+    if (g->rmap && g->rmap == zbuf && plain)
+        *(void **)(rdata + RDATA_RMAP) = plain;
+    if (!g_ghost_logged) {
+        g_ghost_logged = 1;
+        logf_("ghost buildings: first one see-through (player %d, building %d, %dx%d tiles at %d,%d, alpha %d)", p, id,
+              w, h, x0, y0, a);
+    }
+}
+
+void ghost_end(const ghost_t *g)
+{
+    if (!g->on)
+        return;
+    g->chad[CHAD_ALPHA] = (char)g->alpha;
+    *(void **)(g->rdata + RDATA_RMAP) = g->rmap;
+}
+
+/* The footprint noted this frame that holds tile (tx, ty), or NULL. */
+static const foot_t *footprint_at(int tx, int ty, DWORD now)
+{
+    for (int i = 0; i < g_nfoot; i++) {
+        const foot_t *f = &g_foot[i];
+        if (tx >= f->x0 && tx <= f->x1 && ty >= f->y0 && ty <= f->y1 && now - f->tick < GRID_LIVE_MS)
+            return f;
+    }
+    return NULL;
+}
+
 /* Called before BuildTypeOut::draw_template(tx, ty, ..., player, ...). */
 __attribute__((used)) void c_draw_grid(char *type, int cx, int cy, int player)
 {
@@ -172,6 +322,15 @@ __attribute__((used)) void c_draw_grid(char *type, int cx, int cy, int player)
         return;
     int me = *(int *)(leaders + player * LEADER_SIZE + LEADER_ID);
     int stride = wc * 4 + 1;
+    DWORD now = GetTickCount();
+    g_grid_seen = now ? now : 1; /* the buildings around go see-through (ghost_begin) */
+    g_grid_cx = cx;
+    g_grid_cy = cy;
+    unsigned char mine[12] = { 60, 140, 230 };
+    if (g_ghost_enabled)
+        ((fn_color)VA(VA_GET_UNIT))((char *)VA(VA_TEAM_COLORS) +
+                                        (unsigned char)leaders[player * LEADER_SIZE + LEADER_COLOR] * 0x64,
+                                    mine);
 
     static int logged;
     if (!logged) {
@@ -209,16 +368,31 @@ __attribute__((used)) void c_draw_grid(char *type, int cx, int cy, int player)
             if (fade(sqrtf(dx * dx + dy * dy) - 0.75f) <= 0.0f)
                 continue;
             int owner = cells[((ty >> 2) * wc + (tx >> 2)) * CELL_SIZE + CELL_OWNER];
-            if (owner != me)
+            const foot_t *f = g_ghost_enabled ? footprint_at(tx, ty, now) : NULL;
+            if (owner != me && !f)
                 continue;
 
-            int blocked = CALL(fn_blocked, VA_BLOCKED_TCOORD)(type, tx, ty, player, -1);
+            int blocked = f || CALL(fn_blocked, VA_BLOCKED_TCOORD)(type, tx, ty, player, -1);
             int r = blocked ? 230 : 60, g = blocked ? 50 : 210, b = blocked ? 40 : 70;
+            float alpha = (float)g_alpha;
+            /* a building's footprint: filled, the tile gaps only along its outline */
+            float e0 = g0, e1 = g1, f0 = g0, f1 = g1;
+            if (f) {
+                if (f->p == player)
+                    r = mine[0], g = mine[1], b = mine[2];
+                else
+                    r = 200, g = 30, b = 25;
+                alpha = (g_alpha > 170 ? (float)g_alpha : 170.0f) * (0.3f + 0.7f * g_level);
+                e0 = tx > f->x0 ? 0.0f : g0;
+                e1 = tx < f->x1 ? 1.0f : g1;
+                f0 = ty > f->y0 ? 0.0f : g0;
+                f1 = ty < f->y1 ? 1.0f : g1;
+            }
 
             /* Heights of the tile corners and the two planes of its triangles. */
             const float *h = heights + ty * stride + tx;
             float h00 = h[0], h10 = h[1], h01 = h[stride], h11 = h[stride + 1];
-            float u[4] = { g0, g1, g0, g1 }, v[4] = { g0, g0, g1, g1 };
+            float u[4] = { e0, e1, e0, e1 }, v[4] = { f0, f0, f1, f1 };
             float px[4], py[4], pz[4];
             unsigned col[4];
             for (int k = 0; k < 4; k++) {
@@ -228,7 +402,7 @@ __attribute__((used)) void c_draw_grid(char *type, int cx, int cy, int player)
                 py[k] = ((float)ty + v[k]) * TILE;
                 pz[k] = z;
                 float ddx = (float)tx + u[k] - (float)cx - 0.5f, ddy = (float)ty + v[k] - (float)cy - 0.5f;
-                col[k] = abgr(r, g, b, (float)g_alpha * fade(sqrtf(ddx * ddx + ddy * ddy)));
+                col[k] = abgr(r, g, b, alpha * fade(sqrtf(ddx * ddx + ddy * ddy)));
             }
             /* Same split as the terrain: (0,0) (1,0) (0,1) and (0,1) (1,0) (1,1). */
             static const int order[6] = { 0, 1, 2, 2, 1, 3 };
@@ -239,4 +413,5 @@ __attribute__((used)) void c_draw_grid(char *type, int cx, int cy, int player)
     submit(card);
     CARD(fn_v, GC_FLUSH)(card);
     *(int *)(graphsys + GRAPHSYS_SORT) = saved_sort;
+    g_nfoot = 0; /* the buildings drawn from here on note theirs again */
 }

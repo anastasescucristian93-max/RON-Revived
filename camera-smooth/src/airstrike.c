@@ -455,6 +455,13 @@ void hk_as_right_up(void);
 
 int airstrike_area_wanted(void) { return g_area; }
 
+/* For rally.c: 1 = only Airbases selected and the area strike is on, so a right-drag is a strike. */
+int airstrike_area_drag(void)
+{
+    int ids[MAX_BASES];
+    return g_area_on && selected_bases(ids) > 0;
+}
+
 /* Called by nukefx_install with whether its Nuke::draw_underlays hook (the circle, the queue)
    is in place. */
 void airstrike_area_install(int drawing)

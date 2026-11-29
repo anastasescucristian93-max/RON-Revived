@@ -7522,18 +7522,7 @@ Folosește abilitatea {Lunetist} pentru a distruge unități inamice.
 		</ENTRY>
 		<ENTRY name="BARBARIANPHALANX">
 			<STRING>
-				<BULLET/>
-            
-
-
-
-         {Infanterie grea} unică barbară - unități puternice și lente, pentru lupta corp la corp.
-
-
-
-
-
-</STRING>
+				<BULLET/>{Roi de drone}, Epoca informației - patru drone FPV mici cu încărcătură explozivă. Fiecare zboară spre țintă și explodează pe ea, lovind tot ce e aproape: mortale contra infanteriei, slabe contra tancurilor și clădirilor. Antiaeriana și avioanele de vânătoare le doboară cel mai bine, dar și infanteria le poate lovi.</STRING>
 		</ENTRY>
 		<ENTRY name="ROYALGUARD">
 			<STRING>
@@ -7541,7 +7530,7 @@ Folosește abilitatea {Lunetist} pentru a distruge unități inamice.
 		</ENTRY>
 		<ENTRY name="GREEKMERCS">
 			<STRING>
-				<BULLET/>         {Infanterie grea}, Epoca clasică #ICON28 - unități ieftine și lente, pentru lupta corp la corp.</STRING>
+				<BULLET/>{Camion radar}, Epoca modernă - un camion neînarmat cu radar. Unitățile și clădirile inamice ascunse în ceața războiului în raza lui apar ca semne roșii pentru tine și aliații tăi. Toți jucătorii îi văd raza, prin ceață sau nu.</STRING>
 		</ENTRY>
 		<ENTRY name="IRONCLAD">
 			<STRING>

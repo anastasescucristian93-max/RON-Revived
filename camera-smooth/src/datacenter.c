@@ -520,6 +520,7 @@ void dc_frame(void)
 __attribute__((used)) int c_leaders_init(void *self)
 {
     make_way_new_game(); /* shove.c: its cooldowns start empty in every game */
+    chatlog_new_game();
     memset(g_pop_seen, 0, sizeof g_pop_seen);
     memset(g_unlock_seen, 0xFF, sizeof g_unlock_seen);
     for (int p = 0; p < 8; p++) {

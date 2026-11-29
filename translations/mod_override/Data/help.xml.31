@@ -7391,18 +7391,7 @@ Lakotalara özgü {Menzilli Süvari}, Barut Çağı #ICON30 - hareket hâlindeyk
 		</ENTRY>
 		<ENTRY name="BARBARIANPHALANX">
 			<STRING>
-				<BULLET/>
-            
-
-
-
-         Barbarlara özgü {Ağır Piyade} - güçlü, yavaş, yakın dövüş birimleri.
-
-
-
-
-
-</STRING>
+				<BULLET/>{Dron Sürüsü}, Bilgi Çağı - savaş başlıklı dört küçük FPV dronu. Her biri hedefine uçar ve üzerinde patlar, yakındaki her şeyi vurur: piyadeye karşı ölümcül, tanklara ve binalara karşı zayıf. En iyi uçaksavarlar ve avcı uçakları düşürür, ama piyade de onları vurabilir.</STRING>
 		</ENTRY>
 		<ENTRY name="ROYALGUARD">
 			<STRING>
@@ -7410,7 +7399,7 @@ Lakotalara özgü {Menzilli Süvari}, Barut Çağı #ICON30 - hareket hâlindeyk
 		</ENTRY>
 		<ENTRY name="GREEKMERCS">
 			<STRING>
-				<BULLET/>         {Ağır Piyade}, Klasik Çağ #ICON28 - ucuz, yavaş, yakın dövüş birimleri.</STRING>
+				<BULLET/>{Radar Kamyonu}, Modern Çağ - radarlı, silahsız bir kamyon. Menzili içinde savaş sisinde gizlenen düşman birimleri ve binaları size ve müttefiklerinize kırmızı işaretler olarak görünür. Menzilini sis olsun olmasın her oyuncu görür.</STRING>
 		</ENTRY>
 		<ENTRY name="IRONCLAD">
 			<STRING>

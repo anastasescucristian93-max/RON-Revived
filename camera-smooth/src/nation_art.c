@@ -601,5 +601,9 @@ static int draw_build_nation_art(void *self, char *chad, char *rdata)
    per-nation art above. */
 __attribute__((used)) int c_draw_build(void *self, char *chad, char *rdata)
 {
-    return draw_build_nation_art(self, chad, rdata);
+    ghost_t g;
+    ghost_begin(&g, self, chad, rdata); /* see-through while a building is placed (build_grid.c) */
+    int r = draw_build_nation_art(self, chad, rdata);
+    ghost_end(&g);
+    return r;
 }

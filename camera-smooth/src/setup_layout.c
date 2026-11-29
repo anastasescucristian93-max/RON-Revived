@@ -8,6 +8,12 @@
  *  - Single player: no Other Nations count. A "+" button on the first free player row adds a
  *    computer player, an "X" in the (empty) Colour column of each computer row removes that one,
  *    the rows under it moving up with their nation and team.
+ *  - Multiplayer, on the host's screen (2026-11-29): the "+" right of the first Closed row's name
+ *    field (the first Open one when none is Closed) makes that row a computer player, an "X" left
+ *    of each computer row's name field closes that row again. Both go through
+ *    SetupWin::request_combo_change(slot, item, false), as picking in the row's own list does, so
+ *    the other players get the change. Name combo items: 0 a player, 1 Computer, 2 / 3 the Rush
+ *    and Raid / Boom and Build computers, 4 Closed, 5 Open.
  *
  * SetupWin::update_interface lays the shown rule combos out one under another (major ones from
  * the rules panel's first_major_rule / second_major_rule, minor ones from CUSTOMWIN's
@@ -25,6 +31,8 @@
 #define VA_LAYOUT_END     0x005B6AB7u /* update_interface: test byte [esi+0x1F24], 2 (7 bytes) */
 #define VA_LAYOUT_BACK    0x005B6ABEu
 #define VA_PROCESS_CHANGE 0x005B94A0u /* SetupWin::process_combo_change(id, item, 0, 0): a pick in single player */
+#define VA_REQUEST_CHANGE 0x005BA970u /* SetupWin::request_combo_change(id, item, bool): a pick in multiplayer, ret 0xC */
+#define VA_NETSYS         0x00E335C8u /* NetSys *: vtable +0x10 is the host */
 #define VA_UPDATE_IFACE   0x005B44B0u /* SetupWin::update_interface(0, 0): after it, as on_combobox_select does */
 #define VA_IS_VISIBLE     0x00A54740u /* Window::is_visible() */
 #define VA_WIN_MOVE       0x00A54080u /* Window::move(int x, int y): the rect's left / top (screen) */
@@ -53,6 +61,9 @@
 #define COMBO_ITEM        0x568
 #define ID_STYLE          0x31        /* Map Style */
 #define ID_OTHERS         0x33        /* Other Nations: item id = the count */
+#define SLOT_COMPUTER     1           /* name combo items (0..7): 1..3 computers, 4 Closed, 5 Open */
+#define SLOT_CLOSED       4
+#define SLOT_OPEN         5
 #define N_COMBOS          0x4E
 #define N_STYLES          23          /* rules.xml "mapstyles"; picture 23 = any other (a map file) */
 #define RENDER_SOLID      5
@@ -65,6 +76,8 @@ typedef void(__attribute__((thiscall)) *show_t)(void *self, int a);
 typedef int(__attribute__((thiscall)) *text_width_t)(void *self, const void *str);
 typedef void(__attribute__((thiscall)) *process_change_t)(void *sw, int id, int item, int a, int b);
 typedef void(__attribute__((thiscall)) *update_iface_t)(void *sw, int a, int b);
+typedef void(__attribute__((thiscall)) *request_change_t)(void *sw, int id, int item, int b);
+typedef unsigned char(__attribute__((thiscall)) *is_host_t)(void *self);
 typedef void(__attribute__((thiscall)) *ctor_t)(void *s, const char *text);
 typedef void(__attribute__((thiscall)) *close_t)(void *s);
 typedef const wchar_t *(__attribute__((thiscall)) *str_t)(void *s);
@@ -76,7 +89,7 @@ typedef void(__attribute__((thiscall)) *button_clicked_t)(void *sw, void *name);
 static int g_enabled;
 UINT_PTR g_layout_back;
 static void *g_orig_redraw, *g_orig_clicked;
-static char *g_mappic, *g_mappic_sw;
+static char *g_mappic;
 
 void setup_layout_load_config(const char *ini_path)
 {
@@ -149,10 +162,9 @@ static void layout_major(char *sw)
 {
     char *panel = sw + SW_RULES, *list[N_COMBOS];
     int n = shown_rules(sw, panel, list);
-    if (sw != g_mappic_sw) { /* a new setup screen */
-        g_mappic = find_named(panel, VT_FIND_BUTTON, "rr_mappic");
-        g_mappic_sw = sw;
-    }
+    /* looked up every time: a later SetupWin can be built at the address of a closed one, and the
+       button kept from that one was freed memory (crash in a match, 2026-11-29) */
+    g_mappic = find_named(panel, VT_FIND_BUTTON, "rr_mappic");
     if (n == 0) {
         hide(g_mappic);
         return;
@@ -232,10 +244,66 @@ static char *slot_button(char *sw, int k)
     return find_named(sw + SW_PLAYERS, VT_FIND_BUTTON, name);
 }
 
+static int is_host(void)
+{
+    char *net = *(char **)VA(VA_NETSYS);
+    return net && ((is_host_t)(*(void ***)net)[0x10 / 4])(net);
+}
+
+static int slot_item(char *sw, int k)
+{
+    char *c = combo(sw, k);
+    return c ? *(int *)(c + COMBO_ITEM) : -1;
+}
+
+/* Multiplayer: the row "+" fills, the first Closed one, else the first Open one (0 = none). */
+static int mp_free_slot(char *sw)
+{
+    for (int want = SLOT_CLOSED; want <= SLOT_OPEN; want++)
+        for (int k = 1; k <= 7; k++)
+            if (slot_item(sw, k) == want && visible(combo(sw, k)))
+                return k;
+    return 0;
+}
+
+static int mp_computer(char *sw, int k)
+{
+    int v = slot_item(sw, k);
+    return v >= SLOT_COMPUTER && v < SLOT_CLOSED && visible(combo(sw, k));
+}
+
+/* Multiplayer, the host: "+" right of the free row's name field, "X" left of each computer's. */
+static void layout_slots_mp(char *sw)
+{
+    int on = is_host();
+    for (int k = 0; k <= 7; k++) {
+        char *b = slot_button(sw, k);
+        if (!b)
+            continue;
+        int row = k ? k : mp_free_slot(sw);
+        char *at = row ? combo(sw, row) : NULL;
+        if (!on || !at || (k && !mp_computer(sw, k))) {
+            hide(b);
+            continue;
+        }
+        short *r = rect(at);
+        int h = r[3] - r[2];
+        if (k)
+            place(b, r[0] - h - 6, r[2], h, h);
+        else
+            place(b, r[1] + 8, r[2], 3 * h, h);
+        show(b);
+    }
+}
+
 /* Single player: Other Nations hidden, "+" on the first free row, "X" on each computer row. */
 static void layout_slots(char *sw)
 {
     int solo = (*(unsigned *)(sw + SW_MODE) & 2) != 0;
+    if (!solo) {
+        layout_slots_mp(sw);
+        return;
+    }
     char *others = combo(sw, ID_OTHERS);
     int count = others ? *(int *)(others + COMBO_ITEM) : 0;
     int on = solo && others && (!survival_setup_active() || survival_coop_test());
@@ -318,6 +386,15 @@ __attribute__((used, thiscall)) static void c_sl_clicked(char *sw, void *name)
     }
     if (!strcmp(a, "rr_mappic"))
         return;
+    int add = !strcmp(a, "rr_add"), del = !strncmp(a, "rr_del", 6) && a[6] >= '1' && a[6] <= '7' && !a[7];
+    if (!(*(unsigned *)(sw + SW_MODE) & 2) && (add || del)) { /* multiplayer */
+        int k = add ? mp_free_slot(sw) : a[6] - '0';
+        if (is_host() && k >= 1 && (add || mp_computer(sw, k))) {
+            ((request_change_t)VA(VA_REQUEST_CHANGE))(sw, k, add ? SLOT_COMPUTER : SLOT_CLOSED, 0);
+            logf_("setup layout: multiplayer row %d %s", k, add ? "made a computer player" : "closed");
+        }
+        return;
+    }
     if (!strcmp(a, "rr_add")) {
         char *others = combo(sw, ID_OTHERS);
         int count = others ? *(int *)(others + COMBO_ITEM) : 7;

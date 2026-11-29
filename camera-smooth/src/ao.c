@@ -76,6 +76,12 @@ static const char k_ao_hlsl[] =
     /* towards the camera: its view runs along the depth, so the normal must point against it */
     "\tif (n.z * sign(gRvScale.z) > 0.0f)\n"
     "\t\tn = -n;\n"
+    /* only what faces up takes the shade (the ground at the foot of a building, under a unit): a
+       building's depth mesh is only a rough hull of its picture, and the creases between its parts
+       darkened the painted walls in stripes that match nothing in the picture */
+    "\tfloat up = smoothstep(0.35f, 0.75f, dot(gRvWorld2.xyz, n));\n"
+    "\tif (up <= 0.0f)\n"
+    "\t\treturn 0.0f;\n"
     "\tfloat2 rpx = RV_AO_RADIUS * abs(gRvScale.xy) * 0.5f * size;\n"
     "\tfloat rot = rv_bayer[(hp.y & 3) * 4 + (hp.x & 3)] * (6.2831853f / 16.0f);\n"
     "\tfloat occ = 0.0f;\n"
@@ -88,7 +94,7 @@ static const char k_ao_hlsl[] =
     "\t\tif (dist > 0.001f)\n"
     "\t\t\tocc += max(0.0f, dot(n, v) / dist - 0.15f) * saturate(1.0f - dist / (2.0f * RV_AO_RADIUS));\n"
     "\t}\n"
-    "\treturn saturate(occ * (6.0f / 12.0f));\n"
+    "\treturn saturate(occ * (6.0f / 12.0f)) * up;\n"
     "}\n"
     /* the blur: 9 taps along RV_DIR, weighted down where the depth differs (no shade bleeding
        from the ground onto a wall in front of it) */

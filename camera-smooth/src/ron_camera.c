@@ -197,6 +197,8 @@ static void load_config(void)
     survival_load_config(path);
     menuhelp_load_config(path);
     lobby_list_load_config(path);
+    chatlog_load_config(path);
+    lobbychat_load_config(path);
     menufade_load_config(path);
     wintitle_load_config(path);
     assistant_load_config(path);
@@ -209,6 +211,7 @@ static void load_config(void)
     follow_load_config(path);
     rally_load_config(path);
     costs_load_config(path);
+    radar_load_config(path);
     endstats_load_config(path);
     prodbar_load_config(path);
     facing_load_config(path);
@@ -226,7 +229,7 @@ static void load_config(void)
     entrench_load_config(g_dir);
     romania_load_config(g_dir);
     g_hook_check_scroll = cfg.smooth_scroll || cfg.fix_stuck_keys || cfg.instant_keys || g_qol_enabled || g_airdrop_enabled;
-    g_hook_draw_build = g_nation_art_enabled || g_subpixel_enabled;
+    g_hook_draw_build = g_nation_art_enabled || g_subpixel_enabled || g_ghost_enabled;
     g_hook_init_display = g_ui_scale_enabled || g_subpixel_enabled || g_postfx_enabled;
     g_extra_in_enabled = cfg.smooth_zoom && cfg.extra_zoom;
 }
@@ -1629,6 +1632,8 @@ static void install_hooks(void)
     setup_layout_install(); /* after unitbans.c's and survival.c's setup screen hooks */
     menuhelp_install();
     lobby_list_install(); /* after the hook table: its row function hook */
+    chatlog_install();
+    lobbychat_install();
     menufade_install();
     assistant_install();
     assist_orders_install();
@@ -1653,6 +1658,7 @@ static void install_hooks(void)
     follow_install();
     rally_install();
     costs_install();
+    radar_install();
     endstats_install();
     prodbar_install();
     facing_install();

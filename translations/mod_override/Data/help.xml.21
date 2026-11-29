@@ -8680,18 +8680,7 @@ Wyjątkowa {ciężka piechota} Irokezów, Epoka prochu #ICON30 – potężne, po
 		</ENTRY>
 		<ENTRY name="BARBARIANPHALANX">
 			<STRING>
-				<BULLET/>
-            
-
-
-
-         Wyjątkowa barbarzyńska {ciężka piechota} – potężne, powolne jednostki do walki wręcz.
-
-
-
-
-
-</STRING>
+				<BULLET/>{Rój dronów}, Epoka informacji - cztery małe drony FPV z głowicami. Każdy leci na swój cel i wybucha na nim, trafiając wszystko w pobliżu: zabójcze dla piechoty, słabe przeciw czołgom i budynkom. Najlepiej zestrzeliwują je działa przeciwlotnicze i myśliwce, ale piechota też może je trafić.</STRING>
 		</ENTRY>
 		<ENTRY name="ROYALGUARD">
 			<STRING>
@@ -8699,7 +8688,7 @@ Wyjątkowa {ciężka piechota} Irokezów, Epoka prochu #ICON30 – potężne, po
 		</ENTRY>
 		<ENTRY name="GREEKMERCS">
 			<STRING>
-				<BULLET/>         {Ciężka piechota}, Epoka klasyczna #ICON28 – tanie, powolne jednostki do walki wręcz.</STRING>
+				<BULLET/>{Ciężarówka radarowa}, Epoka nowoczesna - nieuzbrojona ciężarówka z radarem. Wrogie jednostki i budynki ukryte we mgle wojny w jej zasięgu widzisz ty i twoi sojusznicy jako czerwone znaczniki. Każdy gracz widzi jej zasięg, przez mgłę czy bez.</STRING>
 		</ENTRY>
 		<ENTRY name="IRONCLAD">
 			<STRING>

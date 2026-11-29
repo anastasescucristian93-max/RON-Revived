@@ -13,6 +13,8 @@ nation's units). Units are named by their internal NAME: several unit types with
   column; the script stops when one is missing, so a new unit is not forgotten.
 - Unique units: one column per nation, every unit flagged 'y' that the nation can train, in the
   order of unitrules.xml (line by line, Age by Age).
+- Experimental units (the user, 2026-11-29): EXPERIMENTAL below, in their own window beside the
+  Units window. They are off unless turned on there: for them a set bit in the list means "on".
 - Left out: civilians (Citizen, Scholar, Caravan, Merchant, the fishing and trade fleets,
   transports), the Senate's leaders, nuclear weapons (the Nukes slider has them), units no
   building trains (WHERE None / disable) or no nation has (all-zero TRIBE_MASK).
@@ -63,6 +65,9 @@ COLUMNS = [
     ["General", "Spy", "Supply Wagon"],
 ]
 
+# The experimental units' window (unitrules NAMEs: the campaign slots the paradrop mod reuses)
+EXPERIMENTAL = ["Greek Mercenaries", "Barbarian Phalanx"]  # Radar Truck, Drone Swarm
+
 LEFT_OUT = {"Citizen", "Scholar", "Caravan", "Merchant", "Armed Caravan", "Armed Merchant", "Fishermen",
             "Merchant Fleet", "Modern Merchant Fleet", "Transport Barge", "Transport Galleon",
             "Transport Freighter", "Nuclear Missile", "Nuclear ICBM"}
@@ -108,6 +113,10 @@ def main():
             if n in names:
                 raise SystemExit("unit in two columns: %s" % n)
             names.append(n)
+    for n in EXPERIMENTAL:
+        if n not in by_name:
+            raise SystemExit("experimental unit not trainable or missing: %s" % n)
+        names.append(n)
     missing = sorted(n for n in by_name if n not in unique and n not in names)
     if missing:
         raise SystemExit("generic units in no column: %s" % ", ".join(missing))
@@ -226,6 +235,11 @@ def main():
     for col in COLUMNS:
         out.append("    " + ", ".join(str(index[c.lower()]) for c in col) + ", -1,")
     out.append("};")
+    out.append("/* the experimental units' window: entry indexes, -1 ends it; off unless their bit is set */")
+    out.append("static const short k_ub_exp[] = {")
+    out.append("    " + "".join("%d, " % index[n.lower()] for n in EXPERIMENTAL) + "-1,")
+    out.append("};")
+    out.append("#define UB_EXP_N %d" % len(EXPERIMENTAL))
     out.append("/* unique units per nation (tribe index), -1 ends a nation */")
     out.append("static const short k_ub_nation[] = {")
     tr = ["Aztecs", "Maya", "Inca", "Bantu", "Nubians", "Greeks", "Romans", "Egyptians", "Turks", "Spanish",

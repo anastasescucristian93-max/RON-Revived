@@ -912,7 +912,7 @@
       <ANIM name="CamelCorps Walk" file=".\art\CamelCorps_Walk.bha"/>
       <ANIM name="CamelCorps Run" file=".\art\CamelCorps_Run.bha"/>
       <ANIM name="MediumTank Idle4" file=".\art\mediumtank_idle4.bha"/>
-      <ANIM name="MediumTank Idle5" file=".\art\mediumtank_idle5.bha"/>
+      <ANIM name="MediumTank Idle5" file=".\art\drone_propspin.bha"/>
       <ANIM name="Militia_fem_arab Walk" file=".\art\Militia_fem_arab_Walk.bha"/>
       <ANIM name="Militia_fem_arab Run" file=".\art\Militia_fem_arab_Run.bha"/>
       <ANIM name="Fireraft Default" file=".\art\fireraftdefault.bha"/>

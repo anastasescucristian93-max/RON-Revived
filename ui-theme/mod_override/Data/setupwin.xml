@@ -466,6 +466,14 @@
       <COMBOBOX name="rules3" title="" left="161" top="111" width="40" height="21"/>
       <IFACETEXLOAD id="TEX_WRAPPER_0" file=".\art\wrapper_pieces_01.tga"/>
       <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>
+      <BUTTON name="rr_add" title="+" show="0" left="0" top="0" width="63" height="21"/>
+      <BUTTON name="rr_del1" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del2" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del3" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del4" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del5" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del6" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del7" title="X" show="0" left="0" top="0" width="40" height="21"/>
     </PLAYERSWINMP>
     <PLAYERSWINGAMESPY name="playerswin" left_percent="40" top="85" percent_width="520" bottom_inverse_percent="26">
       <IFACETEX name="gamespy_logo" texture="TEX_GAMESPY" left="0" top="50" width="118" height="27"/>
@@ -657,6 +665,14 @@
       <COMBOBOX name="rules3" title="" left="161" top="111" width="40" height="21"/>
       <IFACETEXLOAD id="TEX_WRAPPER_0" file=".\art\wrapper_pieces_01.tga"/>
       <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>
+      <BUTTON name="rr_add" title="+" show="0" left="0" top="0" width="63" height="21"/>
+      <BUTTON name="rr_del1" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del2" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del3" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del4" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del5" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del6" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del7" title="X" show="0" left="0" top="0" width="40" height="21"/>
     </PLAYERSWINGAMESPY>
     <PLAYERSWINRANKED name="playerswin" left_percent="40" top="85" percent_width="520" bottom_inverse_percent="26">
       <IFACETEX name="gamespy_logo" texture="TEX_GAMESPY" left="0" top="50" width="118" height="27"/>
@@ -856,6 +872,14 @@
       <COMBOBOX name="rules3" title="" left="161" top="111" width="40" height="21"/>
       <IFACETEXLOAD id="TEX_WRAPPER_0" file=".\art\wrapper_pieces_01.tga"/>
       <COMBOBOX name="rules0" left_percent="357" top="15" percent_width="228" height="21"/>
+      <BUTTON name="rr_add" title="+" show="0" left="0" top="0" width="63" height="21"/>
+      <BUTTON name="rr_del1" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del2" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del3" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del4" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del5" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del6" title="X" show="0" left="0" top="0" width="40" height="21"/>
+      <BUTTON name="rr_del7" title="X" show="0" left="0" top="0" width="40" height="21"/>
     </PLAYERSWINRANKED>	
     <RULESWIN name="ruleswin" right_inverse_percent="40" top_percent="65" percent_width="-395" height="631">
       <STYLE CHILD="1" PASS_CONTROLS="1" MOUSE_THRU="1"/>
@@ -915,12 +939,13 @@
         <CHECK name="nonukes" show="0" percent_width="310" height="21"/>
       </POSITIONING>
       <CHECK name="unitbans" show="0" left_percent="360" top="464" percent_width="160" height="21"/>
+      <CHECK name="unitbans_exp" show="0" left_percent="360" top="490" percent_width="160" height="21"/>
       <POSITIONING x="20" y="490" inc_y="26">
-        <CHECK name="check5" show="0" percent_width="400" height="21"/>
-        <CHECK name="check6" show="0" percent_width="400" height="21"/>
-        <CHECK name="check7" show="0" percent_width="400" height="21"/>
-        <CHECK name="check8" show="0" percent_width="400" height="21"/>
-        <CHECK name="check9" show="0" percent_width="400" height="21"/>
+        <CHECK name="check5" show="0" percent_width="330" height="21"/>
+        <CHECK name="check6" show="0" percent_width="330" height="21"/>
+        <CHECK name="check7" show="0" percent_width="330" height="21"/>
+        <CHECK name="check8" show="0" percent_width="330" height="21"/>
+        <CHECK name="check9" show="0" percent_width="330" height="21"/>
       </POSITIONING>
       <POSITIONING y="594">
         <CHECK name="check10" show="0" right_inverse="14" percent_width="-400" height="21"/>

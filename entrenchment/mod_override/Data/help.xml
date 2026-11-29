@@ -8609,18 +8609,7 @@ Iroquois Unique {Heavy Infantry}, Gunpowder Age #ICON30 - powerful, slow, units.
 		</ENTRY>
 		<ENTRY name="BARBARIANPHALANX">
 			<STRING>
-				<BULLET/>
-            
-
-
-
-         Barbarian Unique {Heavy Infantry} - powerful, slow, melee units.
-
-
-
-
-
-</STRING>
+				<BULLET/>{Drone Swarm}, Information Age - four small FPV drones with warheads. Each flies at its target and blows up on it, hitting everything close by: deadly against infantry, weak against tanks and buildings. Anti-aircraft and fighters shoot them down best, infantry can hit them too.</STRING>
 		</ENTRY>
 		<ENTRY name="ROYALGUARD">
 			<STRING>
@@ -8628,7 +8617,7 @@ Iroquois Unique {Heavy Infantry}, Gunpowder Age #ICON30 - powerful, slow, units.
 		</ENTRY>
 		<ENTRY name="GREEKMERCS">
 			<STRING>
-				<BULLET/>         {Heavy Infantry}, Classical Age #ICON28 - cheap, slow, melee units.</STRING>
+				<BULLET/>{Radar Truck}, Modern Age - an unarmed truck with a radar. Enemy units and buildings hidden in the fog of war inside its range show as red marks to you and your allies. Every player sees its range, fog or not.</STRING>
 		</ENTRY>
 		<ENTRY name="IRONCLAD">
 			<STRING>

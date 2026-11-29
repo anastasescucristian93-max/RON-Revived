@@ -12,9 +12,9 @@ They unlock once every Library technology up to the last Age of the game is rese
 
 | District | Bonus each | Price of the first |
 |---|---|---|
-| Housing District | +10 population limit, beyond the usual 200 | 5200 Food + 2700 Knowledge |
-| Commerce District | +30 to the resource-rate limit of every resource, beyond the usual 999 | 3000 Knowledge + 3000 Wealth |
-| Industrial District | +3% to all resource income | 3000 Knowledge + 2000 Wealth |
+| Housing District | +10 population limit, beyond the usual 200 | 3500 Food + 2300 Knowledge |
+| Commerce District | +30 to the resource-rate limit of every resource, beyond the usual 999 | 2550 Knowledge + 2550 Wealth |
+| Industrial District | +3% to all resource income | 2550 Knowledge + 1700 Wealth |
 
 Build as many as you like: their bonuses add up, and each district of a kind you own makes the next one of that kind 5% dearer. A destroyed or captured district takes its bonus with it. Computer players do not build them.
 
