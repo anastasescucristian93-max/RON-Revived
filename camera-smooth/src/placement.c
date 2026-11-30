@@ -436,7 +436,10 @@ __attribute__((used)) int c_fs_picked(char *self, int *a)
         if (type == TANK_TRAPS && g_ttline_enabled && ttline_picked(self, a, p, &r))
             return r;
     }
-    return ((fn4_t)g_orig_picked)(self, a[0], a[1], a[2], a[3]);
+    silolaunch_before_pick(); /* silolaunch.c: the next silo after a launch */
+    r = ((fn4_t)g_orig_picked)(self, a[0], a[1], a[2], a[3]);
+    silolaunch_after_pick(self);
+    return r;
 }
 
 void placement_tick(void)
@@ -465,7 +468,7 @@ __asm__(".intel_syntax noprefix\n"
 
 void farmsnap_install(void)
 {
-    if (!g_farmsnap_enabled && !g_ttline_enabled)
+    if (!g_farmsnap_enabled && !g_ttline_enabled && !silolaunch_wanted())
         return;
     /* push ebp / mov ebp,esp / and esp,-8 */
     static const unsigned char mm_sig[6] = { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8 };

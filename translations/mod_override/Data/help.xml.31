@@ -6842,8 +6842,7 @@ yok edilmesi zor.
 		</ENTRY>
 		<ENTRY name="PTOLEMY">
 			<STRING>
-				<BULLET/>Etki alanındaki tüm menzilli ve kuşatma birimlerine +1 menzil ve +1 görüş mesafesi.<BULLET/>Etki alanındaki tüm kuşatma birimlerine +1 saldırı.<BULLET/>Etki alanındaki tüm birimlere +1 zırh.<!--Alexander-->
-			</STRING>
+				<BULLET/>{Misket Füzesi}, Bilgi Çağı - hedefinin üzerinde havada açılır ve 12 bombacığı yaklaşık 10 kare çapında bir daireye saçar. Her biri kendi noktasında patlar: yığılmış piyadeye karşı ölümcül, tanklara ve binalara karşı zayıf. Sizin ve müttefiklerinizin birimlerine asla zarar vermez. Füze Kalkanı onu bir Seyir Füzesi gibi durdurur.</STRING>
 		</ENTRY>
 		<ENTRY name="DARIUS">
 			<STRING>

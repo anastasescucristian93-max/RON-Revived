@@ -390,6 +390,7 @@ __attribute__((thiscall)) static void rankfx_redraw(void *console)
     ranks_draw_insignia_queue();
     ranks_draw_hero_marks(); /* the Survival heroes' medallions */
     allyreq_draw_labels();   /* the allies' "ATTACK HERE" marks */
+    editorplay_draw();       /* the scenario editor's PLAY / STOP button */
     (*depth)--;
 }
 
@@ -400,7 +401,7 @@ void rankfx_install(void)
     if (g_mode && !g_ranks_enabled)
         g_mode = 0;
     if (!g_mode && !g_prodbar_enabled && !g_ranks_enabled && !g_heal_enabled &&
-        !cityrepair_wanted() && !minimap_frame_wanted() && !allyreq_marks_wanted())
+        !cityrepair_wanted() && !minimap_frame_wanted() && !allyreq_marks_wanted() && !editorplay_wanted())
         /* ranks: the insignia beside health bars; heal: its crosses; city repair: its pliers; the minimap's frame */
         return;
     static const unsigned char sig[5] = { 0xC3, 0xCC, 0xCC, 0xCC, 0xCC }; /* ret, int3 padding */

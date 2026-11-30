@@ -3903,7 +3903,7 @@
   </BUILDING>
   <BUILDING>
     <NAME>Lighthouse</NAME>
-    <TYPENAME>Lighthouse</TYPENAME>
+    <TYPENAME>House F5</TYPENAME>
     <GRAPH>HOUSE35</GRAPH>
     <OBJ_MASKS/>
     <BUILD_FLAGS>ae</BUILD_FLAGS>

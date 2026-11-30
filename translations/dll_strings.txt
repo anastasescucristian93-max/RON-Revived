@@ -56,6 +56,9 @@ AI assistant: let the computer play your nation (Full control) or take it back (
 Minimap size: click for the next one (small, medium, large).
 # play_button.c
 PLAY
+# editorplay.c, the scenario editor's button while the test runs ("PLAYING" is followed by two spaces and m:ss)
+STOP
+PLAYING
 # survival.c, the Survival mode's clocks (followed by two spaces and m:ss) and its wave bar ("Wave 7 / 27")
 Survive
 Final assault

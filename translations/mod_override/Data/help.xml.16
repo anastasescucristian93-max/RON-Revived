@@ -7897,7 +7897,7 @@ le truppe a piedi nemiche.
 		</ENTRY>
 		<ENTRY name="PTOLEMY">
 			<STRING>
-				<BULLET/>Portata +1 e Campo Visivo +1 per tutte le unità di tiro e d'assedio nel suo raggio d'influenza.<BULLET/>Attacco +1 a tutte le unità d'assedio nel suo raggio d'influenza.<BULLET/>Corazza +1 a tutte le unità nel suo raggio d'influenza.<!--Alexander--></STRING>
+				<BULLET/>{Missile a grappolo}, Età dell'informazione - si apre in aria sopra il bersaglio e sparge 12 submunizioni su un cerchio di circa 10 caselle di diametro. Ognuna esplode nel proprio punto: letale contro la fanteria ammassata, debole contro carri armati ed edifici. Non danneggia mai le tue unità né quelle alleate. Uno Scudo missilistico lo ferma come un Missile Cruise.</STRING>
 		</ENTRY>
 		<ENTRY name="DARIUS">
 			<STRING>

@@ -66,7 +66,7 @@ COLUMNS = [
 ]
 
 # The experimental units' window (unitrules NAMEs: the campaign slots the paradrop mod reuses)
-EXPERIMENTAL = ["Greek Mercenaries", "Barbarian Phalanx"]  # Radar Truck, Drone Swarm
+EXPERIMENTAL = ["Greek Mercenaries", "Barbarian Phalanx", "Ptolemy"]  # Radar Truck, Drone Swarm, Cluster Missile (nuke-fx)
 
 LEFT_OUT = {"Citizen", "Scholar", "Caravan", "Merchant", "Armed Caravan", "Armed Merchant", "Fishermen",
             "Merchant Fleet", "Modern Merchant Fleet", "Transport Barge", "Transport Galleon",

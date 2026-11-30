@@ -7896,7 +7896,7 @@ fantassins ennemis.
 		</ENTRY>
 		<ENTRY name="PTOLEMY">
 			<STRING>
-				<BULLET/>+1 de portée et +1 de Ligne-de-Mire pour toutes les unités à distance et de siège dans sa zone d'effet.<BULLET/>+1 d'attaque à toutes les unités de siège dans la zone d'effet.<BULLET/>+1 de blindage à toutes les unités dans la zone d'effet.<!--Alexandre--></STRING>
+				<BULLET/>{Missile à sous-munitions}, Âge de l'information - s'ouvre en l'air au-dessus de sa cible et disperse 12 sous-munitions sur un cercle d'environ 10 cases de diamètre. Chacune explose à son propre endroit : mortel contre l'infanterie en masse, faible contre les chars et les bâtiments. Il ne blesse jamais vos unités ni celles de vos alliés. Un Bouclier anti-missile l'arrête comme un Missile de croisière.</STRING>
 		</ENTRY>
 		<ENTRY name="DARIUS">
 			<STRING>

@@ -377,6 +377,8 @@ __attribute__((used)) void c_make_me(char *list, UINT_PTR ret, int *args)
     char *leader = list - LD_MAKELIST;
     if (nukefx_drops_offer(args[0]))
         return; /* Interceptors: nukefx.c buys them for computer players, at most 2 a silo */
+    if (cluster_drops_offer(args[0]))
+        return; /* Cluster Missiles: the computer is not taught to aim them */
     int mine = g_assist_enabled && assisted(leader);
     int kind = mine ? kind_of(ret, args[0]) : -1;
     if (mine) {

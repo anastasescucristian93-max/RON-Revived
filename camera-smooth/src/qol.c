@@ -514,10 +514,13 @@ static void *find_tex(char *win, const char *name)
     return r;
 }
 
-/* An IFACETEX of the IFACEMAINBASE block (ranks.c: the rank insignia), or NULL. */
+/* An IFACETEX of the IFACEMAINBASE block (ranks.c: the rank insignia), or NULL. Only while that
+   interface is still the shown one: after a match it is freed, and the map window's overhead
+   drawing (rankfx.c) also runs in the Scenario Editor; the stale window crashed there (the user,
+   2026-11-30: entering the editor after playing a scenario). */
 void *qol_iface_tex(const char *name)
 {
-    return g_btn_parent ? find_tex(g_btn_parent, name) : NULL;
+    return g_btn_parent && g_btn_parent == *(void **)VA(VA_IFACE_PTR) ? find_tex(g_btn_parent, name) : NULL;
 }
 
 int qol_button_redraw(void *button)
@@ -781,9 +784,10 @@ static void bring_buttons_to_front(void)
 }
 
 /* The minimap size button, where minimap.c wants it (screen coordinates), or hidden. */
+static int last_x = -10000, last_y = -10000; /* where the minimap button was put last */
+
 static void place_minimap_button(void)
 {
-    static int last_x = -10000, last_y = -10000;
     unsigned char *b = g_btn[B_MINIMAP];
     int x, y;
     if (g_btn_host != console() || !minimap_button_pos(&x, &y)) {
@@ -837,6 +841,20 @@ static void place_buttons(int p)
     g_btn_pos_y = y;
     g_btn_shown = shown;
     logf_("buttons at %d,%d from the interface's corner (%dx%d), shown mask %X", x, y, w, h, shown);
+}
+
+/* The scenario editor's test ended (editorplay.c): the match's interface is hidden again and the
+   buttons, children of the map window, would stay over the editor. place_buttons shows them again
+   at the next test. */
+void qol_hide_buttons(void)
+{
+    if (!g_btn_made)
+        return;
+    for (int i = 0; i < B_COUNT; i++)
+        CALL(fn_v, VA_WINDOW_HIDE)(g_btn[i]);
+    g_btn_shown = 0;
+    g_btn_pos_x = g_btn_pos_y = -10000;
+    last_x = last_y = -10000;
 }
 
 /* Once per rendered frame. */

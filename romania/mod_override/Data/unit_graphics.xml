@@ -41743,26 +41743,11 @@
         <SPHERE x="0" y="0" z="50" rad="60"/>
       </BOUNDINGVOLUMES>
     </UNIT>
-    <UNIT name="PTOLEMY-DEFAULT-AGE0" model=".\art\ptolomy.bh3" texture=".\art\ptolomy.tga" cache="1" scale="1" trackdist="10" tracktype="Hoof" shadowtype="Horse Shadow" shadowwidth="60" shadowheight="60" skeleton="Knight" scorch="Horse" tex_id="TEX_UNITS_2" tex_col="5" tex_row="6" tex_x="-1" tex_y="-1" tex_clip="0">
-      <ANIM name="CHAR_DEFAULT" file="General Default"/>
-      <ANIM name="CHAR_IDLE1" file="General Idle1"/>
-      <ANIM name="CHAR_IDLE2" file="General Idle2"/>
-      <ANIM name="CHAR_IDLE3" file="General Idle3"/>
-      <ANIM name="CHAR_SLOG" file="General Walk"/>
-      <ANIM name="CHAR_WALK" file="General Run"/>
-      <ANIM name="CHAR_JOG" file="General Run"/>
-      <ANIM name="CHAR_ATTACK1" file="General Ambush"/>
-      <ANIM name="CHAR_ATTACK2" file="General Forced March"/>
-      <ANIM name="CHAR_ATTACK3" file="General Rally"/>
-      <ANIM name="CHAR_DEATH_STAB1" file="General Death1"/>
-      <ANIM name="CHAR_DEATH_STAB2" file="General Death3"/>
-      <ANIM name="CHAR_DEATH_SHOT1" file="General Death2"/>
-      <ANIM name="CHAR_DEATH_SHOT2" file="General Death4"/>
-      <ANIM name="CHAR_DEATH_SPLODED1" file="General Sploded1"/>
-      <ANIM name="CHAR_DEATH_SPLODED2" file="General Sploded2"/>
+    <UNIT name="PTOLEMY-DEFAULT-AGE0" model=".\art\cruise_missile.bh3" texture=".\art\cruise_missile.tga" cache="0" scale="1.2" trackdist="-1" tracktype="" shadowtype="Biped Shadow" shadowwidth="50" shadowheight="50" tex_id="TEX_UNITS_2" tex_col="5" tex_row="6" tex_x="-1" tex_y="-1" tex_clip="0">
       <BOUNDINGVOLUMES>
-        <SPHERE x="0" y="0" z="50" rad="60"/>
+        <SPHERE x="0" y="0" z="20" rad="40"/>
       </BOUNDINGVOLUMES>
+      <INSTANTHIT ammo="ClusterBomblet"/>
     </UNIT>
     <UNIT name="SIEGESHIP-DEFAULT-AGE0" model=".\art\siegeship_catapult.bh3" texture=".\art\catapult.tga" cache="0" scale="0.9" trackdist="80" tracktype="TrackWake" tex_id="TEX_UNITS_2" tex_col="3" tex_row="6" tex_x="-1" tex_y="-1" tex_clip="1">
       <ANIM name="CHAR_DEFAULT" file="Catapult Default"/>

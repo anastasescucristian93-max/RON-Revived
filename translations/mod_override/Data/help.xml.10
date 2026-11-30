@@ -7897,7 +7897,7 @@ tropas de a pie enemigas.
 		</ENTRY>
 		<ENTRY name="PTOLEMY">
 			<STRING>
-				<BULLET/>+1 alcance y +1 línea de visión para todas las unidades a distancia y de asedio en su radio.<BULLET/>+1 de ataque a todas las unidades de asedio en su radio.<BULLET/>+1 de armadura a todas las unidades en su radio.<!--Alexander--></STRING>
+				<BULLET/>{Misil de racimo}, Siglo de la Información - se abre en el aire sobre su objetivo y esparce 12 submuniciones por un círculo de unas 10 casillas de diámetro. Cada una estalla en su propio punto: letal contra masas de infantería, débil contra tanques y edificios. Nunca daña a tus unidades ni a las de tus aliados. Un Escudo antimisiles lo detiene como a un Misil de crucero.</STRING>
 		</ENTRY>
 		<ENTRY name="DARIUS">
 			<STRING>

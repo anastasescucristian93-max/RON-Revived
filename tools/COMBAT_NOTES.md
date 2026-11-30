@@ -28,3 +28,8 @@ Findings of 2026-10-26, from `riseofnations.exe` (Steam EE, timestamp 6674863F) 
 ## Armor is subtracted (found 2026-11-10)
 
 - `ObjectData::get_damage` 0x00644130: the attacker's attack (virtual +0x120, kept x10) times the cached modifier (`0x00C06AFC` table) / 100, ..., then `(value + 5) / 10` and **`sub edi, [ebp-4]`** at 0x00644B91, where `[ebp-4]` is the target's armor (the target's virtual +0x124, read at 0x006441B1; x1.33 at 0x006442CF when the attacker's OBJ_MASK has bit 3). So armor is a flat amount taken off every hit: a percent added to the attack beats armor by more than its percent (a hit of 10 against armor 6 does 4; +20 % attack makes it 6, +50 % damage), while a percent on the attack rate adds exactly its percent.
+
+## How balance.xml combines (found 2026-11-30)
+
+- `Balance::compute_modifier` 0x00581CC0 builds two lists from `Balance::return_pack` (0x005821C0): the attacker's rows and the target's columns (its own name, UNITS / BUILDINGS / CITIES ..., AGE_n and one `Flag_<letter>_OBJMASK_*` per OBJ_MASK letter it has). The result starts at 100 and is multiplied by every row x column value / 100 (`imul 0x51EB851F`, `sar 5`: a division by 100), then by `type_damage` / 100. So the factors stack: a target with two matching letter columns gets both. The table is 0x18F (399) columns wide.
+- Used by nuke-fx for the Cluster Missile (row Ptolemy): `Flag_F_OBJMASK_FOOT` 160 and `Flag_V_OBJMASK_VEHICLE` 45. Letters of common targets: Assault Infantry IFG, Advanced Machine Gun FTG, Anti-Tank Missile HXF5UG, Humvee IFG, Main Battle Tank VTAU, Armored Cavalry OVATG, Howitzer / Rocket Artillery SXVTL, Anti-Aircraft Missile 6VT, Citizen FCWP.

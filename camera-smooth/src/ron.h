@@ -145,6 +145,12 @@ void hk_silo_finished(void);
 int siloqueue_open(const char *obj); /* a human player's silo: no queue limit (nukefx.c's button) */
 void siloqueue_load_config(const char *ini_path);
 void siloqueue_install(void);
+/* silolaunch.c (several selected silos fire one missile per click, in turn; interface only) */
+void silolaunch_load_config(const char *ini_path);
+void silolaunch_install(void);
+int silolaunch_wanted(void);
+void silolaunch_before_pick(void);         /* placement.c's Options::picked_spot hook */
+void silolaunch_after_pick(void *options);
 /* hud.c */
 void hud_load_config(const char *ini_path);
 void hud_install(void);
@@ -230,6 +236,35 @@ int nukefx_is_option(int code, int type);
 int nukefx_charges(void);
 int nukefx_reach_ring(int type);
 int nukefx_drops_offer(int type);
+/* editorfix.c (saving over a scenario no longer crashes the Workshop window) */
+extern int g_editorfix_on;
+extern void *g_orig_pub_existing;
+void hk_pub_existing(void);
+/* editorplay.c (a PLAY button at the top of the scenario editor: Test Scenario, STOP, the time) */
+void editorplay_load_config(const char *ini_path);
+int editorplay_wanted(void);
+void editorplay_install(void);
+void editorplay_draw(void); /* from rankfx.c's map window redraw */
+void qol_hide_buttons(void); /* qol.c: hides the round buttons (the editor's test ended) */
+/* citybuild.c (a tool: places city_plan.txt in the scenario editor, [debug] city_builder) */
+void citybuild_load_config(const char *ini_path);
+int citybuild_wanted(void);
+void citybuild_run(void);
+/* remote.c (development: drive the game in the background, [debug] remote_control) */
+void remote_load_config(const char *ini_path);
+void remote_install(void);
+int remote_play_pressed(void); /* once after a "playbutton" command */
+/* cluster.c (the Cluster Missile opens over its target and drops bomblets) */
+void cluster_load_config(const char *ini_path);
+int cluster_wanted(void);
+void cluster_frame(void);
+void cluster_demo(int tx, int ty); /* remote.c's "clusterdemo [x y]", tiles */           /* from airdrop.c's Objects::process_all hook */
+int cluster_drops_offer(int type);  /* assistant.c's make_me hook: the computer does not buy them */
+void cluster_draw_ground(void);     /* from nukefx.c's Nuke::draw_underlays hook: the bomblets' scorch marks */
+void cluster_each_target(void (*fn)(float x, float y, float r, float f, const int (*spots)[2], int n)); /* nukefx.c's signs */
+float cluster_shake_amount(float (*weight)(float x, float y), float now_f); /* nukefx.c's camera shake */
+int nukefx_scorch_frames(void);     /* nukefx.c: frames a scorch mark lasts (430 x scorch_percent / 100) */
+void nukefx_small_scorch(float x, float y, int age, float radius_tiles); /* a nuke's scorch, smaller */
 /* notices.c */
 void notices_load_config(const char *ini_path);
 void notices_install(void);

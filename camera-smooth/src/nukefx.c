@@ -1041,6 +1041,7 @@ static void soften_flash(void)
 
 /* The nuke-fx underlay types, found by their textures (appended after the game's 20). */
 static int g_ul_target = -1, g_ul_haze = -1, g_ul_glow = -1, g_ul_core = -1, g_ul_core_glow = -1;
+static int g_ul_cl_target = -1, g_ul_cl_spot = -1; /* the Cluster Missile's sign (2026-11-30); older data has none */
 
 static void find_underlays(void)
 {
@@ -1062,6 +1063,10 @@ static void find_underlays(void)
             g_ul_core = i; /* the disc in the middle (2026-11-08); older data has none */
         else if ((unsigned char)ty[0xE] == 18)
             g_ul_core_glow = i;
+        else if ((unsigned char)ty[0xE] == 19)
+            g_ul_cl_target = i;
+        else if ((unsigned char)ty[0xE] == 20)
+            g_ul_cl_spot = i;
     }
     if (g_ul_target < 0 || g_ul_haze < 0) {
         logf_("nuke: the NukeTarget / NukeHaze underlays are not loaded (nuke-fx effects_graphics.xml missing?), "
@@ -1100,6 +1105,23 @@ static void clear_underlays(int type)
         *(int *)(inst[type] + 4) = 0;
 }
 
+/* The Cluster Missile's sign while it flies (cluster.c gives where): a ring at the edge of the
+   circle the bomblets cover, turning slowly, with a cluster bomb in the middle, and a reticle over
+   each bomblet's spot, the spots showing one by one as it flies (nearest first). Like the nuke's
+   sign, every player sees it. */
+static float g_secs;
+static void cluster_sign(float x, float y, float r, float f, const int (*spots)[2], int n)
+{
+    float in = fminf(1.0f, f / 0.1f), pulse = 0.65f + 0.35f * sinf(g_secs * 6.0f);
+    underlay(g_ul_cl_target, x, y, g_secs * 12.0f, 2.0f * r / 0.92f, 0.9f * in);
+    for (int k = 0; k < n && g_ul_cl_spot >= 0; k++) {
+        float show = (f - (0.12f + 0.5f * (float)k / (float)n)) / 0.06f;
+        if (show > 0.0f)
+            underlay(g_ul_cl_spot, (float)spots[k][0], (float)spots[k][1], -g_secs * 30.0f + 37.0f * (float)k,
+                     1.6f * TILE, fminf(1.0f, show) * pulse);
+    }
+}
+
 static void draw_markers(void)
 {
     if (!g_marker && !g_radiation)
@@ -1112,7 +1134,12 @@ static void draw_markers(void)
     clear_underlays(g_ul_glow);
     clear_underlays(g_ul_core);
     clear_underlays(g_ul_core_glow);
+    clear_underlays(g_ul_cl_target);
+    clear_underlays(g_ul_cl_spot);
     float secs = (now() + *(float *)(game() + GAME_FRAC)) / 15.0f;
+    g_secs = secs;
+    if (g_marker && g_ul_cl_target >= 0)
+        cluster_each_target(cluster_sign);
     if (g_marker) {
         char *objs = *(char **)VA(VA_OBJECTS);
         int n = *(int *)(objs + OBJS_AMMO_N);
@@ -1160,12 +1187,70 @@ static void draw_markers(void)
     }
 }
 
+/* A small camera shake while Cluster Missile bomblets land near the screen centre (drawing only,
+   as the game's own shake for a nuke): Camera::set_loc_adjust 0x008438C0 (x, y, z in xmm1..xmm3,
+   uses the global camera; Nuke::draw passes sin / cos (t * 500) x 4 x envelope). Left alone while a
+   young nuke blast shakes it. */
+#define VA_SET_LOC_ADJUST 0x008438C0u
+#define CLUSTER_SHAKE     3.0f   /* at most; a nuke's is 4 */
+static int g_shake_ours;
+
+static void set_loc_adjust(float x, float y, float z)
+{
+    void *fn = (void *)VA(VA_SET_LOC_ADJUST);
+    __asm__ volatile("movss %0, %%xmm1\n\t"
+                     "movss %1, %%xmm2\n\t"
+                     "movss %2, %%xmm3\n\t"
+                     "call *%3"
+                     :
+                     : "m"(x), "m"(y), "m"(z), "r"(fn)
+                     : "eax", "ecx", "edx", "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7", "memory",
+                       "cc");
+}
+
+/* 1 within 8 tiles of the screen centre, 0 from 20 (both times the zoom, as distance_factor) */
+static float shake_weight(float bx, float by)
+{
+    char *cam = *(char **)VA(VA_CAMERA_PTR);
+    if (!cam)
+        return 0.0f;
+    float zoom = *(float *)(cam + CAM_DIST) / REF_DIST;
+    zoom = zoom < 0.5f ? 0.5f : zoom > 3.0f ? 3.0f : zoom;
+    float dx = bx - *(float *)(cam + CAM_LOC_X), dy = by - *(float *)(cam + CAM_LOC_Y);
+    float u = (sqrtf(dx * dx + dy * dy) / (TILE * zoom) - 8.0f) / 12.0f;
+    if (u <= 0.0f)
+        return 1.0f;
+    return u >= 1.0f ? 0.0f : 1.0f - u * u * (3.0f - 2.0f * u);
+}
+
+static void cluster_shake(void)
+{
+    int n = *(int *)VA(VA_NUKE_COUNT), frames = *(int *)VA(VA_NUKE_FRAMES), t0 = now();
+    const int *start = n > 0 ? *(const int **)VA(VA_NUKE_START) : NULL;
+    for (int i = 0; start && i < n; i++)
+        if (t0 - start[i] >= 0 && t0 - start[i] <= frames) {
+            g_shake_ours = 0; /* the game's shake for a nuke writes it this frame */
+            return;
+        }
+    float now_f = (float)t0 + *(float *)(game() + GAME_FRAC);
+    float a = fminf(1.0f, cluster_shake_amount(shake_weight, now_f)) * CLUSTER_SHAKE;
+    if (a > 0.01f) {
+        float w = now_f / 15.0f * 68.0f, sx = sinf(w) * a;
+        set_loc_adjust(sx, cosf(w) * a, -sx);
+        g_shake_ours = 1;
+    } else if (g_shake_ours) {
+        set_loc_adjust(0.0f, 0.0f, 0.0f);
+        g_shake_ours = 0;
+    }
+}
+
 static int c_nuke_draw(void)
 {
     int r = ((fn0_t)VA(VA_NUKE_DRAW))(NULL);
     if (game()) {
         soften_flash();
         draw_markers();
+        cluster_shake();
     }
     return r;
 }
@@ -1184,6 +1269,28 @@ static void char_earth(float x, float y, float t)
                        "cc");
 }
 
+/* The frames a scorch mark lasts: the game's 110 + 0x140, longer by scorch_percent when the fade
+   span is patched (g_scorch_pct falls back to 100 when it is not). */
+int nukefx_scorch_frames(void)
+{
+    int pct = g_scorch_pct > 100 ? g_scorch_pct : 100;
+    return (110 + SPAN_GAME) * pct / 100;
+}
+
+/* A nuke's scorch mark of radius_tiles (cluster.c's bomblets): draw_char_earth sizes its mesh by
+   the float scorch_radius (tiles), set for this one call. Drawing only. */
+#define VA_SCORCH_RADIUS 0x00CBE6BCu
+void nukefx_small_scorch(float x, float y, int age, float radius_tiles)
+{
+    int frames = *(int *)VA(VA_NUKE_FRAMES);
+    float *rad = (float *)VA(VA_SCORCH_RADIUS), old = *rad;
+    if (frames <= 0)
+        return;
+    *rad = radius_tiles;
+    char_earth(x, y, (float)age / (float)frames);
+    *rad = old;
+}
+
 /* After the game's scorch: blasts it has dropped from its list (after 110 + 0x140 frames) are
    drawn here until scorch_percent of that. */
 static int c_nuke_underlays(void)
@@ -1192,7 +1299,10 @@ static int c_nuke_underlays(void)
     airstrike_draw(); /* airstrike.c: the area strike's circle (the hook is shared) */
     allyreq_draw_ground(); /* allyreq.c: the rings of the allies' map marks */
     int mode = *(int *)VA(VA_NUKE_MODE);
-    if (!game() || g_scorch_pct <= 100 || (mode != 0 && mode != 7 && mode != 9))
+    int mode_ok = game() && (mode == 0 || mode == 7 || mode == 9);
+    if (mode_ok)
+        cluster_draw_ground(); /* cluster.c: the bomblets' scorch marks */
+    if (!mode_ok || g_scorch_pct <= 100)
         return r;
     int t = now(), frames = *(int *)VA(VA_NUKE_FRAMES);
     int game_end = frames + SPAN_GAME, end = game_end * g_scorch_pct / 100;
@@ -1231,7 +1341,7 @@ void nukefx_install(void)
             g_radiation = 0, g_scorch_pct = 100;
     }
     /* the draw_underlays hook also draws airstrike.c's area strike circle */
-    int under = (g_scorch_pct > 100 || airstrike_area_wanted() || allyreq_marks_wanted()) &&
+    int under = (g_scorch_pct > 100 || airstrike_area_wanted() || allyreq_marks_wanted() || cluster_wanted()) &&
                 patch_call(VA_CALL_UNDERLAYS, VA_NUKE_UNDERLAYS, (void *)c_nuke_underlays, "Scene::render (draw_underlays)");
     airstrike_area_install(under);
     if (g_scorch_pct > 100) {

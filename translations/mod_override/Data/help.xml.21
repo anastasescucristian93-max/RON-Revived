@@ -8121,8 +8121,7 @@ inaczej niż ciężką bronią.
 		</ENTRY>
 		<ENTRY name="PTOLEMY">
 			<STRING>
-				<BULLET/>+1 do zasięgu i +1 do pola widzenia wszystkich jednostek dystansowych i oblężniczych w jego promieniu.<BULLET/>+1 do ataku wszystkich jednostek oblężniczych w jego promieniu.<BULLET/>+1 do pancerza wszystkich jednostek w jego promieniu.<!--Alexander-->
-			</STRING>
+				<BULLET/>{Pocisk kasetowy}, Epoka informacji - otwiera się w powietrzu nad celem i rozrzuca 12 podpocisków na kole o średnicy około 10 pól. Każdy wybucha w swoim miejscu: zabójczy dla skupisk piechoty, słaby przeciw czołgom i budynkom. Nigdy nie rani twoich ani sojuszniczych jednostek. Tarcza antyrakietowa zatrzymuje go jak pocisk manewrujący.</STRING>
 		</ENTRY>
 		<ENTRY name="DARIUS">
 			<STRING>

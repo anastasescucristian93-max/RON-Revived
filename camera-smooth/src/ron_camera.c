@@ -181,6 +181,7 @@ static void load_config(void)
     armageddon_load_config(path);
     corpses_load_config(path);
     nukefx_load_config(path);
+    cluster_load_config(path);
     nonukes_load_config(path);
     unitbans_load_config(path);
     attrition_load_config(path);
@@ -194,6 +195,7 @@ static void load_config(void)
     unitcards_load_config(path);
     armycam_load_config(path);
     siloqueue_load_config(path);
+    silolaunch_load_config(path);
     survival_load_config(path);
     menuhelp_load_config(path);
     lobby_list_load_config(path);
@@ -218,6 +220,9 @@ static void load_config(void)
     play_load_config(path);
     airstrike_load_config(path);
     cityrepair_load_config(path);
+    editorplay_load_config(path);
+    citybuild_load_config(path);
+    remote_load_config(path);
     allyreq_load_config(path);
     lang_load_config(path);
     postfx_load_config(path);
@@ -1241,6 +1246,10 @@ typedef struct {
 static int g_on = 1;
 
 static hook_t g_hooks[] = {
+    /* ScenarioWrite::save_scenario_screen, the branch for an existing mod package: push dword
+       [ebx+0x114] / lea ecx,[ebp-0x90] (editorfix.c) */
+    { "save_scenario_existing", 0x009B03E4u, { 0xFF, 0xB3, 0x14, 0x01, 0x00, 0x00, 0x8D, 0x8D, 0x70, 0xFF, 0xFF, 0xFF }, 12, 6,
+      (void *)hk_pub_existing, (void **)&g_orig_pub_existing, &g_editorfix_on },
     { "scroll_dir", VA_SCROLL_DIR, { 0x55, 0x8B, 0xEC, 0x8B, 0x55, 0x08, 0x8B, 0x81, 0xE0, 0x02, 0x00, 0x00 }, 12, 0,
       (void *)hk_scroll_dir, NULL, &cfg.smooth_scroll },
     { "check_scroll", VA_CHECK_SCROLL, { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8, 0x83, 0xEC, 0x24, 0x53, 0x33, 0xDB }, 12, 9,
@@ -1628,6 +1637,7 @@ static void install_hooks(void)
     unitcards_install();
     armycam_install();
     siloqueue_install();
+    silolaunch_install();
     survival_install();
     setup_layout_install(); /* after unitbans.c's and survival.c's setup screen hooks */
     menuhelp_install();
@@ -1646,6 +1656,8 @@ static void install_hooks(void)
     airstrike_install();
     ranks_install();
     rankfx_install();
+    editorplay_install();
+    remote_install();
     heal_install();
     cityrepair_install(); /* after ranks_install: Options::describe */
     make_way_install();

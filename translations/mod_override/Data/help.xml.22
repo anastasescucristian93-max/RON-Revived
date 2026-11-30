@@ -7235,8 +7235,7 @@ exceto com armas pesadas.
 		</ENTRY>
 		<ENTRY name="PTOLEMY">
 			<STRING>
-				<BULLET/>+1 de alcance e +1 de visão para todas as unidades de ataque a distância e de cerco no seu raio.<BULLET/>+1 de ataque para todas as unidades de cerco no seu raio.<BULLET/>+1 de armadura para todas as unidades no seu raio.<!--Alexander-->
-			</STRING>
+				<BULLET/>{Míssil de fragmentação}, Era da Informação - abre-se no ar acima do alvo e espalha 12 submunições por um círculo de cerca de 10 quadrados de diâmetro. Cada uma explode no seu próprio ponto: mortal contra massas de infantaria, fraco contra tanques e edifícios. Nunca fere suas unidades nem as dos aliados. Um Escudo Antimísseis o detém como a um Míssil de Cruzeiro.</STRING>
 		</ENTRY>
 		<ENTRY name="DARIUS">
 			<STRING>

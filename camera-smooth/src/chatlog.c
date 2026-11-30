@@ -13,6 +13,8 @@
  * display_chat note the length of the message itself (the sender part is what comes before it);
  * the add_simple_message call keeps a copy of the line and its colour. System messages (age
  * reached, attrition, defeats) do not go through display_chat and stay out of the history.
+ * The corner log's copy of the line is drawn in white (MessageWin+0x580 set to WHITE just before
+ * add_simple_message; [ui] chat_white=0 keeps the team colour there).
  * Display only: nothing here touches the simulation, so it is client-only.
  *
  * The box: ChatBox::exec calls set_rects (call 0x0093CFA7), which writes the window's rect
@@ -104,6 +106,7 @@ typedef void(__attribute__((thiscall)) *add_rect_t)(void *rm, const void *tex, c
                                                      int type);
 
 static int g_on = 1;
+static int g_white = 1;    /* the corner log's chat lines in white */
 static int g_rows = 10;     /* rows of history in the box */
 static int g_font_size = 16;
 static int g_row_h = 21;
@@ -124,6 +127,7 @@ static void *g_orig_redraw, *g_orig_wheel, *g_orig_key;
 void chatlog_load_config(const char *ini_path)
 {
     g_on = GetPrivateProfileIntA("ui", "chat_history", 1, ini_path) != 0;
+    g_white = GetPrivateProfileIntA("ui", "chat_white", 1, ini_path) != 0;
     g_rows = GetPrivateProfileIntA("ui", "chat_history_rows", 10, ini_path);
     g_font_size = GetPrivateProfileIntA("ui", "chat_font", 16, ini_path);
     if (g_rows < 3)
@@ -178,6 +182,10 @@ __attribute__((used, thiscall)) void c_cl_add(char *mw, const void *str, int a, 
             g_dirty = 1;
         }
     }
+    /* the corner log draws the line in this colour: white instead of the team's, which was dark on
+       the dark map for blue, purple or black players (the history keeps the team colour above) */
+    if (g_ready && g_white && mw)
+        memcpy(mw + MW_COLOR, (void *)VA(VA_WHITE), 12);
     ((add_simple_t)VA(VA_ADD_SIMPLE))(mw, str, a, b);
 }
 

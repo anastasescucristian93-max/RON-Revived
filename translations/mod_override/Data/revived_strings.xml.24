@@ -48,6 +48,8 @@
 	<STRING en="AI assistant: let the computer play your nation (Full control) or take it back (No control) with one click, choose what it may buy (economy, military, research, new cities, wonders) and how much of each resource it must leave you.">Asistent IA: lasă calculatorul să-ți joace națiunea (Control total) sau preia-o înapoi (Fără control) cu un singur click, alege ce poate cumpăra (economie, armată, cercetare, orașe noi, minuni) și cât din fiecare resursă trebuie să-ți lase.</STRING>
 	<STRING en="Minimap size: click for the next one (small, medium, large).">Mărimea minihărții: dă clic pentru următoarea (mică, medie, mare).</STRING>
 	<STRING en="PLAY">JOACĂ</STRING>
+	<STRING en="STOP">STOP</STRING>
+	<STRING en="PLAYING">SE JOACĂ</STRING>
 	<STRING en="Survive">Supraviețuiește</STRING>
 	<STRING en="Final assault">Asaltul final</STRING>
 	<STRING en="Next wave in">Următorul val în</STRING>

@@ -48,6 +48,8 @@
 	<STRING en="AI assistant: let the computer play your nation (Full control) or take it back (No control) with one click, choose what it may buy (economy, military, research, new cities, wonders) and how much of each resource it must leave you.">YZ asistanı: tek tıkla ulusunuzu bilgisayara oynatın (Tam kontrol) ya da geri alın (Kontrol yok), neler alabileceğini (ekonomi, askerî, araştırma, yeni şehirler, harikalar) ve her kaynaktan size ne kadar bırakması gerektiğini seçin.</STRING>
 	<STRING en="Minimap size: click for the next one (small, medium, large).">Mini harita boyutu: sonraki için tıklayın (küçük, orta, büyük).</STRING>
 	<STRING en="PLAY">OYNA</STRING>
+	<STRING en="STOP">DURDUR</STRING>
+	<STRING en="PLAYING">OYNANIYOR</STRING>
 	<STRING en="Survive">Hayatta kal</STRING>
 	<STRING en="Final assault">Son saldırı</STRING>
 	<STRING en="Next wave in">Sonraki dalga</STRING>

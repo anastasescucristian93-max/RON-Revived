@@ -103,6 +103,8 @@
 #define RENDER_SOLID 5
 #define GAME_FLAGS  0x20
 #define GAME_MP     0x820  /* byte, bit 2: multiplayer game */
+#define GAME_EDIT   0x821  /* byte: 0x08 the scenario editor, 0x40 its test */
+#define GAME_SCEN   0x822  /* byte, bit 3: a scenario */
 #define BIT_ON      22     /* Game+0x20: units turned off in this game */
 #define HASH_SHIFT  23     /* Game+0x20 bits 23..30: the list's hash */
 #define BOX_ID      15
@@ -324,8 +326,15 @@ int unitbans_type_blocked(int type)
     if (e < 0)
         return 0;
     unsigned *f = game_flags();
-    if (!g_unitbans_enabled || !f || !(*f >> BIT_ON & 1))
-        return is_exp(e); /* no list in this game: the experimental units stay off */
+    if (!g_unitbans_enabled || !f || !(*f >> BIT_ON & 1)) {
+        /* no list in this game: the experimental units stay off, except in a single-player
+           scenario or the scenario editor's test (no game setup to turn them on; the scenario's
+           author placed what it needs, the Cluster Missile's silo for one) */
+        char *g = *(char **)VA(VA_GAME_PTR);
+        if (g && !multiplayer_game() && ((g[GAME_SCEN] & 8) || (g[GAME_EDIT] & 0x48)))
+            return 0;
+        return is_exp(e);
+    }
     return blocked(g_game, e);
 }
 

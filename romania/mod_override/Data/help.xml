@@ -8158,8 +8158,7 @@ foot troops.
 		</ENTRY>
 		<ENTRY name="PTOLEMY">
 			<STRING>
-				<BULLET/>+1 range and +1 Line-of-Sight to all ranged and siege units in his radius.<BULLET/>+1 attack to all siege units in his radius.<BULLET/>+1 armor to all units in his radius.<!--Alexander-->
-			</STRING>
+				<BULLET/>{Cluster Missile}, Information Age - opens in the air above its target and scatters 12 bomblets over a circle about 10 tiles across. Each one blows up on its own spot: deadly against massed infantry, weak against tanks and buildings. It never hurts your own or allied units. A Missile Shield stops it like a Cruise Missile.</STRING>
 		</ENTRY>
 		<ENTRY name="DARIUS">
 			<STRING>

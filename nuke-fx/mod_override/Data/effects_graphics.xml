@@ -1287,6 +1287,41 @@
       <PARTICLEPHYSICS gravity_x="0" gravity_y="0" gravity_z="3350" start_speed="0" rotation="30" drag_coef="1000" pos_noise="192" vel_noise="32" bounces="0" uses_wind="0" min_wind_height="0"/>
       <COLOR red="255" green="255" blue="255"/>
     </PARTICLESYSTEM>
+    <PARTICLESYSTEM name="CLUSTER FLASH">
+      <PARTICLESIZE start_width="60" start_hold_width="300" end_hold_width="380" end_width="440" start_height="60" start_hold_height="300" end_hold_height="380" end_height="440"/>
+      <PARTICLETIMING fade_in_time="0" hold_time="6" fade_out_time="18" freq="20" game_frame_emit_time="250"/>
+      <PARTICLERENDER hold_alpha="255" tex_id="5" tu="0" tv="0" twidth="64" particle_shadow="0" blend="Fire Blend" above_water="1"/>
+      <PARTICLEPHYSICS gravity_x="0" gravity_y="0" gravity_z="300" start_speed="700" rotation="4" drag_coef="900" pos_noise="80" vel_noise="140" bounces="0" uses_wind="0" min_wind_height="0"/>
+      <COLOR red="255" green="225" blue="190"/>
+    </PARTICLESYSTEM>
+    <PARTICLESYSTEM name="CLUSTER FIRE">
+      <PARTICLESIZE start_width="30" start_hold_width="120" end_hold_width="140" end_width="60" start_height="30" start_hold_height="120" end_hold_height="140" end_height="60"/>
+      <PARTICLETIMING fade_in_time="1" hold_time="16" fade_out_time="30" freq="30" game_frame_emit_time="2400"/>
+      <PARTICLERENDER hold_alpha="235" tex_id="5" tu="0" tv="0" twidth="64" particle_shadow="0" blend="Fire Blend" above_water="1"/>
+      <PARTICLEPHYSICS gravity_x="0" gravity_y="0" gravity_z="1800" start_speed="1100" rotation="8" drag_coef="950" pos_noise="70" vel_noise="160" bounces="0" uses_wind="120" min_wind_height="60"/>
+      <COLOR red="255" green="200" blue="150"/>
+    </PARTICLESYSTEM>
+    <PARTICLESYSTEM name="CLUSTER DIRT">
+      <PARTICLESIZE start_width="6" start_hold_width="10" end_hold_width="18" end_width="22" start_height="6" start_hold_height="10" end_hold_height="18" end_height="22"/>
+      <PARTICLETIMING fade_in_time="0" hold_time="14" fade_out_time="20" freq="6" game_frame_emit_time="100"/>
+      <PARTICLERENDER hold_alpha="230" tex_id="3" tu="32" tv="32" twidth="32" particle_shadow="0" blend="Smoke Blend" above_water="1"/>
+      <PARTICLEPHYSICS gravity_x="0" gravity_y="0" gravity_z="-10050" start_speed="9000" rotation="6" drag_coef="984" pos_noise="45" vel_noise="90" bounces="0" uses_wind="0" min_wind_height="100"/>
+      <COLOR red="110" green="92" blue="72"/>
+    </PARTICLESYSTEM>
+    <PARTICLESYSTEM name="CLUSTER DUST">
+      <PARTICLESIZE start_width="20" start_hold_width="120" end_hold_width="170" end_width="220" start_height="20" start_hold_height="120" end_hold_height="170" end_height="220"/>
+      <PARTICLETIMING fade_in_time="1" hold_time="20" fade_out_time="45" freq="20" game_frame_emit_time="140"/>
+      <PARTICLERENDER hold_alpha="150" tex_id="11" tu="32" tv="0" twidth="32" particle_shadow="0" blend="Smoke Blend" above_water="1"/>
+      <PARTICLEPHYSICS gravity_x="0" gravity_y="0" gravity_z="0" start_speed="4000" rotation="2" drag_coef="900" pos_noise="60" vel_noise="255" bounces="0" uses_wind="120" min_wind_height="0"/>
+      <COLOR red="150" green="120" blue="80"/>
+    </PARTICLESYSTEM>
+    <PARTICLESYSTEM name="CLUSTER SMOKE">
+      <PARTICLESIZE start_width="10" start_hold_width="90" end_hold_width="140" end_width="200" start_height="10" start_hold_height="90" end_hold_height="140" end_height="200"/>
+      <PARTICLETIMING fade_in_time="10" hold_time="30" fade_out_time="70" freq="180" game_frame_emit_time="1500"/>
+      <PARTICLERENDER hold_alpha="140" tex_id="3" tu="32" tv="0" twidth="32" particle_shadow="0" blend="Smoke Blend" above_water="1"/>
+      <PARTICLEPHYSICS gravity_x="0" gravity_y="0" gravity_z="1400" start_speed="300" rotation="4" drag_coef="900" pos_noise="80" vel_noise="200" bounces="0" uses_wind="200" min_wind_height="60"/>
+      <COLOR red="70" green="66" blue="62"/>
+    </PARTICLESYSTEM>
   </PARTICLESYSTEMS>
   <SHADOWS>
     <SHADOW name="Biped Shadow" file=".\art\shadow.tga"/>
@@ -1349,6 +1384,8 @@
     <UNDERLAY name="NukeTargetGlow" tu="0" tv="0" twidth="512" renderstate="Shockwave Blend" growth="1" tex0="16" tex1="-1" passnum="0"/>
     <UNDERLAY name="NukeCore" tu="0" tv="0" twidth="512" renderstate="Interface Blend" growth="1" tex0="17" tex1="-1" passnum="0"/>
     <UNDERLAY name="NukeCoreGlow" tu="0" tv="0" twidth="512" renderstate="Shockwave Blend" growth="1" tex0="18" tex1="-1" passnum="0"/>
+    <UNDERLAY name="ClusterTarget" tu="0" tv="0" twidth="512" renderstate="Interface Blend" growth="1" tex0="19" tex1="-1" passnum="0"/>
+    <UNDERLAY name="ClusterSpot" tu="0" tv="0" twidth="128" renderstate="Interface Blend" growth="1" tex0="20" tex1="-1" passnum="0"/>
     <TEXTURE file="./art/UnitUnderlays.tga"/>
     <TEXTURE file="./terrain art/rivers/bigturb.tga"/>
     <TEXTURE file="./terrain art/rivers/bloodturb.tga"/>
@@ -1368,6 +1405,8 @@
     <TEXTURE file="./art/nuke_target_glow.tga"/>
     <TEXTURE file="./art/nuke_core.tga"/>
     <TEXTURE file="./art/nuke_core_glow.tga"/>
+    <TEXTURE file="./art/cluster_target.tga"/>
+    <TEXTURE file="./art/cluster_spot.tga"/>
   </UNDERLAYS>
   <GOODS>
     <GOOD name="Food" icon_row="0" icon_col="7" model="" texture="">
@@ -2316,6 +2355,12 @@ that's just the way it is, some things will never change - b.h. and the range
       <PARTICLEEVENT type="V2_MISSILE_SMOKE_CRESCENT" node="0" axis="-2"/>
     </AMMO>
     <AMMO name="CruiseMissile" puncture="0" puff="0" explosive="1" missile="0" flame="0" texture=".\art\cruise_missile.tga" model=".\art\cruise_missile.bh3" renderstate="Ammo Team Blend">
+      <PARTICLEEVENT type="ROCKET_GLOW" node="0" axis="-2"/>
+      <PARTICLEEVENT type="CRUISE_MISSILE_SMOKE" node="8" axis="-1"/>
+      <PARTICLEEVENT type="CRUISE_MISSILE_SMOKE2" node="8" axis="-1"/>
+      <PARTICLEEVENT type="CRUISE_MISSILE_SMOKE_CRESCENT" node="8" axis="-1"/>
+    </AMMO>
+    <AMMO name="ClusterBomblet" puncture="0" puff="0" explosive="0" missile="0" flame="0" texture=".\art\cruise_missile.tga" model=".\art\cruise_missile.bh3" renderstate="Ammo Team Blend">
       <PARTICLEEVENT type="ROCKET_GLOW" node="0" axis="-2"/>
       <PARTICLEEVENT type="CRUISE_MISSILE_SMOKE" node="8" axis="-1"/>
       <PARTICLEEVENT type="CRUISE_MISSILE_SMOKE2" node="8" axis="-1"/>

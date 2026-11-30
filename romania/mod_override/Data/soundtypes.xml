@@ -17802,30 +17802,68 @@
     </FORM_ACK>
   </ANTIPATER>
   <PTOLEMY>
-    <SELECT>
-      <FILE file="Select_Caravan0"/>
-    </SELECT>
     <CREATED>
       <FILE file="ProduceUnit"/>
     </CREATED>
-    <DEATH>
-      <FILE file="Death_Horse4"/>
-    </DEATH>
-    <MOVE_ACK>
-      <FILE file="HorseMove"/>
-    </MOVE_ACK>
-    <PATROL_ACK>
-      <FILE file="HorseMove"/>
-    </PATROL_ACK>
-    <ATTACK_ACK>
-      <FILE file="HorseMove"/>
-    </ATTACK_ACK>
-    <CAST_ACK>
-      <FILE file="HorseMove"/>
-    </CAST_ACK>
-    <FORM_ACK>
-      <FILE file="HorseMove"/>
-    </FORM_ACK>
+    <SELECT>
+      <FILE file="CruiseMissile"/>
+    </SELECT>
+    <ATTACK>
+      <FILE file="CruiseMissile"/>
+    </ATTACK>
+    <DO_DAMAGE_UNIT>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_DAMAGE_UNIT>
+    <DO_DAMAGE_SIEGE>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_DAMAGE_SIEGE>
+    <DO_DAMAGE_BUILDING>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_DAMAGE_BUILDING>
+    <DO_DAMAGE_CITY>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_DAMAGE_CITY>
+    <DO_MISS_LAND>
+      <FILE file="Explo1"/>
+      <FILE file="Explo2"/>
+      <FILE file="Explo3"/>
+      <FILE file="Explo4"/>
+      <FILE file="Explo5"/>
+      <FILE file="Explo6"/>
+      <FILE file="Explo7"/>
+      <FILE file="Explo8"/>
+    </DO_MISS_LAND>
+    <DO_MISS_OCEAN>
+      <FILE file="SplishySplash"/>
+    </DO_MISS_OCEAN>
   </PTOLEMY>
   <DARIUS>
     <CREATED>

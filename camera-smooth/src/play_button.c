@@ -382,6 +382,8 @@ __attribute__((used)) void c_play_wait(void)
             key = enter ? VK_RETURN : VK_SPACE;
             break;
         }
+        if (remote_play_pressed()) /* remote.c's "playbutton" (development) */
+            break;
         was_mouse = mouse;
         was_enter = enter;
         was_space = space;

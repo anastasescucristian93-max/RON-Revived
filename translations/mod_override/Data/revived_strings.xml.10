@@ -48,6 +48,8 @@
 	<STRING en="AI assistant: let the computer play your nation (Full control) or take it back (No control) with one click, choose what it may buy (economy, military, research, new cities, wonders) and how much of each resource it must leave you.">Asistente IA: deja que el ordenador juegue con tu nación (Control total) o recupérala (Sin control) con un clic, elige qué puede comprar (economía, ejército, investigación, ciudades nuevas, maravillas) y cuánto de cada recurso debe dejarte.</STRING>
 	<STRING en="Minimap size: click for the next one (small, medium, large).">Tamaño del minimapa: haz clic para el siguiente (pequeño, mediano, grande).</STRING>
 	<STRING en="PLAY">JUGAR</STRING>
+	<STRING en="STOP">PARAR</STRING>
+	<STRING en="PLAYING">JUGANDO</STRING>
 	<STRING en="Survive">Sobrevive</STRING>
 	<STRING en="Final assault">Asalto final</STRING>
 	<STRING en="Next wave in">Próxima oleada en</STRING>

@@ -202,7 +202,10 @@ def building_rules(text):
         fields = dict(EXP_RULES, COST=cost, TEX_COL=str(col), TEX_ROW=str(row), GRID_X=str(gx), GRID_Y=str(gy),
                       **ramp(cost))
         if new_name:
-            fields["NAME"] = fields["TYPENAME"] = new_name
+            # NAME only: typenames.xml is keyed by NAME; TYPENAME is what scenarios find a type by
+            # (Types::get_type_index), so it keeps the game's ("House F5": the sample scenario
+            # scenario\Custom\missile has one, and failed to load with "Lighthouse", 2026-11-30)
+            fields["NAME"] = new_name
         start, end = building_block(text, "GRAPH", graph)
         text = text[:start] + set_fields(text[start:end], fields, shown) + text[end:]
     return text
@@ -246,7 +249,8 @@ def unit_rules(text):
         sys.exit(f"unitrules.xml: unit {TECH_UNIT} ({unit_field(slot, 'NAME')}) is not a campaign-only unit")
     citizen = text[spans[0][0]:spans[0][1]]
     name = unit_field(slot, "NAME")
-    block = set_fields(citizen, dict(TECH_FIELDS, NAME=name, TYPENAME=name), "technician")
+    # TYPENAME stays the slot's ("Barbarian Archer"): scenarios find types by it
+    block = set_fields(citizen, dict(TECH_FIELDS, NAME=name, TYPENAME=unit_field(slot, "TYPENAME")), "technician")
     return text[:s] + block + text[e:]
 
 

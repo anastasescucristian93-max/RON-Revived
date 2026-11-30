@@ -74,7 +74,8 @@ PARA_FIELDS = {
     "JUMP": "disable",
     "GRAFT": "none",
     "TRIBE_MASK": ALL_TRIBES,
-    "TYPENAME": "Guerilla Fighters",  # shown name = typenames.xml text of the internal name
+    # TYPENAME keeps the game's "South American Guerilla Fighters": scenarios find types by it
+    # (Types::get_type_index); the shown name comes from NAME's typenames.xml string
 }
 
 HELI_FIELDS = {

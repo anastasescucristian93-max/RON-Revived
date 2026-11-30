@@ -610,7 +610,8 @@ __attribute__((used)) int c_ad_objects(void *self)
     ranks_frame();                 /* and ranks.c (healing) */
     heal_frame();                  /* and heal.c (the General's Heal) */
     nukefx_frame();                /* and nukefx.c (interceptors, radiation) */
-    nonukes_frame();               /* and nonukes.c (the chosen Armageddon count) */
+    cluster_frame();               /* and cluster.c (the Cluster Missile's bomblets) */
+    nonukes_frame();              /* and nonukes.c (the chosen Armageddon count) */
     romania_frame();               /* and romania.c (unit names by age) */
     cityrepair_frame();            /* and cityrepair.c (Large and Major Cities repair) */
     allyreq_frame();               /* and allyreq.c (allied requests) */
@@ -944,7 +945,7 @@ void airdrop_load_config(const char *dir)
 void airdrop_install(void)
 {
     if (!g_airdrop_enabled && !g_entrench_enabled && !g_dc_enabled && !g_ranks_enabled && !g_heal_enabled &&
-        !g_nuke_sim_enabled && !airstrike_wanted() && !g_romania_enabled && !cityrepair_wanted() &&
+        !g_nuke_sim_enabled && !cluster_wanted() && !airstrike_wanted() && !g_romania_enabled && !cityrepair_wanted() &&
         !g_bigsel_enabled && !g_ttline_enabled)
         return;
     static const struct {

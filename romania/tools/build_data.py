@@ -289,7 +289,8 @@ def add_romanian_units(text):
         new = b
         cost = scale_cost(field(b, "COST"), target)
         power = sum(int(n) for n in re.findall(r"\d+", cost)) / sum(int(n) for n in re.findall(r"\d+", field(b, "COST")))
-        for tag, value in (("NAME", slot_name), ("TYPENAME", slot_name), ("GRAFT", generic),
+        # TYPENAME stays the slot's (scenarios find types by it, Types::get_type_index)
+        for tag, value in (("NAME", slot_name), ("TYPENAME", field(blocks[slot], "TYPENAME")), ("GRAFT", generic),
                            ("TRIBE_MASK", "1" + "0" * 24),
                            ("FLAGS", field(b, "FLAGS") + ("" if "y" in field(b, "FLAGS") else "y")),
                            ("ATTACK", str(round(int(field(b, "ATTACK")) * power))),
@@ -408,7 +409,7 @@ def unique_units(unit_text, typenames, num):
         if "y" not in (field(block, "FLAGS") or "") or "1" not in mask:
             continue
         key = (field(block, "TYPENAME") or field(block, "NAME")).lower()
-        name = slot_shown.get(key) or shown.get(key)
+        name = slot_shown.get(field(block, "NAME").lower()) or shown.get(key)
         if not name:
             raise SystemExit("typenames.xml: no shown name for unit " + key)
         age = AGES.index(field(block, "PREQ0")) if field(block, "PREQ0") in AGES else 0

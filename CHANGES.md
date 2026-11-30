@@ -8,6 +8,45 @@ The game's own files are never modified. The mods load through `winmm.dll` in th
 - **One package for everything** (2026-10-28): the whole pack comes as one zip, `RON_Revived-<version>.zip`. Extract it and double-click `install.bat`: it finds the game through Steam, copies everything into place, keeps a copy of any game file it replaces, keeps your `ron_camera.ini` on an update, and removes files an older version had that the new one no longer has. `uninstall.bat` removes it all and puts back what it replaced. It refuses to run while the game is open or when another mod already uses `winmm.dll`. Romania's Enescu music is not in it (the recording is not free in the US).
 - **Updates from the launcher** (2026-10-31): when a new version is out, the game's launcher shows it over its picture, with how much there is to download and an **Update** button. Update downloads only the parts of the pack that changed, right in the launcher, with a progress bar in the button's place (click it to cancel), checks that they arrived whole, then closes the launcher for a few seconds, installs them the same way `install.bat` does and starts the game again. The extras (the nation music) are not part of it: the Extras tray shows when one of yours has a new version. Without internet, or with no new version, nothing shows. `check=0` under `[update]` in `ron_camera.ini` turns it off. Works from the first version that has it on; the one before has to be installed by hand one last time.
 
+## Launching from several Missile Silos (`camera-smooth`), new 2026-11-30
+
+- With several Missile Silos selected, the launch button now works: each click on the map (or on a unit or building) fires one missile, from the next silo that has one ready, and the launch stays armed for the next click until no silo has a missile left. Esc or a right click ends it, and your whole selection comes back.
+- While you aim, only the silo that fires next is shown selected.
+- The cursor is the game's own: the explosion for a spot on the ground, the missile when it is over a unit or building (that missile then flies at that target).
+- Interface only: it sends the game's own launch order for one silo, so it works in multiplayer with any version. `multi_silo_launch` under `[qol]` in `ron_camera.ini` turns it off.
+
+## PLAY button in the scenario editor (`camera-smooth`), new 2026-11-30
+
+- The scenario editor has a **PLAY** button at the top of the screen, in the middle: it saves the scenario and starts playing it right away, without going through the Load Scenario screen (the game's own Test Scenario, which never had a button). A horn sounds when it starts. While it plays, the button reads **STOP**, and under it a pulsing red dot, **PLAYING** and the time since it started; STOP goes back to the editor. `editor_play_button=0` under `[qol]` in `ron_camera.ini` turns it off. Client-only.
+- A scenario made from scratch in the editor has no map style, and the computer players' first move crashed the test; it now plays with the first map style.
+- While the test runs the whole map is visible to every player, and **Resign Scenario** in the game menu goes back to the editor with the scenario, as STOP does. `editor_test_reveal=0` under `[qol]` keeps the fog.
+
+## Opening the scenario editor after a match no longer crashes (`camera-smooth`), new 2026-11-30
+
+- Opening the scenario editor after playing a match or a scenario could crash the game: the pack's own map icons (the City Repair pliers and the like) still reached for the closed match's interface. They now draw only while a match's interface is on screen. Client-only.
+
+## Saving a scenario again no longer crashes (`camera-smooth`), new 2026-11-30
+
+- In the scenario editor, saving a scenario a second time (over the one you saved before) crashed the game right after saving, when the Workshop window opened. A bug of the game itself; it no longer happens. Client-only.
+
+## Scenarios load again (`data-center`, `paradrop`, `romania`), new 2026-11-30
+
+- Scenarios that have certain editor houses or campaign units (the sample scenario `missile` among them) stopped with "Build game failed": four slots our mods reuse had their scenario name changed. They keep the game's names again; nothing changes in matches.
+
+## Cluster Missile (`nuke-fx`, `camera-smooth`), new 2026-11-30
+
+- A new missile at the Missile Silo in the Information Age: the **Cluster Missile** (120 Oil + 120 Knowledge). Launch it like a Cruise Missile. It climbs a little and flies level, high up, like an aircraft. Over the edge of its target area it breaks apart into 12 bomblets that fly on forward and fall at a slant over a circle about 10 tiles across. They land out of step over about two seconds, each on its own spot, and each one hurts the enemies close to it. A missile fired at something within about 10 tiles of its silo does not break apart and lands whole. Each bomblet hits for 108. It is deadly against massed infantry (160% damage against foot soldiers) and weak against vehicles (45% against tanks, artillery and other vehicles) and buildings. It never hurts your own or allied units.
+- It flies to the spot it was aimed at, so a moving army can walk out from under it. A Missile Shield stops it like a Cruise Missile. Computer players do not build it yet.
+- Its explosions are its own: a fireball and burning pieces (like a tank that blows up) where it breaks apart, and where each bomblet lands a large fireball that burns for a few seconds, burning pieces thrown out, flying dirt, dust and a little grey smoke. Each bomblet leaves a scorched patch on the ground that stays as long as a nuke's scorched earth.
+- While it flies, an orange sign marks its target on the ground for every player, as the nuke's radiation sign does: a turning ring at the edge of the circle with a cluster bomb in the middle, and a small reticle over each spot a bomblet will hit, showing one by one as the missile comes closer. When the bomblets land near the middle of your screen, the camera shakes a little.
+- An experimental unit: turn it on in the game setup's Experimental window. In single-player scenarios and the scenario editor's test (which have no game setup) the experimental units are always on, so a scenario's Missile Silo offers it. `cluster_radius_tiles` under `[nuke]` in `ron_camera.ini` sets the circle's size (5 by default).
+- In multiplayer every player needs this version and the same `[nuke]` cluster settings.
+
+## Chat lines in white (`camera-smooth`), new 2026-11-30
+
+- What players write now shows in white in the message log at the top left, instead of in the sender's team colour, which was hard to read when dark (blue, purple, black) on a dark map. The chat history (Enter) keeps the sender's name in their colour. `chat_white=0` under `[ui]` in `ron_camera.ini` brings back the team colours.
+- Only your own screen changes (client-only).
+
 ## + and X for computer players in multiplayer setups (`ui-theme`, `camera-smooth`), new 2026-11-29
 
 - In an online or LAN game setup, the host now gets the same buttons as single player: a **+** right of the first Closed row makes it a computer player (the first Open row when none is Closed), and an **X** left of each computer row closes that row again.

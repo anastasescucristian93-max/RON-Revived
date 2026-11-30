@@ -6973,8 +6973,7 @@ altfel decât cu arme grele.
 		</ENTRY>
 		<ENTRY name="PTOLEMY">
 			<STRING>
-				<BULLET/>+1 rază și +1 câmp vizual pentru toate unitățile cu atac la distanță și de asediu din raza lui.<BULLET/>+1 atac pentru toate unitățile de asediu din raza lui.<BULLET/>+1 armură pentru toate unitățile din raza lui.<!--Alexander-->
-			</STRING>
+				<BULLET/>{Rachetă cu dispersie}, Epoca informației - se deschide în aer deasupra țintei și împrăștie 12 submuniții pe un cerc de aproximativ 10 pătrățele în diametru. Fiecare explodează în locul ei: mortală contra maselor de infanterie, slabă contra tancurilor și clădirilor. Nu rănește niciodată unitățile tale sau pe ale aliaților. Un Scut antirachetă o oprește ca pe o Rachetă de croazieră.</STRING>
 		</ENTRY>
 		<ENTRY name="DARIUS">
 			<STRING>

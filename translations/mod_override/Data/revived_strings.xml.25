@@ -48,6 +48,8 @@
 	<STRING en="AI assistant: let the computer play your nation (Full control) or take it back (No control) with one click, choose what it may buy (economy, military, research, new cities, wonders) and how much of each resource it must leave you.">ИИ-помощник: одним щелчком позвольте компьютеру играть за вашу нацию (Полный контроль) или верните себе управление (Без контроля), выберите, что он может покупать (экономика, армия, исследования, новые города, чудеса) и сколько каждого ресурса он должен вам оставить.</STRING>
 	<STRING en="Minimap size: click for the next one (small, medium, large).">Размер мини-карты: нажмите для следующего (малый, средний, большой).</STRING>
 	<STRING en="PLAY">ИГРАТЬ</STRING>
+	<STRING en="STOP">СТОП</STRING>
+	<STRING en="PLAYING">ИДЁТ ИГРА</STRING>
 	<STRING en="Survive">Продержись</STRING>
 	<STRING en="Final assault">Последний штурм</STRING>
 	<STRING en="Next wave in">Следующая волна через</STRING>
