@@ -8892,6 +8892,10 @@ Les prix du marché fluctuent avec le temps. Surveillez attentivement le marché
 			<STRING>
 				<BULLET/>Toutes les escouades retranchées dans cette fortification de campagne la quittent. La fortification reste en place et peut être réoccupée.</STRING>
 		</ENTRY>
+		<ENTRY name="RESTOCK">
+			<STRING>
+				<BULLET/>Chars et automitrailleuses : chaque véhicule sélectionné se retranche sur place, derrière des sacs de sable le long de ses chenilles. Retranché, il subit un tiers de dégâts en moins de face et tient sa position au lieu de poursuivre ses cibles. Se déplacer y met fin. Gratuit.</STRING>
+		</ENTRY>
 	</SPELLS>
 	<STATS>
 		<ENTRY name="STATATTACK">

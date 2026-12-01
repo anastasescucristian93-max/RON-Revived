@@ -7818,6 +7818,10 @@ Bir malı satmak, fiyatını tüm oyuncular için düşürür. Pazar fiyatları 
 			<STRING>
 				<BULLET/>Bu Sahra Tahkimatında siper kazmış her manga onu terk eder. Tahkimat yerinde kalır ve yeniden doldurulabilir.</STRING>
 		</ENTRY>
+		<ENTRY name="RESTOCK">
+			<STRING>
+				<BULLET/>Tanklar ve zırhlı araçlar: seçilen her araç bulunduğu yerde, paletleri boyunca kum torbalarının arkasında siper kazar. Siperdeyken önden üçte bir daha az hasar alır ve hedefleri kovalamak yerine mevziini korur. Hareket etmek bunu bitirir. Ücretsiz.</STRING>
+		</ENTRY>
 	</SPELLS>
 	<STATS>
 		<ENTRY name="STATATTACK">

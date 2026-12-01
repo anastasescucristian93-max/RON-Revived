@@ -8231,6 +8231,10 @@ Vender um bem faz o preço cair para todos os jogadores. Os preços do mercado v
 			<STRING>
 				<BULLET/>Todos os esquadrões entrincheirados nesta Fortificação de Campanha saem dela. A fortificação continua lá e pode ser ocupada de novo.</STRING>
 		</ENTRY>
+		<ENTRY name="RESTOCK">
+			<STRING>
+				<BULLET/>Tanques e carros blindados: cada veículo selecionado se entrincheira onde está, atrás de sacos de areia ao longo das esteiras. Entrincheirado, recebe um terço a menos de dano pela frente e mantém a posição em vez de perseguir alvos. Mover-se encerra o efeito. Grátis.</STRING>
+		</ENTRY>
 	</SPELLS>
 	<STATS>
 		<ENTRY name="STATATTACK">

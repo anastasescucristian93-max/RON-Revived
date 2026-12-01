@@ -8895,6 +8895,10 @@ I prezzi del mercato fluttuano nel tempo; se controlli attentamente il mercato, 
 			<STRING>
 				<BULLET/>Tutte le squadre trincerate in questa fortificazione campale la abbandonano. La fortificazione rimane e può essere occupata di nuovo.</STRING>
 		</ENTRY>
+		<ENTRY name="RESTOCK">
+			<STRING>
+				<BULLET/>Carri armati e autoblindo: ogni veicolo selezionato si trincera dove si trova, dietro sacchi di sabbia lungo i cingoli. Trincerato, subisce un terzo di danni in meno frontalmente e mantiene la posizione invece di inseguire i bersagli. Muoversi lo annulla. Gratuito.</STRING>
+		</ENTRY>
 	</SPELLS>
 	<STATS>
 		<ENTRY name="STATATTACK">

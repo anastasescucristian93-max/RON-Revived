@@ -46,6 +46,7 @@
  * Enabled when entrench.ini is in the game folder (installed with the entrenchment mod's files).
  */
 #include "ron.h"
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -144,6 +145,15 @@
 #define NEST         0x1C2  /* building 36 of buildingrules.xml, the Lenin Statue */
 #define OPT_SPELL    4      /* Options::add code of a craft button */
 #define CRAFT_LEAVE  0x287  /* "Move Capital Here", unused: the Leave Nest button on the Nest */
+#define CRAFT_DIG    0x27E  /* "Restock Supplies", unused: Dig In for tanks and armored cars */
+#define VA_DRAW_ENTRENCH 0x008E3F40u /* GraphicEventsOut::draw_entrench() const (the mounds), from draw_ammo */
+#define VA_CHAD_CTOR     0x008E22F0u /* GraphicChad::GraphicChad() */
+#define VA_GP_DRAW       0x0090B2D0u /* GraphicPieces::draw(GraphicChad &, int), ret 8 */
+#define VA_GPIECES       0x00C06214u /* GraphicPieces * */
+#define VA_GUY_SCALE     0x00C06244u /* float guy_scale */
+#define VA_ANGLE_DEG     0x00A28F70u /* fast_angle_to_degrees(int): ecx = the binary angle, float in xmm0 */
+#define CHAD_VFT         0x00B55064u
+#define T_DOMAIN         0x218       /* 0 land, 2 air */
 #define TOWER        0x1B7  /* the Tower line: Tower, Keep (0x1B8), Stockade (0x1B9), Bunker (0x1BA) */
 #define BUILD_MILITARY 1    /* Options::add code of a build button (the build menu's category) */
 #define ART_OF_WAR   0x23C  /* tech 28 of techrules.xml (techs start at 0x220): the Nest's prerequisite */
@@ -165,6 +175,11 @@ static int g_garrison_button; /* set while a unit panel is built: the game added
 static int g_dig_col = 4, g_dig_row = 1;       /* the build button for the Nest */
 static int g_dig_stand = 384;  /* where the squads stand while they dig: this far from the site's centre */
 static int g_build_reach = 576; /* a soldier this close to a site's centre works on it */
+/* Dig In for tanks and armored cars ([vehicle]): sandbag mounds along each side, the vehicle a little sunk */
+static int g_veh_on = 1, g_veh_side = 40, g_veh_step = 36, g_veh_piles = 3, g_veh_sink = 4;
+static int g_veh_col = 4, g_veh_row = 1;
+static struct { short p, id; } g_veh[512];
+static int g_veh_n;
 
 typedef int(__attribute__((thiscall)) *fn0_t)(void *self);
 typedef int(__attribute__((thiscall)) *fn1_t)(void *self, int a);
@@ -179,7 +194,7 @@ typedef int(__attribute__((stdcall)) *sfn2_t)(int a, int b);
 static void *g_orig_do_garrison, *g_orig_get_damage, *g_orig_recharge, *g_orig_max_range, *g_orig_can_garrison,
     *g_orig_action_eject, *g_orig_do_eject, *g_orig_unit_options, *g_orig_type_garrison,
     *g_orig_options_add, *g_orig_group_count, *g_orig_type_avail, *g_orig_action_build, *g_orig_update_hits,
-    *g_orig_do_damage;
+    *g_orig_do_damage, *g_orig_draw_entrench;
 
 /* ---- game access ---------------------------------------------------------------------- */
 
@@ -359,6 +374,30 @@ static void clear_entrenched(char *u)
     ((sfn2_t)VA(VA_REMOVE_ENTRENCH))(owner(u), id_of(u)); /* the game's dirt mound, if any */
 }
 
+/* ---- Dig In for tanks and armored cars ------------------------------------------------------ */
+
+/* A tank or an armored car: a land unit whose OBJ_MASK has both A (armored, bit 0) and V (vehicle,
+   bit 21): the Light Tank / Tank / Main Battle Tank line with the nations' own, and the Armored
+   Car / Armored Scout Car / Armored Cavalry line. Some campaign ships carry A and V too, so the
+   domain must be land. */
+static int is_vehicle(char *u)
+{
+    char *t = u ? *(char **)(u + OBJ_TYPE) : NULL;
+    if (!t || !is_unit_obj(u) || *(int *)(t + T_DOMAIN) != 0)
+        return 0;
+    unsigned m = *(unsigned *)(t + T_OBJMASK);
+    return (m & 1) && (m & (1u << 21));
+}
+
+/* The command, on every machine: the vehicle digs in where it stands, as the General's Entrench
+   does it to each unit (orders closed, the entrench flag, its facing kept for the frontal cover),
+   without the game's mound (the sandbags along its sides are drawn here). */
+static void dig_vehicle(char *u)
+{
+    if (!(*(unsigned *)(u + U_FLAGS) & ENTRENCHED))
+        set_entrenched(u);
+}
+
 /* ---- digging a Nest ------------------------------------------------------------------------ */
 
 static int player_age(int p);
@@ -492,6 +531,7 @@ static void refresh(void)
     memcpy(was_in, g_in, sizeof g_in);
     memset(g_in, 0, sizeof g_in);
     memset(g_squads, 0, sizeof g_squads);
+    g_veh_n = 0;
     find_nests();
     for (int i = 0; i < g_sites; i++)
         work_on_site(g_site[i].player, g_site[i].id);
@@ -506,6 +546,17 @@ static void refresh(void)
                 continue;
             }
             int dug = (*(unsigned *)(u + U_FLAGS) & ENTRENCHED) != 0;
+            if (dug && g_veh_on && is_vehicle(u)) { /* a dug-in vehicle: sunk a little, its sandbags drawn */
+                char **g = *(char ***)(u + OBJ_GUY);
+                if (g && *g && g_veh_sink) {
+                    int z = ground_z(ox(u), oy(u)) - g_veh_sink;
+                    *(int *)(*g + GUY_Z) = z;
+                    *(int *)(*g + GUY_Z + 0x5C) = z; /* the previous tick's (+0x70), so it is not drawn rising */
+                }
+                if (g_veh_n < (int)(sizeof g_veh / sizeof g_veh[0]))
+                    g_veh[g_veh_n].p = (short)p, g_veh[g_veh_n++].id = (short)id;
+                continue;
+            }
             if (!dug)
                 g_spot[p][id].state = 0;
             if (dug && g_spot[p][id].state && (ox(u) != g_spot[p][id].x || oy(u) != g_spot[p][id].y))
@@ -917,6 +968,11 @@ __attribute__((used)) int c_en_unit_options(char *self, int *a)
     int p = owner(self);
     if (p > 7 || p != local_player())
         return 0;
+    if (g_veh_on && is_vehicle(self)) { /* Dig In, free; greyed while it is dug in already */
+        int dug = (*(unsigned *)(self + U_FLAGS) & ENTRENCHED) != 0;
+        ((fn6_t)g_orig_options_add)(*(void **)VA(VA_OPTIONS), OPT_SPELL, g_veh_col, g_veh_row, CRAFT_DIG, dug, 0);
+        return 0;
+    }
     char *cap = captain_of(self);
     if (!may_entrench(cap) || in_nest(cap))
         return 0;
@@ -1007,21 +1063,24 @@ __attribute__((used)) int c_en_type_garrison(char *utype, int *a)
 
 int entrench_is_craft(int type)
 {
-    return g_entrench_enabled && type == CRAFT_LEAVE;
+    return g_entrench_enabled && (type == CRAFT_LEAVE || (type == CRAFT_DIG && g_veh_on));
 }
 
-/* A member of the group that can use the button, or -1: a Nest with soldiers. */
+/* A member of the group that can use the button, or -1: a Nest with soldiers (Leave), a tank or
+   armored car not dug in yet (Dig In). */
 int entrench_caster(char *group, int type)
 {
     int p = (unsigned char)group[0x4a], n = *(int *)(group + 0xc);
     short *ids = (short *)(group + 0x8cc);
-    if (p > 7 || type != CRAFT_LEAVE)
+    if (p > 7 || (type != CRAFT_LEAVE && type != CRAFT_DIG))
         return -1;
     for (int i = 0; i < n; i++) {
         char *o = object(p, ids[i]);
         if (!o || owner(o) != p)
             continue;
-        if (is_nest(o) && nest_has_soldiers(o))
+        if (type == CRAFT_LEAVE && is_nest(o) && nest_has_soldiers(o))
+            return ids[i];
+        if (type == CRAFT_DIG && is_vehicle(o) && !(*(unsigned *)(o + U_FLAGS) & ENTRENCHED))
             return ids[i];
     }
     return -1;
@@ -1047,6 +1106,98 @@ void entrench_action(char *group, int *a)
             if (is_nest(b) && owner(b) == p)
                 leave(b);
         }
+    if (a[0] == CRAFT_DIG && g_veh_on) /* Dig In: every tank and armored car of the group, each for itself */
+        for (int i = 0; i < n; i++) {
+            char *u = object(p, ids[i]);
+            if (u && owner(u) == p && is_vehicle(u))
+                dig_vehicle(u);
+        }
+}
+
+/* ---- the vehicles' sandbags (drawing only) ------------------------------------------------- */
+
+static float angle_deg(int a)
+{
+    float r;
+    void *fn = (void *)VA(VA_ANGLE_DEG);
+    __asm__ volatile("mov %1, %%ecx\n\t"
+                     "call *%2\n\t"
+                     "movss %%xmm0, %0"
+                     : "=m"(r)
+                     : "r"(a), "r"(fn)
+                     : "eax", "ecx", "edx", "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7", "memory",
+                       "cc");
+    return r;
+}
+
+/* One of the game's entrench mounds (the pieces GraphicEventsOut::draw_entrench draws round a
+   dug-in soldier: GraphicPieces +0xDC8, three per age group, by the owner's age) at x, y on the
+   ground, turned by deg, as that function fills its GraphicChad. */
+static void draw_mound(int p, int id, int variant, float x, float y, float deg)
+{
+    void *gp = *(void **)VA(VA_GPIECES);
+    if (!gp)
+        return;
+    static __attribute__((aligned(16))) unsigned char chad[0x100];
+    memset(chad, 0, sizeof chad);
+    ((fn0_t)VA(VA_CHAD_CTOR))(chad);
+    float gs = *(float *)VA(VA_GUY_SCALE);
+    float *f = (float *)chad;
+    f[0x40 / 4] *= gs, f[0x44 / 4] *= gs, f[0x48 / 4] *= gs;
+    int age = player_age(p) - 1, group = age >= 5 ? 2 : age < 0 ? 0 : age / 3;
+    *(int *)(chad + 4) = *(int *)((char *)gp + 0xDC8) + group * 3 + variant % 3;
+    chad[8] = (unsigned char)p;
+    chad[9] = 0;
+    *(short *)(chad + 0xA) = (short)id;
+    f[0x2C / 4] = x, f[0x30 / 4] = y, f[0x34 / 4] = (float)ground_z((int)x, (int)y);
+    f[0x3C / 4] = deg + 180.0f;
+    ((fn2_t)VA(VA_GP_DRAW))(gp, (int)(INT_PTR)chad, 1);
+    *(UINT_PTR *)chad = CHAD_VFT;
+    *(int *)(chad + 0x74) = 0;
+}
+
+/* After the game's mounds: each dug-in vehicle seen on the screen gets a row of g_veh_piles mounds
+   along each side, by its tracks. Facing a (binary angle): forward is (sin a, -cos a) (find_angle),
+   the side (cos a, sin a). */
+static void draw_vehicle_bags(void)
+{
+    unsigned char *g = (unsigned char *)game();
+    if (!g || !g_veh_n)
+        return;
+    int me = local_player();
+    float gs = *(float *)VA(VA_GUY_SCALE);
+    for (int i = 0; i < g_veh_n; i++) {
+        int p = g_veh[i].p, id = g_veh[i].id;
+        char *u = object(p, id);
+        if (!u || !(*(unsigned *)(u + U_FLAGS) & ENTRENCHED) || !((fn0_t)vfn(u, 0x70))(u)) /* is_on_screen */
+            continue;
+        if (!(g[0x820] & 0x42) && !((fn2_t)vfn(u, 0x48))(u, me, 0)) /* seen by the local player */
+            continue;
+        char **gy = *(char ***)(u + OBJ_GUY);
+        if (!gy || !*gy)
+            continue;
+        float x = (float)*(int *)(*gy + 0xC), y = (float)*(int *)(*gy + 0x10);
+        float deg = angle_deg(*(int *)(u + U_ANGLE)), r = deg * 3.14159265f / 180.0f;
+        float fx = sinf(r), fy = -cosf(r), sx = cosf(r), sy = sinf(r);
+        for (int s = -1; s <= 1; s += 2)
+            for (int k = 0; k < g_veh_piles; k++) {
+                float t = ((float)k - (float)(g_veh_piles - 1) / 2.0f) * (float)g_veh_step * gs;
+                float side = (float)s * (float)g_veh_side * gs;
+                /* turned a quarter, so it lies along the vehicle and opens towards it, as a soldier's
+                   mound lies across his front */
+                draw_mound(p, id, id + k + (s > 0 ? 1 : 0), x + sx * side + fx * t, y + sy * side + fy * t,
+                           deg + (float)s * 90.0f);
+            }
+    }
+}
+
+__attribute__((used)) int c_en_draw_entrench(void *self, int *a)
+{
+    (void)a;
+    int r = ((fn0_t)g_orig_draw_entrench)(self);
+    if (g_entrench_enabled && g_veh_on)
+        draw_vehicle_bags();
+    return r;
 }
 
 /* ---- install --------------------------------------------------------------------------------- */
@@ -1066,6 +1217,7 @@ void hk_en_type_avail(void);
 void hk_en_action_build(void);
 void hk_en_update_hits(void);
 void hk_en_do_damage(void);
+void hk_en_draw_entrench(void);
 
 /* thiscall wrappers: ecx = this; the C function gets (this, pointer to the stack arguments) */
 #define EN_STUB(name, cfn, ret)                                                              \
@@ -1093,6 +1245,7 @@ __asm__(".intel_syntax noprefix\n"
         EN_STUB("hk_en_action_build", "c_en_action_build", "ret 0x18")
         EN_STUB("hk_en_update_hits", "c_en_update_hits", "ret 4")
         EN_STUB("hk_en_do_damage", "c_en_do_damage", "ret 0x20")
+        EN_STUB("hk_en_draw_entrench", "c_en_draw_entrench", "ret")
         ".att_syntax prefix\n");
 
 void entrench_load_config(const char *dir)
@@ -1122,6 +1275,15 @@ void entrench_load_config(const char *dir)
     g_dig_row = GetPrivateProfileIntA("look", "dig_button_row", g_dig_row, ini);
     g_dig_stand = GetPrivateProfileIntA("look", "dig_stand", g_dig_stand, ini);
     g_build_reach = GetPrivateProfileIntA("rules", "dig_reach", g_build_reach, ini);
+    g_veh_on = GetPrivateProfileIntA("vehicle", "dig_in", g_veh_on, ini) != 0;
+    g_veh_side = GetPrivateProfileIntA("vehicle", "sandbags_side", g_veh_side, ini);
+    g_veh_step = GetPrivateProfileIntA("vehicle", "sandbags_step", g_veh_step, ini);
+    g_veh_piles = GetPrivateProfileIntA("vehicle", "sandbags_per_side", g_veh_piles, ini);
+    g_veh_sink = GetPrivateProfileIntA("vehicle", "sink", g_veh_sink, ini);
+    g_veh_col = GetPrivateProfileIntA("vehicle", "button_column", g_veh_col, ini);
+    g_veh_row = GetPrivateProfileIntA("vehicle", "button_row", g_veh_row, ini);
+    if (g_veh_piles < 1 || g_veh_piles > 6)
+        g_veh_piles = 3;
 }
 
 /* Options::add, GroupData::count, LeaderData::type_avail and Group::action_build are shared with
@@ -1245,6 +1407,9 @@ void entrench_install(void)
         /* push ebp / mov ebp,esp / push -1 | push offset ehhandler */
         { "Object::do_damage", VA_DO_DAMAGE, { 0x55, 0x8B, 0xEC, 0x6A, 0xFF, 0x68 }, 6, 5, hk_en_do_damage,
           &g_orig_do_damage },
+        /* push ebp / mov ebp,esp / push -1 | push offset ehhandler */
+        { "GraphicEventsOut::draw_entrench", VA_DRAW_ENTRENCH, { 0x55, 0x8B, 0xEC, 0x6A, 0xFF, 0x68 }, 6, 5,
+          hk_en_draw_entrench, &g_orig_draw_entrench },
     };
     int n = (int)(sizeof hooks / sizeof hooks[0]);
     for (int i = 0; i < n; i++)

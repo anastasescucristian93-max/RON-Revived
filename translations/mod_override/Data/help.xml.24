@@ -7949,6 +7949,10 @@ Vânzarea unei mărfi scade prețul pentru toți jucătorii. Prețurile pieței 
 			<STRING>
 				<BULLET/>Toate grupele retranșate în această fortificație de câmp o părăsesc. Fortificația rămâne și poate fi ocupată din nou.</STRING>
 		</ENTRY>
+		<ENTRY name="RESTOCK">
+			<STRING>
+				<BULLET/>Tancuri și mașini blindate: fiecare vehicul selectat se îngroapă pe loc, în spatele unor saci de nisip de-a lungul șenilelor. Îngropat, primește cu o treime mai puțin damage din față și își ține poziția în loc să urmărească ținte. Mișcarea anulează efectul. Gratuit.</STRING>
+		</ENTRY>
 	</SPELLS>
 	<STATS>
 		<ENTRY name="STATATTACK">

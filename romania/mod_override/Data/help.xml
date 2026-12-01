@@ -9167,6 +9167,10 @@ Market prices fluctuate over time; if you watch the market carefully you may be 
 			<STRING>
 				<BULLET/>Every squad dug into this Field Fortification leaves it. The fortification stays and can be filled again.</STRING>
 		</ENTRY>
+		<ENTRY name="RESTOCK">
+			<STRING>
+				<BULLET/>Tanks and armored cars: each selected vehicle digs in where it stands, behind sandbags along its tracks. Dug in, it takes a third less damage from the front and holds its ground instead of chasing targets. Moving ends it. Free.</STRING>
+		</ENTRY>
 	</SPELLS>
 	<STATS>
 		<ENTRY name="STATATTACK">

@@ -9117,6 +9117,10 @@ Sprzedaż towaru obniża jego cenę dla wszystkich graczy. Ceny rynkowe zmieniaj
 			<STRING>
 				<BULLET/>Każdy oddział okopany w tym umocnieniu polowym opuszcza je. Umocnienie zostaje i można je ponownie obsadzić.</STRING>
 		</ENTRY>
+		<ENTRY name="RESTOCK">
+			<STRING>
+				<BULLET/>Czołgi i samochody pancerne: każdy wybrany pojazd okopuje się tam, gdzie stoi, za workami z piaskiem wzdłuż gąsienic. Okopany otrzymuje od przodu o jedną trzecią mniej obrażeń i utrzymuje pozycję zamiast gonić cele. Ruch to kończy. Za darmo.</STRING>
+		</ENTRY>
 	</SPELLS>
 	<STATS>
 		<ENTRY name="STATATTACK">

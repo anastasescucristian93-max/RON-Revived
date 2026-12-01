@@ -70,6 +70,12 @@ CRAFTS = [
     ("Move Capital Here", "MOVECAPITAL", "Leave Fortification",
      "Every squad dug into this Field Fortification leaves it. The fortification stays and can be filled again.",
      "exit.png", ("TEX_UNITS_2", (7, 10)), ""),
+    # Dig In for tanks and armored cars (2026-12-01): the General's Entrench icon, nothing painted
+    ("Restock Supplies", "RESTOCK", "Dig In",
+     "Tanks and armored cars: each selected vehicle digs in where it stands, behind sandbags along its tracks. "
+     "Dug in, it takes a third less damage from the front and holds its ground instead of chasing targets. "
+     "Moving ends it. Free.",
+     None, ("TEX_ORDERS_0", (3, 7)), ""),
 ]
 CRAFT_FIELDS = {"PREQ0": "None", "COST2": "", "MANA": "0"}  # switched on; free to use (the DLL charges)
 

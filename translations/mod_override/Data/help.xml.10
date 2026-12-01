@@ -8895,6 +8895,10 @@ Los precios oscilan con el tiempo: si prestas atención al mercado, puede que co
 			<STRING>
 				<BULLET/>Todos los pelotones atrincherados en esta fortificación de campaña la abandonan. La fortificación permanece y se puede volver a ocupar.</STRING>
 		</ENTRY>
+		<ENTRY name="RESTOCK">
+			<STRING>
+				<BULLET/>Tanques y vehículos blindados: cada vehículo seleccionado se atrinchera donde está, tras sacos terreros a lo largo de sus orugas. Atrincherado, recibe un tercio menos de daño de frente y mantiene su posición en lugar de perseguir objetivos. Moverse lo anula. Gratis.</STRING>
+		</ENTRY>
 	</SPELLS>
 	<STATS>
 		<ENTRY name="STATATTACK">
