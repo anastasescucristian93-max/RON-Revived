@@ -176,7 +176,7 @@ static int g_dig_col = 4, g_dig_row = 1;       /* the build button for the Nest 
 static int g_dig_stand = 384;  /* where the squads stand while they dig: this far from the site's centre */
 static int g_build_reach = 576; /* a soldier this close to a site's centre works on it */
 /* Dig In for tanks and armored cars ([vehicle]): sandbag mounds along each side, the vehicle a little sunk */
-static int g_veh_on = 0, g_veh_side = 32, g_veh_step = 36, g_veh_piles = 3, g_veh_sink = 4, g_veh_scale = 110;
+static int g_veh_on = 1, g_veh_side = 32, g_veh_step = 36, g_veh_piles = 3, g_veh_sink = 4, g_veh_scale = 110;
 static int g_veh_col = 4, g_veh_row = 1;
 static struct { short p, id; } g_veh[512];
 static int g_veh_n;
