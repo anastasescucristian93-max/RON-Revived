@@ -176,7 +176,7 @@ static int g_dig_col = 4, g_dig_row = 1;       /* the build button for the Nest 
 static int g_dig_stand = 384;  /* where the squads stand while they dig: this far from the site's centre */
 static int g_build_reach = 576; /* a soldier this close to a site's centre works on it */
 /* Dig In for tanks and armored cars ([vehicle]): sandbag mounds along each side, the vehicle a little sunk */
-static int g_veh_on = 1, g_veh_side = 40, g_veh_step = 36, g_veh_piles = 3, g_veh_sink = 4;
+static int g_veh_on = 1, g_veh_side = 32, g_veh_step = 36, g_veh_piles = 3, g_veh_sink = 4, g_veh_scale = 110;
 static int g_veh_col = 4, g_veh_row = 1;
 static struct { short p, id; } g_veh[512];
 static int g_veh_n;
@@ -1141,7 +1141,7 @@ static void draw_mound(int p, int id, int variant, float x, float y, float deg)
     static __attribute__((aligned(16))) unsigned char chad[0x100];
     memset(chad, 0, sizeof chad);
     ((fn0_t)VA(VA_CHAD_CTOR))(chad);
-    float gs = *(float *)VA(VA_GUY_SCALE);
+    float gs = *(float *)VA(VA_GUY_SCALE) * (float)g_veh_scale / 100.0f;
     float *f = (float *)chad;
     f[0x40 / 4] *= gs, f[0x44 / 4] *= gs, f[0x48 / 4] *= gs;
     int age = player_age(p) - 1, group = age >= 5 ? 2 : age < 0 ? 0 : age / 3;
@@ -1280,6 +1280,9 @@ void entrench_load_config(const char *dir)
     g_veh_step = GetPrivateProfileIntA("vehicle", "sandbags_step", g_veh_step, ini);
     g_veh_piles = GetPrivateProfileIntA("vehicle", "sandbags_per_side", g_veh_piles, ini);
     g_veh_sink = GetPrivateProfileIntA("vehicle", "sink", g_veh_sink, ini);
+    g_veh_scale = GetPrivateProfileIntA("vehicle", "sandbags_scale", g_veh_scale, ini);
+    if (g_veh_scale < 25 || g_veh_scale > 400)
+        g_veh_scale = 110;
     g_veh_col = GetPrivateProfileIntA("vehicle", "button_column", g_veh_col, ini);
     g_veh_row = GetPrivateProfileIntA("vehicle", "button_row", g_veh_row, ini);
     if (g_veh_piles < 1 || g_veh_piles > 6)
